@@ -184,6 +184,14 @@ button:focus-visible{outline:2px solid var(--buoy);outline-offset:2px}
 .hv-give{list-style:none;margin:0;padding:0;display:grid;gap:6px}.hv-give li{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:6px;align-items:center}.hv-give svg{width:40px;height:20px}.hv-give small{display:block;color:#d8b898;font-size:.74rem}
 .hv-give button,.hv-btn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:.76rem;cursor:pointer;white-space:nowrap}.hv-btn.hv-main{background:#e8823a;border-color:#e8823a;color:#2a1206;font-weight:800;padding:8px 14px}.hv-give button:disabled,.hv-btn:disabled{opacity:.45;cursor:default}
 .sec-h.hv-sec h3{color:#e8823a}
+.ph-screen.v-wn{background:linear-gradient(180deg,#0c1a30,#12284a 55%,#0a1424)}.ph-screen.v-wn .ph-bar{color:#fff}
+#wnBody{display:grid;gap:10px;padding:0 2px 14px}#wnBody .hw-card{color:#eef4fc}#wnBody .hw-card p{color:#c6d6ea}#wnBody .hw-rw small,#wnBody .hw-fish small,#wnBody .hv-give small{color:#a8bcd6}
+.wn-hero{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:linear-gradient(135deg,#c8303a,#1f6a48);color:#fff}.wn-hero svg{width:44px;height:44px}.wn-hero b{font-size:1.1rem;display:block}.wn-hero small{opacity:.92}
+#wnBody .hw-bar{position:relative}#wnBody .hw-bar i{background:linear-gradient(90deg,#d8343c,#ffd05a)}#wnBody .hw-rw li.got>span{background:#2f9a5e}#wnBody .hv-btn.hv-main{background:#d8343c;border-color:#d8343c;color:#fff}
+.wn-adv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.wn-adv button{position:relative;aspect-ratio:1;min-height:44px;border-radius:10px;border:1px dashed rgba(255,255,255,.28);background:rgba(255,255,255,.05);color:#9fb2cc;font:inherit;font-weight:800;font-size:.95rem;cursor:default;padding:0}
+.wn-adv button.can{border:2px solid #ffd05a;background:linear-gradient(145deg,#d8343c,#8a1c26);color:#fff;cursor:pointer;box-shadow:0 0 12px rgba(255,208,90,.45)}.wn-adv button.got{border:1px solid rgba(120,220,160,.5);background:rgba(47,154,94,.28);color:#d6f4e2}.wn-adv button.got b{font-size:.7rem;position:absolute;left:5px;top:3px;opacity:.8}.wn-adv button i{font-style:normal;font-size:1.05rem}
+.wn-last{display:block;margin-top:8px;color:#a8bcd6;font-size:.76rem}
+.sec-h.wn-sec h3{color:#5ab8e8}
 .prb{display:inline-flex;align-items:center;gap:2px;margin-left:5px;padding:0 6px;border-radius:999px;font-size:.68rem;font-weight:800;line-height:1.6;color:#2a1606;vertical-align:1px;white-space:nowrap;background-size:200% 100%;animation:prShine 2.6s linear infinite}
 .prb.big{font-size:.74rem;padding:1px 8px;margin-left:0}
 .prb.pt1{background-image:linear-gradient(110deg,#c87838,#f0b070 45%,#c87838 60%);box-shadow:0 0 6px rgba(224,144,74,.5)}
@@ -1236,8 +1244,9 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem;font-weight:7
 .shop-note{background:#fff3e8;color:#8a3a10;border-radius:12px;padding:8px 11px;font-size:.8rem;line-height:1.35}
 .shop-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}
 .shop-h h3{font-size:.95rem;color:#1a1d24}
-.shop-h h3.hw{color:#d0561a}.shop-h h3.hv{color:#e8823a}
+.shop-h h3.hw{color:#d0561a}.shop-h h3.hv{color:#e8823a}.shop-h h3.wn{color:#c8303a}
 .tscreen.harvest .ttag{color:#ffe2c0}.tscreen.harvest .tribbon{background:linear-gradient(90deg,#c8461f,#e8a03a)}
+.tscreen.winter{background:#081030}.tscreen.winter .tlogo .tl1{color:#f4f8ff;text-shadow:0 4px 0 #1c3a7a,0 9px 0 rgba(8,12,40,.35),0 0 36px rgba(170,200,255,.55)}.tscreen.winter .tlogo .tl2{filter:drop-shadow(0 5px 0 #6a0e1c) drop-shadow(0 6px 0 rgba(8,12,40,.35)) drop-shadow(0 0 26px rgba(255,90,80,.5))}.tscreen.winter .tlogo .tl2 span{background:linear-gradient(180deg,#ffd6c8 10%,#ff5a4a 58%,#c8202e);-webkit-background-clip:text;background-clip:text}.tscreen.winter .ttag{color:#dfe9ff}.tscreen.winter .tribbon{background:linear-gradient(90deg,#c8303a,#1f7a50);color:#fff8ea}.tscreen.winter .tribbon .trb-new{background:#fff8ea;color:#a8202c}
 .shop-h small{color:#6a6f7a;font-variant-numeric:tabular-nums}
 .shop-card{background:#fff;border-radius:14px;padding:10px 12px;display:grid;gap:5px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .shop-card b{font-size:.92rem}
@@ -1986,6 +1995,10 @@ body.watching #hint{display:none}
         <div class="ph-bar"><button class="ph-back" data-home>‹ Home</button><b>Harvest Festival</b><i></i></div>
         <div id="hvBody"></div>
       </section>
+      <section class="ph-view" id="app-wn" hidden>
+        <div class="ph-bar"><button class="ph-back" data-home>‹ Home</button><b>Winterlight Festival</b><i></i></div>
+        <div id="wnBody"></div>
+      </section>
       <section class="ph-view" id="app-weather" hidden>
         <div class="ph-bar"><button class="ph-back" data-home>‹ Home</button><b>Lake 7 Weather</b><i></i></div>
         <div id="wxBody"></div>
@@ -2586,6 +2599,16 @@ const DECOR = [
   {id:'skeleton',cat:'dock',hw:1,n:'Skeleton Angler',c:50000,d:'Sits on the dock, still waiting on a bite.'},
   {id:'floatjacks',cat:'dock',hw:1,n:'Floating Pumpkins',c:250000,d:"Jack-o'-lanterns bobbing on the water."},
   {id:'ghostship',cat:'dock',hw:1,n:'Ghost Ship',c:1500000,d:'Anchored offshore, glowing a faint green.'},
+  {id:'xmastree',cat:'land',wn:1,n:'Christmas Tree',c:45000,d:'A tall fir strung with lights and topped with a star. It twinkles after dark.'},
+  {id:'lightdeer',cat:'land',wn:1,n:'Light-Up Reindeer',c:15000,d:'A wire reindeer wrapped in white lights. It glows at night.'},
+  {id:'nutcrackers',cat:'land',wn:1,n:'Nutcracker Guards',c:20000,d:'Two wooden soldiers standing watch, one in red and one in blue.'},
+  {id:'candycanes',cat:'land',wn:1,n:'Candy Cane Path Lights',c:4000,d:'A row of striped candy canes to light the way.'},
+  {id:'wnwreath',cat:'house',wn:1,n:'Christmas Wreath',c:8000,d:'Evergreen, holly berries and a big red bow on the front door.'},
+  {id:'rooflights',cat:'house',wn:1,n:'Roofline Lights',c:25000,d:'Strings of colored bulbs along the roof. They twinkle at night.'},
+  {id:'wincandles',cat:'house',wn:1,n:'Window Candles',c:6000,d:'A candle glowing in every window.'},
+  {id:'docklights',cat:'dock',wn:1,n:'Dock Lights',c:12000,d:'Colored lights strung along the edge of the dock. They shine on the water at night.'},
+  {id:'sleigh',cat:'land',wn:1,basket:1,n:'Santa’s Sleigh',c:0,d:'A red sleigh with gold runners and a sack of presents. From Santa’s Sack 2026.'},
+  {id:'giftpile',cat:'land',wn:1,basket:1,n:'Pile of Presents',c:0,d:'A stack of wrapped presents. From door 18 of the 2026 Advent calendar.'},
   {id:'cornstalks',cat:'land',hv:1,n:'Corn Stalk Bundles',c:3000,d:'Tied-up corn stalks by the path. They rustle in the wind.'},
   {id:'harvtable',cat:'land',hv:1,n:'Harvest Table',c:45000,d:'A long table set with a pumpkin, apples and a fresh pie.'},
   {id:'wreath',cat:'house',hv:1,n:'Harvest Wreath',c:8000,d:'Fall leaves, wheat and little gourds on the front door.'},
@@ -2692,10 +2715,21 @@ const HV_FROM=HW_TO,HV_TO=new Date(2026,11,1).getTime(),HV_ID='hv26';
 const hvOn=()=>SEASON_FORCE==='hv'?true:SEASON_FORCE?false:(Date.now()>=HV_FROM&&Date.now()<HV_TO);
 const HV=()=>{if(!S.hv||typeof S.hv!=='object')S.hv={};return S.hv};
 const hvDaysLeft=()=>Math.max(1,Math.ceil((HV_TO-Date.now())/864e5));
+// ==WINTER== Winterlight Festival 2026, the Christmas event that follows the Harvest Festival. Test with ?season=wn
+// (add &wnday=12 to pretend it is December 12 for the Advent calendar; the day switch only works while the season is forced).
+// ==WINTER DATES== It starts at midnight on December 1 by the player's own clock, the very moment the Harvest Festival ends (HV_TO),
+// so the two never overlap and there is no gap. It ends at one fixed moment for everyone: 1:30 AM Eastern, January 4 2027
+// (the same moment as WNB_END in src/worker.js). A WN_FROM of 0 would switch the festival off.
+const WN_FROM=HV_TO,WN_TO=Date.UTC(2027,0,4,6,30),WN_ID='wn26';
+const wnOn=()=>SEASON_FORCE==='wn'?true:SEASON_FORCE?false:(WN_FROM>0&&Date.now()>=WN_FROM&&Date.now()<WN_TO);
+const WN=()=>{if(!S.wn||typeof S.wn!=='object')S.wn={};return S.wn};
+const wnDaysLeft=()=>Math.max(1,Math.ceil((WN_TO-Date.now())/864e5));
+const wnEnds=()=>new Date(WN_TO-8*36e5).toLocaleDateString('en-US',{month:'long',day:'numeric',timeZone:'UTC'});
+const WN_DAYF=(()=>{try{const q=new URL(location.href).searchParams.get('wnday');if(q==='auto')localStorage.removeItem('ll-wnday');else if(q)localStorage.setItem('ll-wnday',q);return SEASON_FORCE==='wn'?+localStorage.getItem('ll-wnday')||0:0}catch(e){return 0}})();
 const FALL=[[204,66,38],[230,128,40],[240,186,62],[178,54,46],[214,150,52],[164,98,42]];
-const seasonDecorOn=x=>(x.hw&&hwOn())||(x.hv&&hvOn());
-const isSeasonal=x=>!!(x.hw||x.hv);
-const seasonLbl=x=>x.hv&&hvOn()?'Harvest':x.hw&&hwOn()?'Halloween':x.hw?'Halloween keepsake':'Harvest keepsake';
+const seasonDecorOn=x=>(x.hw&&hwOn())||(x.hv&&hvOn())||(x.wn&&wnOn());
+const isSeasonal=x=>!!(x.hw||x.hv||x.wn);
+const seasonLbl=x=>x.wn?(wnOn()?'Winterlight':'Winterlight keepsake'):x.hv&&hvOn()?'Harvest':x.hw&&hwOn()?'Halloween':x.hw?'Halloween keepsake':'Harvest keepsake';
 const HW=()=>{if(!S.hw||typeof S.hw!=='object')S.hw={pk:0,candy:0,wear:null,gg:0,ggSent:0,fish:{}};return S.hw};
 I.pumpkin=c=>`<ellipse cx="16" cy="19" rx="12" ry="9" fill="${c}"/><path d="M16 10v18M10 11q-3 8 0 16M22 11q3 8 0 16" stroke="rgba(0,0,0,.18)" stroke-width="1.4" fill="none"/><path d="M15 10q1-5 4-6" stroke="#4a7a2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
 const pumpkinSvg=svgI('pumpkin','#ff8a2a');
@@ -2741,13 +2775,18 @@ const EVFISH=[
   Object.assign(F('cranberry','Cranberry Darter',.1,.6,180,'U','day dusk','river'),{ev:HV_ID,col:'#c0304a'}),
   Object.assign(F('mooncarp','Harvest Moon Carp',8,60,26,'L','night','deep'),{ev:HV_ID,col:'#ffb04a'}),
   Object.assign(F('greatgobbler','Great Gobbler',40,300,30,'L','dawn day dusk night','bay'),{ev:HV_ID,col:'#c8861a',gate:2}),
+  Object.assign(F('gingerbream','Gingerbream',.3,2.4,42,'U','day dusk','pond'),{ev:WN_ID,col:'#b9773f'}),
+  Object.assign(F('candypike','Candy Cane Pike',3,28,38,'R','dawn day dusk','lake'),{ev:WN_ID,col:'#e8454e'}),
+  Object.assign(F('tinseltrout','Tinsel Trout',1,7,22,'U','dusk night','river'),{ev:WN_ID,col:'#c9d6e6'}),
+  Object.assign(F('snowshiner','Snowflake Shiner',.1,.7,170,'U','dawn day','bay'),{ev:WN_ID,col:'#bfe6ff'}),
+  Object.assign(F('stpickerel','Old Saint Pickerel',8,55,28,'L','night','deep'),{ev:WN_ID,col:'#d8343c'}),
 ];
-const evLive=f=>(f.ev===HW_ID&&hwOn())||(f.ev===HV_ID&&hvOn()&&(!f.gate||hvFeastHit(f.gate)));
-function hwFishRoll(water,minute,mods){if(!hwOn()&&!hvOn())return null;const ph=phaseOf(minute),ev=EVFISH.filter(f=>evLive(f)&&f.at===water&&f.t.includes(ph));
+const evLive=f=>(f.ev===HW_ID&&hwOn())||(f.ev===HV_ID&&hvOn()&&(!f.gate||hvFeastHit(f.gate)))||(f.ev===WN_ID&&wnOn());
+function hwFishRoll(water,minute,mods){if(!hwOn()&&!hvOn()&&!wnOn())return null;const ph=phaseOf(minute),ev=EVFISH.filter(f=>evLive(f)&&f.at===water&&f.t.includes(ph));
   if(!ev.length||Math.random()>.07*(mods&&mods.luck?1.5:1))return null;
   const f=pickW(ev.map(f=>({f,w:{C:6,U:4,R:2,L:.7}[f.r]}))).f;const k=mods&&mods.giant?Math.max(.7,1.8-S.rod*.22):Math.max(1.3,2.8-S.rod*.22);
   return {f,w:+(f.w[0]+(f.w[1]-f.w[0])*Math.pow(Math.random(),k)).toFixed(2)}}
-function hwOnCatch(f,w){if(!f.ev)return;if(f.ev===HV_ID){const h=HV();h.fish=h.fish||{};h.fish[f.id]=Math.max(h.fish[f.id]||0,w);return}const h=HW();h.fish[f.id]=Math.max(h.fish[f.id]||0,w);if(f.id==='ghostgar'&&w>(h.gg||0)){h.gg=w;if(MPV.ev)MPV.ev.dirty=1}}
+function hwOnCatch(f,w){if(!f.ev)return;if(f.ev===WN_ID){const h=WN();h.fish=h.fish||{};h.fish[f.id]=Math.max(h.fish[f.id]||0,w);return}if(f.ev===HV_ID){const h=HV();h.fish=h.fish||{};h.fish[f.id]=Math.max(h.fish[f.id]||0,w);return}const h=HW();h.fish[f.id]=Math.max(h.fish[f.id]||0,w);if(f.id==='ghostgar'&&w>(h.gg||0)){h.gg=w;if(MPV.ev)MPV.ev.dirty=1}}
 // Pumpkin hunt: pumpkins pop up around the lake. Tap them before they vanish.
 const HW_RW=[{n:5,k:'witch',t:'Witch hat',d:'A pointy hat with a purple band. Wear it from the Spooky app.'},{n:15,k:'vamp',t:'Vampire cape',d:'High collar, red lining, very dramatic.'},{n:30,k:'gold',t:'Golden Pumpkin',d:'A Mythic collectible that stays in your collection for good.'},{n:50,k:'cash',t:'$50,000',d:'A big bag of candy money.'}];
 const HWP={list:[],t:25};
@@ -2812,10 +2851,11 @@ function hvHouse(G,wins,d,T){
   if(has('sillpie')&&wins&&wins.length){const [wx,wy]=wins[0],by=wy+(wy===212?12:10),px=wx+7;ctx.fillStyle=rgb(mix([46,32,20],[206,150,82],d));ctx.beginPath();ctx.ellipse(px,by-1.4,5.4,2,0,Math.PI,0);ctx.fill();ctx.fillRect(px-5.6,by-1.6,11.2,1.6);
     ctx.fillStyle=rgb(mix([36,24,14],[160,102,50],d));ctx.fillRect(px-3,by-2.6,6,.7);for(let i=0;i<3;i++){const q=(T*.35+i/3)%1;ctx.fillStyle=`rgba(236,236,240,${.4*(1-q)})`;ctx.beginPath();ctx.arc(px-2+i*2+Math.sin(q*6+i)*1.5,by-4-q*12,1+q*1.6,0,7);ctx.fill()}}}
 // Costumes from holiday events. Earned ones stay wearable after the event; pick None in Settings to take it off.
-const COSTUMES=[{k:'detective',n:'Detective’s coat',ev:'Casefile',own:()=>!!(S.q9&&S.q9.coat)},{k:'farmer',n:'Straw hat & overalls',ev:'Farm',own:()=>!!(S.farm&&S.farm.cos)},{k:'vest',n:'Angler’s vest',ev:'Mastery',own:()=>!!(S.mst&&S.mst.vest)},{k:'robe',n:'Grandmaster’s robe',ev:'Mastery',own:()=>!!(S.mst&&S.mst.robe)},{k:'witch',n:'Witch hat',ev:'Halloween',own:()=>hwHas('witch')},{k:'vamp',n:'Vampire cape',ev:'Halloween',own:()=>hwHas('vamp')},{k:'flannel',n:'Flannel & knit hat',ev:'Harvest',own:()=>!!(S.hv&&S.hv.flannel)},{k:'pilgrim',n:'Pilgrim hat',ev:'Harvest',own:()=>hvHasCos('pilgrim')},{k:'turkeysuit',n:'Turkey suit',ev:'Harvest',own:()=>hvHasCos('turkeysuit')},{k:'apron',n:'Baker’s apron',ev:'Harvest',own:()=>hvHasCos('apron')},{k:'pcap',n:'Captain’s cap',ev:'Prestige I',own:()=>prLv()>=1},{k:'psweat',n:'Fisherman’s sweater',ev:'Prestige III',own:()=>prLv()>=3},{k:'pkeep',n:'Lighthouse keeper’s coat',ev:'Prestige VI',own:()=>prLv()>=6},{k:'pgold',n:'Golden captain’s hat',ev:'Prestige X',own:()=>prLv()>=10}];
+const COSTUMES=[{k:'detective',n:'Detective’s coat',ev:'Casefile',own:()=>!!(S.q9&&S.q9.coat)},{k:'farmer',n:'Straw hat & overalls',ev:'Farm',own:()=>!!(S.farm&&S.farm.cos)},{k:'vest',n:'Angler’s vest',ev:'Mastery',own:()=>!!(S.mst&&S.mst.vest)},{k:'robe',n:'Grandmaster’s robe',ev:'Mastery',own:()=>!!(S.mst&&S.mst.robe)},{k:'witch',n:'Witch hat',ev:'Halloween',own:()=>hwHas('witch')},{k:'vamp',n:'Vampire cape',ev:'Halloween',own:()=>hwHas('vamp')},{k:'flannel',n:'Flannel & knit hat',ev:'Harvest',own:()=>!!(S.hv&&S.hv.flannel)},{k:'pilgrim',n:'Pilgrim hat',ev:'Harvest',own:()=>hvHasCos('pilgrim')},{k:'turkeysuit',n:'Turkey suit',ev:'Harvest',own:()=>hvHasCos('turkeysuit')},{k:'apron',n:'Baker’s apron',ev:'Harvest',own:()=>hvHasCos('apron')},{k:'sweater',n:'Christmas sweater & Santa hat',ev:'Winterlight',own:()=>!!(S.wn&&S.wn.gift)},{k:'elf',n:'Elf hat & collar',ev:'Winterlight',own:()=>wnHasCos('elf')},{k:'reindeer',n:'Reindeer antlers & red nose',ev:'Winterlight',own:()=>wnHasCos('reindeer')},{k:'santa',n:'Santa suit',ev:'Winterlight',own:()=>wnHasCos('santa')},{k:'pcap',n:'Captain’s cap',ev:'Prestige I',own:()=>prLv()>=1},{k:'psweat',n:'Fisherman’s sweater',ev:'Prestige III',own:()=>prLv()>=3},{k:'pkeep',n:'Lighthouse keeper’s coat',ev:'Prestige VI',own:()=>prLv()>=6},{k:'pgold',n:'Golden captain’s hat',ev:'Prestige X',own:()=>prLv()>=10}];
 const hwWear=()=>{const w=S.hw&&S.hw.wear,c=w&&COSTUMES.find(x=>x.k===w);return c&&c.own()?w:null};
 function drawCostume(ax,ay,d,T,k){const sh=c=>rgb(mix(c.map(v=>v*.3),c,d*.8+.2));
   const twinkle=(x,y,ph)=>{const a=Math.max(0,Math.sin(T*2.4+ph));if(a<.2)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#fff8d0';ctx.beginPath();for(let i=0;i<8;i++){const an=i*Math.PI/4,r=i%2?.6:2.6*a;ctx.lineTo(x+Math.cos(an)*r,y+Math.sin(an)*r)}ctx.fill();ctx.restore()};
+  if(k==='sweater'||k==='santa'||k==='elf'||k==='reindeer'){wnCostume(ax,ay,d,T,k,sh);return}
   if(k==='pcap'||k==='pgold'){const g=k==='pgold',top=g?[255,208,90]:[236,236,232],band=g?[255,240,180]:[24,34,64];if(g){ctx.save();ctx.shadowColor='#ffd05a';ctx.shadowBlur=10+4*Math.sin(T*3)}
     ctx.fillStyle=sh(band);ctx.fillRect(ax-6.6,ay-34,13.2,3.4);ctx.fillStyle=sh(top);ctx.beginPath();ctx.ellipse(ax,ay-35,7.6,3.4,0,Math.PI,0);ctx.fill();ctx.fillRect(ax-7,ay-36,14,2);ctx.fillStyle=sh(g?[200,140,20]:[20,24,30]);ctx.beginPath();ctx.ellipse(ax+5,ay-31,5,1.6,0,0,Math.PI);ctx.fill();
     ctx.fillStyle=g?'#fff':'#ffd05a';ctx.beginPath();ctx.arc(ax,ay-33,1.4,0,7);ctx.fill();if(g){ctx.restore();ctx.fillStyle=sh([255,208,90]);ctx.fillRect(ax-8,ay-22,4,2.4);ctx.fillRect(ax+4,ay-22,4,2.4);for(let i=0;i<3;i++){const a=T*1.6+i*2.1;twinkle(ax+Math.cos(a)*11,ay-36+Math.sin(a)*4,i)}}else twinkle(ax+1,ay-33,0);return}
@@ -3580,8 +3620,8 @@ function decorCard(it){
 }
 // Seasonal shop groups: the live event's decor, then keepsakes from past events you own.
 function seasonGroups(){const out=[],shown=new Set();
-  for(const [k,n,on] of [['hw','Halloween',hwOn()],['hv','Harvest',hvOn()]])if(on){const it=DECOR.filter(x=>x[k]&&(!x.basket||owned(x.id)));it.forEach(x=>shown.add(x.id));out.push({k,title:n==='Harvest'?'Harvest Festival':n,chip:n==='Harvest'?'🍂 Harvest':'Halloween',items:it})}
-  for(const [k,n] of [['hw','Halloween'],['hv','Harvest']]){const it=DECOR.filter(x=>x[k]&&owned(x.id)&&!shown.has(x.id));if(!it.length||out.some(g=>g.k===k))continue;it.forEach(x=>shown.add(x.id));out.push({k,title:n+' keepsakes',chip:out.length?n+' keepsakes':'Keepsakes',items:it})}
+  for(const [k,n,on] of [['hw','Halloween',hwOn()],['hv','Harvest',hvOn()],['wn','Winterlight',wnOn()]])if(on){const it=DECOR.filter(x=>x[k]&&(!x.basket||owned(x.id)));it.forEach(x=>shown.add(x.id));out.push({k,title:n==='Harvest'?'Harvest Festival':n==='Winterlight'?'Winterlight Festival':n,chip:n==='Harvest'?'🍂 Harvest':n==='Winterlight'?'🎄 Winterlight':'Halloween',items:it})}
+  for(const [k,n] of [['hw','Halloween'],['hv','Harvest'],['wn','Winterlight']]){const it=DECOR.filter(x=>x[k]&&owned(x.id)&&!shown.has(x.id));if(!it.length||out.some(g=>g.k===k))continue;it.forEach(x=>shown.add(x.id));out.push({k,title:n+' keepsakes',chip:out.length?n+' keepsakes':'Keepsakes',items:it})}
   return out}
 function renderDecor(){
   const p=$('shopBody');if(!p)return;p.innerHTML='';
@@ -3598,13 +3638,13 @@ function renderDecor(){
   const n=document.createElement('div');n.className='shop-note';
   n.textContent=S.boxes.length?`${S.boxes.length} box${S.boxes.length>1?'es are':' is'} waiting in your yard. Tap a box in the lake view to unpack it.`:'Orders arrive by drone and get dropped in your yard. Tap the box to unpack it and put it on display.';
   p.append(n);
-  const SK=SG.map(g=>g.k);if((shopFilter==='hw'||shopFilter==='hv')&&!SK.includes(shopFilter))shopFilter='all';
+  const SK=SG.map(g=>g.k);if((shopFilter==='hw'||shopFilter==='hv'||shopFilter==='wn')&&!SK.includes(shopFilter))shopFilter='all';
   const groups=[...SG.map(g=>[g.title,g.items,g.k]),...['land','house','dock'].map(c=>[CAT[c],DECOR.filter(x=>x.cat===c&&!isSeasonal(x)&&(!x.cs||owned(x.id))),false])];
   for(const [title,all,hw] of groups){
     let items=all;if(SK.includes(shopFilter)&&hw!==shopFilter)continue;if(['land','house','dock'].includes(shopFilter)){if(hw||title!==CAT[shopFilter])continue}if(shopFilter==='own')items=all.filter(x=>owned(x.id));
     if(!items.length)continue;
     const h=document.createElement('div');h.className='shop-h';h.innerHTML=`<h3${hw?` class="${hw}"`:''}>${title}</h3><small>${all.filter(x=>owned(x.id)).length}/${all.length} owned</small>`;p.append(h);
-    if(hw&&shopFilter!=='own'){const own=all.filter(x=>owned(x.id));if(own.length){const anyOn=own.some(x=>!S.off[x.id]);const t=document.createElement('button');t.className='sbtn own off';t.id=hw+'Toggle';const nm=hw==='hv'?'Harvest':'Halloween';t.textContent=anyOn?`Hide all ${nm} decor`:`Show all ${nm} decor`;
+    if(hw&&shopFilter!=='own'){const own=all.filter(x=>owned(x.id));if(own.length){const anyOn=own.some(x=>!S.off[x.id]);const t=document.createElement('button');t.className='sbtn own off';t.id=hw+'Toggle';const nm=hw==='wn'?'Winterlight':hw==='hv'?'Harvest':'Halloween';t.textContent=anyOn?`Hide all ${nm} decor`:`Show all ${nm} decor`;
       t.onclick=()=>{own.forEach(x=>{if(anyOn)S.off[x.id]=1;else delete S.off[x.id]});renderDecor();save()};p.append(t)}}
     for(const it of items)p.append(decorCard(it));
   }
@@ -3963,7 +4003,7 @@ function renderLog(){
   lg.innerHTML=`<span>Color variants:</span>${['golden','albino','giant'].map(k=>`<span class="vchip on" style="--vc:${VAR[k].col}"><i></i>${VAR[k].n} ×${VAR[k].mult}</span>`).join('')}<span>Rare versions of each fish that sell for more. A chip lights up with a ✓ once you've caught that version.</span>`;
   p.append(lg);
   p.insertAdjacentHTML('beforeend',mstCardHTML());
-  hvLogSection(p);hwLogSection(p);
+  wnLogSection(p);hvLogSection(p);hwLogSection(p);
   const fn=LOGF[logF][1];let shown=0;
   if(logF==='now'){const w=W(S.water);p.insertAdjacentHTML('beforeend',`<p class="empty" style="margin:0 0 8px">Fish that can bite at ${w.n} right now (${PH[ph].toLowerCase()}, ${WX[S.wx.id].n.toLowerCase()}). Changes with the time, weather and water.</p>`)}
   for(const w of [...WATERS,ISLE_WATER,...HDW,...FARW]){
@@ -4178,15 +4218,16 @@ const APPS=[
   {id:'hw',n:'Spooky',bg:'linear-gradient(145deg,#ff8a2a,#5a1a6a)',ic:()=>pumpkinSvg,when:()=>hwOn()},
   {id:'fleet',n:'Fleet',bg:'linear-gradient(145deg,#2a5a8a,#0e2440)',ic:()=>svgI('anchor','#ffe8a8'),when:()=>fleetOpen()},
   {id:'hv',n:'Harvest',bg:'linear-gradient(145deg,#e8823a,#7a2e14)',ic:()=>svgI('leaf','#fff1d0'),when:()=>hvOn()||!!(S.hv&&S.hv.pts)},
+  {id:'wn',n:'Winterlight',bg:'linear-gradient(145deg,#d8343c,#1f6a48)',ic:()=>svgI('snow','#f4f9ff'),when:()=>wnOn()||!!(S.wn&&S.wn.pts)},
   {id:'settings',n:'Settings',bg:'linear-gradient(145deg,#a8aeb8,#5e6470)',ic:()=>`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.2 3.1 3.7-.9.9 3.7 3.1 2.2-1.7 3.4 1.7 3.4-3.1 2.2-.9 3.7-3.7-.9L16 28l-2.2-3.1-3.7.9-.9-3.7-3.1-2.2 1.7-3.4-1.7-3.4 3.1-2.2.9-3.7 3.7.9z" fill="#fff"/><circle cx="16" cy="16" r="4.5" fill="#6e7480"/></svg>`},
   {id:'help',n:'Help',bg:'linear-gradient(145deg,#5aa8ff,#2a5ad0)',ic:()=>`<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#fff"/><path d="M12.4 12.6a3.6 3.6 0 1 1 5.2 3.2c-1 .5-1.6 1.2-1.6 2.3v1" stroke="#2a5ad0" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="23.2" r="1.7" fill="#2a5ad0"/></svg>`},
 ];
-const APP_ORDER=['texts','discord','friends','bounty','shop','fleet','case','news','weather','radio','crate','sports','slots','hw','hv','settings','help'];
+const APP_ORDER=['texts','discord','friends','bounty','shop','fleet','case','news','weather','radio','crate','sports','slots','hw','hv','wn','settings','help'];
 const newsUnread=()=>S.newsDay!==S.day;
 function phShow(v){if(v!=='fleet')FLV=null;sfx(v==='home'&&phView==='lock'&&!$('slotsModal').hidden?'unlock':'click');
   phView=v;$('phLock').hidden=v!=='lock';$('phApps').hidden=v!=='home';for(const a of APPS)$('app-'+a.id).hidden=v!==a.id;
-  $('phScreen').className='ph-screen '+(v==='lock'||v==='home'?'v-wall':v==='slots'?'':v==='sports'?'v-book':v==='hw'?'v-hw':v==='hv'?'v-hv':v==='fleet'?'v-fl':v==='weather'?'v-wx':v==='radio'?'v-radio':v==='discord'?'v-dc':v==='crate'?'v-crate':(v==='news'||v==='case')?'v-paper':'v-light')+(phDark()?' dark':'');
-  if(v==='home')renderHome();if(v==='shop')renderDecor();if(v==='news')renderNews();if(v==='help')renderHelp();if(v==='bounty')renderBounties();if(v==='case'){CASEV=0;renderCase()}if(v==='hw')renderHW();if(v==='hv')renderHV();if(v==='fleet')renderFleet();if(v==='friends'){MPV.contact=null;renderFriends();mpSync(true)}if(v==='settings')renderSettings();if(v==='weather')renderWeatherApp();if(v==='radio')renderRadio();if(v==='fishdle')renderFishdle();if(v==='discord')renderDiscord();if(v==='crate'){if(!CR.spin){CR.tab='home';CR.last=null}renderCrate()}if(v==='sports'){SBV.sel=null;renderSports()}if(v==='texts'){TX.view='inbox';TX.with=null;TX.threads=null;txAlertClose();renderTexts();txPoll(true)}if(v==='slots'){renderPaytable();updateSlots()}
+  $('phScreen').className='ph-screen '+(v==='lock'||v==='home'?'v-wall':v==='slots'?'':v==='sports'?'v-book':v==='hw'?'v-hw':v==='hv'?'v-hv':v==='wn'?'v-wn':v==='fleet'?'v-fl':v==='weather'?'v-wx':v==='radio'?'v-radio':v==='discord'?'v-dc':v==='crate'?'v-crate':(v==='news'||v==='case')?'v-paper':'v-light')+(phDark()?' dark':'');
+  if(v==='home')renderHome();if(v==='shop')renderDecor();if(v==='news')renderNews();if(v==='help')renderHelp();if(v==='bounty')renderBounties();if(v==='case'){CASEV=0;renderCase()}if(v==='hw')renderHW();if(v==='hv')renderHV();if(v==='wn')renderWN();if(v==='fleet')renderFleet();if(v==='friends'){MPV.contact=null;renderFriends();mpSync(true)}if(v==='settings')renderSettings();if(v==='weather')renderWeatherApp();if(v==='radio')renderRadio();if(v==='fishdle')renderFishdle();if(v==='discord')renderDiscord();if(v==='crate'){if(!CR.spin){CR.tab='home';CR.last=null}renderCrate()}if(v==='sports'){SBV.sel=null;renderSports()}if(v==='texts'){TX.view='inbox';TX.with=null;TX.threads=null;txAlertClose();renderTexts();txPoll(true)}if(v==='slots'){renderPaytable();updateSlots()}
   const sec=v==='lock'?$('phLock'):v==='home'?$('phApps'):$('app-'+v);if(sec)sec.scrollTop=0;
 }
 
@@ -5249,7 +5290,7 @@ function musCaseHTML(inHall){const c=MC();
   return c.map((x,i)=>{const f=FI(x.f),ok=musBeats(x.f,x.v,x.w),rec=musRec(x.f,x.v),col=x.v&&x.v!=='giant'?VAR[x.v].col:RCOL[f.r];
     return `<div class="mc-it${ok?'':' stale'}">${fishSvg(col)}<div class="mc-t"><b>${x.v?VAR[x.v].n+' ':''}${esc(f.n)} · ${x.w} lb</b><small>${ok?(rec?`Beats ${esc(rec.name)}’s ${rec.w} lb plaque`:'No plaque yet. It’s yours to take'):`Someone donated a bigger one (${rec.w} lb)`}</small></div>
       <div class="mc-b">${inHall&&ok?`<button class="mc-don" data-mdon="${i}">Donate</button>`:''}<button class="mini" data-mcsell="${i}">Sell $${money(x.val)}</button></div></div>`}).join('')}
-function musGroupName(f){if(EVFISH.includes(f))return f.ev===HV_ID?'Harvest Festival':'Halloween';const w=W(f.at);if(w)return w.n;const r=REALMS.find(r=>r.id===f.at);return r?r.n:'Elsewhere'}
+function musGroupName(f){if(EVFISH.includes(f))return f.ev===WN_ID?'Winterlight Festival':f.ev===HV_ID?'Harvest Festival':'Halloween';const w=W(f.at);if(w)return w.n;const r=REALMS.find(r=>r.id===f.at);return r?r.n:'Elsewhere'}
 function openMuseum(){S.musBeat=[];$('musModal').hidden=false;musFetch(true);renderMuseum();setTimeout(()=>{try{$('musClose').focus()}catch(e){}},50)}
 function renderMuseum(){const b=$('musBody'),m=mpS(),map=MUS.map;
   if(!m.id){b.innerHTML='<p class="fr-muted">Pick an angler name in the Friends app first, then come back to donate.</p>';return}
@@ -5807,6 +5848,14 @@ function renderHelp(){
    ['Festival fish',`<p>Five fish only bite until November 30: the Acorn Sunfish (Dock Pond, dawn and day), the Maple Trout (Reed Lake, dawn to dusk), the Cranberry Darter (Fork River, day and dusk) and the legendary Harvest Moon Carp (Deepwater Basin, night). Once the lake’s Thanksgiving Feast reaches 45%, the legendary Great Gobbler bites in Lantern Bay at any hour. They have their own section at the top of your Logbook and in the Harvest app.</p>`],
    ['The Harvest Basket',`<p>Open the <b>Harvest</b> app on your phone to give fish from your cooler to one basket for the whole lake. Commons are worth 1 point, uncommons 2, rares 4, legendaries 10 and mythics 25, and festival fish count double. When the lake fills a quarter of the basket, everyone who gave at least 10 points gets $25,000. Half full brings 3 Golden Scale Elixirs, three-quarters brings The Cornucopia for your yard, and a full basket brings $100,000 and a trophy. You need an angler name from the Friends app to join in.</p>`],
    ['Flannel & knit hat',`<p>Everyone gets a flannel shirt and knit hat for the festival. Change it or take it off under Costume in Settings.</p>`]]]]:[]),
+  ...(wnOn()?[[`Winterlight Festival 2026 (until ${wnEnds()})`,[
+   ['Winter at the lake',`<p>Snow has settled on every shore, from Dock Pond to Mirror Tarn. The pines are white, flurries drift across the water, and one tree on each far shore is strung with lights. It is only for show: the weather, and what bites in it, works the way it always has.</p>`],
+   ['Christmas sweater & Santa hat',`<p>Everyone gets a Christmas sweater and Santa hat for the festival. Change it or take it off under Costume in Settings. Three more costumes are in the Advent calendar: an Elf hat (door 6), Reindeer antlers (door 12) and a Santa suit (door 24).</p>`],
+   ['Festival fish',`<p>Five fish only bite until ${wnEnds()}: the Gingerbream (Dock Pond, day and dusk), the Candy Cane Pike (Reed Lake, dawn to dusk), the Tinsel Trout (Fork River, dusk and night), the Snowflake Shiner (Misty Bay, dawn and day) and the legendary Old Saint Pickerel (Deepwater Basin, night). They have their own section at the top of your Logbook.</p>`],
+   ['Santa’s Sack',`<p>Open the <b>Winterlight</b> app on your phone to give fish from your cooler to one sack for the whole lake. Commons are worth 1 point, uncommons 2, rares 4, legendaries 10 and mythics 25, and festival fish count double. When the lake reaches 25%, 50%, 75% and 100%, everyone who has given at least 10 points gets the reward: $25,000, 3 Lucky Potions, Santa’s Sleigh for your yard, then $100,000 and a trophy.</p>`],
+   ['The Giving Tree',`<p>A big tree stands on Harbor Green in Lantern Harbor. Each quarter of Santa’s Sack switches on another section of its lights, and a full sack lights the star. Main street is strung with lights and wreaths for the festival too.</p>`],
+   ['Advent calendar',`<p>The Winterlight app has a door for every day from December 1 to 25: cash, potions, three costumes, a Pile of Presents for your yard, and $100,000 with a trophy behind door 25. Doors you missed stay there to open later.</p>`],
+   ['Festival decor',`<p>The Shop has a Winterlight section: a Christmas Tree, a Light-Up Reindeer, Nutcracker Guards, Candy Cane Path Lights, a Christmas Wreath, Roofline Lights, Window Candles and Dock Lights. Anything you buy is yours to keep, but these leave the Shop when the festival ends.</p>`]]]]:[]),
   ['New in the Lake Life Update',[
    ['Spooky sights and lake life',`<p>Little moments happen around the lake now: deer drinking on the far shore, an eagle snatching a fish, a loon family paddling by, hot air balloons, planes towing banners, rainbows after rain and the northern lights on clear nights. During Halloween, look for ghosts, bats, a witch crossing the moon and a drifting jack-o’-lantern boat.</p>`],
    ['First day guide',`<p>Brand-new players get a short checklist under the cast bar that walks through catching, selling, the paper, grilling, upgrading and sleeping, with a small reward for each step. Phone apps unlock one at a time as they play. You can skip it any time.</p>`],
@@ -6630,7 +6679,8 @@ function travelTo(id,opt){if(id===S.water||TRV.on||(MFX.ph==='lift'&&!(opt&&opt.
   const from=S.water;realmSwap(from,id);S.water=id;cast.el=0;cast.dur=castDur();
   if(!cutOn()||S.sleep||(opt&&opt.instant)){renderAll();save();return}
   Object.assign(TRV,{on:true,t0:performance.now()/1000,from,to:id,dx:0,...trvDirs(from,id),cur:trvDirs(from,id).dOut,moving:true,after:null,label:null});if(trvPortal())TRV.label=realmLabel();sfx('click');renderAll();save()}
-const C2=(n,dy,d,a)=>rgb(mix(n,dy,d),a);
+// SNOWK is only above 0 while the Winterlight Festival paints a shore: it leans land colors toward snow and leaves reds and browns (cabins, bridges, the lighthouse) alone.
+let SNOWK=0;const C2=(n,dy,d,a)=>{const c=mix(n,dy,d);return rgb(SNOWK&&!(dy[0]>dy[1]+25)?mix(c,mix([62,72,98],[234,240,248],d),SNOWK):c,a)};
 function snowCap(path,d){if(AMB.snowAcc>0){ctx.fillStyle=`rgba(236,242,250,${.7*AMB.snowAcc*(.45+.55*d)})`;path();ctx.fill()}}
 function pine(x,y,h,col){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x,y-h);ctx.lineTo(x+h*.32,y);ctx.lineTo(x-h*.32,y);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(x,y-h*1.25);ctx.lineTo(x+h*.24,y-h*.45);ctx.lineTo(x-h*.24,y-h*.45);ctx.closePath();ctx.fill()}
 
@@ -7221,6 +7271,7 @@ function townClick(sx,sy,e){if(TOWN.cross)return;const h=hitAt(sx,sy),V=townView
   if(h&&h.kind==='tin'){hideTip();townInClick(h.data,e,h);return}
   if(h&&h.kind==='tfount'){hideTip();townTo(FOUNT_X-56,TW_Y0+12,()=>{TOWN.face=1;fountToss()});return}
   if(h&&(h.kind==='tband'||h.kind==='tcan')){hideTip();const k=h.kind==='tband'?'band':'cannery';townTo(h.kind==='tband'?1030:2520,TW_Y0+14,()=>{TOWN.face=1;sfx('click');if(k==='cannery'&&tpDone('cannery'))canneryUI();else tpPanel(k)});return}
+  if(h&&h.kind==='twn'){hideTip();townTo(WNT_X-70,TW_Y0+14,()=>{TOWN.face=1;sfx('click');wnTreeUI()});return}
   if(h&&h.kind==='thv'){hideTip();townTo(HVF_X,TW_Y0+14,()=>{TOWN.face=1;sfx('click');hvFair()});return}
   if(h&&h.kind==='tbld'){const b=TBLD.find(x=>x.id===h.data);if(!b)return;hideTip();try{q9Visit(b.id)}catch(e){}if(b.inside&&TROOMS[b.id])townTo(b.x,TW_Y0+6,()=>townEnter(b.id));else if(b.open)townTo(b.x,TW_Y0+6,()=>{sfx('click');b.open()});else{townTo(b.x,TW_Y0+14);showTip(h,e)}return}
   if(h&&h.kind==='tnpc'){const n=TNPC[h.data];townTo(n.x+(TOWN.x<n.x?-40:40),n.y);n.bub={s:q8Talk(n.n)||q6Talk(n.n)||pick(n.lines),t:0};n.tx=null;n.wait=5;sfx('pop');return}
@@ -7250,8 +7301,8 @@ function townBubble(x,y,s,t){ctx.save();ctx.translate(x,y);ctx.scale(.85,.85);em
 function drawTB(b,d,T,night,V){const L=b.x-b.w/2,base=TW_Y0,lit=night>.3,win=lit?'#ffd88a':rgb(mix([40,50,60],[150,190,210],d)),dim=c=>rgb(mix(hex(c).map(v=>v*.35),hex(c),d*.8+.2));
   if(b.kind==='green'){const L=b.x-b.w/2,base=TW_Y0;ctx.fillStyle=dim('#5a8a4a');ctx.beginPath();ctx.moveTo(L,base);ctx.lineTo(L,base-26);ctx.quadraticCurveTo(b.x,base-40,L+b.w,base-24);ctx.lineTo(L+b.w,base);ctx.fill();ctx.fillStyle=dim('#4a7a3c');for(let i=0;i<14;i++)ctx.fillRect(L+8+i*17,base-24-((i*7)%5),2,6);
     const tree=(x,s,c)=>{ctx.fillStyle=dim('#5a3a22');ctx.fillRect(x-3*s,base-60*s,6*s,40*s);ctx.fillStyle=dim(c);for(const [dx,dy,r] of [[0,-74,22],[-16,-60,16],[16,-62,17]]){ctx.beginPath();ctx.arc(x+dx*s,base+dy*s,r*s,0,7);ctx.fill()}};
-    const fall=hvOn();tree(L+28,1.1,fall?'#d8502e':'#3e7a3a');tree(L+b.w-24,1.25,fall?'#e8a03a':'#4a8a40');
-    if(!hvOn()){ctx.fillStyle=dim('#7a5a3a');ctx.fillRect(b.x-30,base-20,60,5);ctx.fillRect(b.x-26,base-15,4,12);ctx.fillRect(b.x+22,base-15,4,12);ctx.fillRect(b.x-30,base-32,60,4);
+    const fall=hvOn(),snowy=wnOn();if(snowy){ctx.fillStyle=dim('#dfe7f0');ctx.beginPath();ctx.moveTo(L,base);ctx.lineTo(L,base-26);ctx.quadraticCurveTo(b.x,base-40,L+b.w,base-24);ctx.lineTo(L+b.w,base);ctx.fill()}tree(L+28,1.1,snowy?'#e4ecf4':fall?'#d8502e':'#3e7a3a');tree(L+b.w-24,1.25,snowy?'#d8e2ee':fall?'#e8a03a':'#4a8a40');
+    if(!hvOn()&&!wnOn()){ctx.fillStyle=dim('#7a5a3a');ctx.fillRect(b.x-30,base-20,60,5);ctx.fillRect(b.x-26,base-15,4,12);ctx.fillRect(b.x+22,base-15,4,12);ctx.fillRect(b.x-30,base-32,60,4);
       ctx.save();ctx.translate(b.x+70,base-40);ctx.fillStyle=dim('#5a3a22');ctx.fillRect(-2,0,4,40);ctx.fillStyle=dim('#e8d8a8');ctx.fillRect(-34,-14,68,18);ctx.fillStyle=dim('#3a2a14');ctx.font='bold 10px Georgia,serif';ctx.textAlign='center';ctx.fillText('HARBOR GREEN',0,-1);ctx.restore();ctx.textAlign='left'}
     RH2(V,L,base-120,b.w,120,'tbld',b.id);return}
   if(b.kind==='soon'||b.kind==='square'){// boarded lots and the square: a fence, a sign, and room to grow
@@ -7308,6 +7359,9 @@ function drawTown(d,T,top,bot){const nw=performance.now(),dt=TOWN.lt?Math.min(.1
   if(night>.3)for(const [sx,sy,r] of STARS.slice(0,50)){ctx.fillStyle=`rgba(255,255,255,${night*.8})`;ctx.fillRect(cam+(sx*1.4)%V.VW,sy*1.2,r,r)}
   ctx.fillStyle=rgb(mix([14,22,30],[110,140,150],d));ctx.beginPath();ctx.moveTo(cam-10,260);for(let x=-10;x<=V.VW+20;x+=40){const wx=cam+x;ctx.lineTo(wx,230+Math.sin((wx*.4)*.01)*18+Math.sin(wx*.023)*8)}ctx.lineTo(cam+V.VW+20,300);ctx.lineTo(cam-10,300);ctx.fill();
   ctx.fillStyle=rgb(mix([10,20,34],[70,120,150],d));ctx.fillRect(cam-10,280,V.VW+20,TW_Y0-270);
+  // During the Winterlight Festival the street is strung with so many lights that it never gets fully dark: everything from the
+  // pavement up is drawn a good deal brighter at night (the sky and the lake behind stay dark, and 'night' still switches the lights on).
+  if(wnOn())d=d+(1-d)*.4*night;
   // street
   ctx.fillStyle=rgb(mix([24,26,30],[150,140,124],d));ctx.fillRect(cam-10,TW_Y0-10,V.VW+20,10);ctx.fillStyle=rgb(mix([18,18,22],[100,96,90],d));ctx.fillRect(cam-10,TW_Y0,V.VW+20,110);
   ctx.fillStyle=rgb(mix([24,24,28],[120,114,104],d));for(let x=Math.floor((cam-10)/36)*36;x<cam+V.VW+20;x+=36)for(let r=0;r<4;r++)ctx.fillRect(x+(r%2)*18,TW_Y0+6+r*24,32,20);
@@ -7321,7 +7375,7 @@ function drawTown(d,T,top,bot){const nw=performance.now(),dt=TOWN.lt?Math.min(.1
   // the far end: pier over the water
   if(cam+V.VW>2680){ctx.fillStyle=rgb(mix([8,16,28],[60,110,140],d));ctx.fillRect(2900,300,200,210)}
   // buildings (back to front), then street furniture
-  const vis=TBLD.filter(b=>b.x+b.w/2+80>cam&&b.x-b.w/2-80<cam+V.VW);for(const b of vis)drawTB(b,d,T,night,V);if(hvOn())hvStreet(d,T,night,V,cam);
+  const vis=TBLD.filter(b=>b.x+b.w/2+80>cam&&b.x-b.w/2-80<cam+V.VW);for(const b of vis)drawTB(b,d,T,night,V);if(hvOn())hvStreet(d,T,night,V,cam);if(wnOn())wnStreet(d,T,night,V,cam);
   for(const x of TLAMP){if(x<cam-40||x>cam+V.VW+40)continue;ctx.fillStyle=rgb(mix([20,20,24],[60,60,66],d));ctx.fillRect(x-2,TW_Y0-76,4,76);ctx.fillRect(x-8,TW_Y0-80,16,6);ctx.fillStyle=night>.2?'#ffe8a8':rgb(mix([60,60,50],[220,220,200],d));ctx.beginPath();ctx.arc(x,TW_Y0-70,5,0,7);ctx.fill();if(night>.2){ctx.globalCompositeOperation='lighter';glow(x,TW_Y0-70,60,.18*night,'255,210,140');glow(x,TW_Y0+30,80,.06*night,'255,210,140');ctx.globalCompositeOperation='source-over'}}
   RH2(V,FOUNT_X-46,TW_Y0-64,92,70,'tfount',0);
   for(const b of vis){if(!b.inside)continue;const n=[...TOWN.peers.values()].filter(p=>p.z===b.id).length;if(n)townTag(b.x,TW_Y0-128,`${n} inside`,'rgba(30,110,60,.9)')}
@@ -7358,7 +7412,7 @@ function townBar(){const bar=$('visitBar'),z=TOWN.z,n=z?[...TOWN.peers.values()]
   $('visitTxt').innerHTML=TOWN.cross?'⛴ <b>On the ferry</b>':z==='isle'?`🌲 <b>Pine Island</b>${TOWN.st==='on'?` · ${n?`${n} other angler${n>1?'s':''} here`:'Just you and the islanders right now'}`:''}`:z?`🏘️ <b>${TROOMS[z].n}</b>${TOWN.st==='on'?` · ${n?`${n} other angler${n>1?'s':''} here`:'Nobody else in here right now'}`:''}`:TOWN.st==='on'?`🏘️ <b>Lantern Harbor</b> · ${n?`${n} other angler${n>1?'s':''} in town`:'Just you and the locals right now'}`:TOWN.st==='wait'?'🏘️ <b>Lantern Harbor</b> · Looking for other anglers…':'🏘️ <b>Lantern Harbor</b>';$('visitTxt').hidden=$('scene').clientWidth<560;
   $('visitBtns').innerHTML=(TOWN.st==='on'?'<button class="jig ib" id="tbChat" title="Chat"><span>💬</span><small>Chat</small></button>':'')+'<button class="ghost ib" id="tbGo" title="Go to a place in town"><span>📍</span><small>Go to</small></button>'+(z==='isle'?'<button class="ghost ib" id="tbFerry" title="Ferry back to Lantern Harbor"><span>⛴</span><small>Ferry</small></button>':z?'<button class="ghost ib" id="tbOut" title="Back to the street"><span>🚪</span><small>Street</small></button>':'')+'<button class="ghost ib" id="tbLeave" title="Leave town"><span>⛵</span><small>Leave</small></button>';
   const on=(id,f)=>{const b=$(id);if(b)b.onclick=e=>{e.stopPropagation();f()}};on('tbChat',townChatUI);on('tbGo',townGoUI);on('tbLeave',closeTown);on('tbOut',()=>townTo(TROOM_DOOR+20,TW_Y0+6,townExit));on('tbFerry',()=>townTo(ISLE_DOCK+40,TW_Y0+14,()=>{TOWN.face=-1;ferryCross('town')}));bar.classList.add('vb-y');bar.hidden=false}
-function townTip(h){if(h.kind==='tisl'||h.kind==='tisn')return isleTip(h);if(h.kind==='tbld'&&h.data==='ferry')return tpDone('ferry')?'<b>Ferry to Pine Island</b><small>Old Pete runs her across for $'+money(FERRY_FARE)+'. The ride home is free.</small>':tpActive('ferry')?'<b>Ferry Landing</b><small>The town is fixing the ferry together. Tap to chip in.</small>':'<b>Ferry Landing</b><small>The ferry is out of service. Someday it might take you somewhere new.</small>';if(h.kind==='tband'||h.kind==='tcan'){const k=h.kind==='tband'?'band':'cannery',D=TPK[k];return tpDone(k)?`<b>${D.n2}</b><small>${D.done}</small>`:`<b>${D.n}</b><small>${tpActive(k)?'A lake-wide rebuild. Tap to chip in.':'Opens after the bandstand is rebuilt.'}</small>`}if(h.kind==='thv'){const P=HV().pie;return `<b>Harvest Fair</b><small>Apple bobbing for prize tickets and the daily pie contest${P&&P.d===todayKey()?' · you’ve entered today':''}</small>`}if(h.kind==='tfount'){const st=townDay();return `<b>Wishing fountain</b><small>${st.wish?'You’ve made today’s wish.':`Toss in $${money(fountCost())} and make a wish. Once a day.`}</small>`}if(h.kind==='tin'){const R=TROOMS[TOWN.z];if(h.data==='keeper'&&R)return `<b>${R.keeper.n}</b><small>${{tackle:'Tap to see today’s stock',post:'Tap to send a parcel',station:'Tap to request a song'}[TOWN.z]||'Tap to say hi'}</small>`;const q=TIN_TIP[h.data];return q?`<b>${q[0]}</b><small>${q[1]}</small>`:''}if(h.kind==='tbld'){const b=TBLD.find(x=>x.id===h.data);return b?`<b>${b.n}</b><small>${b.sub}${b.open||b.inside?' · tap to go in':''}</small>`:''}if(h.kind==='tnpc'){const n=TNPC[h.data];return `<b>${n.n}</b><small>Tap to say hi</small>`}if(h.kind==='tpeer'){const p=TOWN.peers.get(h.data);return p?`<b>${esc(p.name)}</b><small>In town</small>`:''}return ''}
+function townTip(h){if(h.kind==='tisl'||h.kind==='tisn')return isleTip(h);if(h.kind==='tbld'&&h.data==='ferry')return tpDone('ferry')?'<b>Ferry to Pine Island</b><small>Old Pete runs her across for $'+money(FERRY_FARE)+'. The ride home is free.</small>':tpActive('ferry')?'<b>Ferry Landing</b><small>The town is fixing the ferry together. Tap to chip in.</small>':'<b>Ferry Landing</b><small>The ferry is out of service. Someday it might take you somewhere new.</small>';if(h.kind==='tband'||h.kind==='tcan'){const k=h.kind==='tband'?'band':'cannery',D=TPK[k];return tpDone(k)?`<b>${D.n2}</b><small>${D.done}</small>`:`<b>${D.n}</b><small>${tpActive(k)?'A lake-wide rebuild. Tap to chip in.':'Opens after the bandstand is rebuilt.'}</small>`}if(h.kind==='twn'){const n=wnLit();return `<b>The Giving Tree</b><small>${n>=4?'Every section is lit, star and all':`${n} of 4 sections lit`} · fill Santa’s Sack together to light it</small>`}if(h.kind==='thv'){const P=HV().pie;return `<b>Harvest Fair</b><small>Apple bobbing for prize tickets and the daily pie contest${P&&P.d===todayKey()?' · you’ve entered today':''}</small>`}if(h.kind==='tfount'){const st=townDay();return `<b>Wishing fountain</b><small>${st.wish?'You’ve made today’s wish.':`Toss in $${money(fountCost())} and make a wish. Once a day.`}</small>`}if(h.kind==='tin'){const R=TROOMS[TOWN.z];if(h.data==='keeper'&&R)return `<b>${R.keeper.n}</b><small>${{tackle:'Tap to see today’s stock',post:'Tap to send a parcel',station:'Tap to request a song'}[TOWN.z]||'Tap to say hi'}</small>`;const q=TIN_TIP[h.data];return q?`<b>${q[0]}</b><small>${q[1]}</small>`:''}if(h.kind==='tbld'){const b=TBLD.find(x=>x.id===h.data);return b?`<b>${b.n}</b><small>${b.sub}${b.open||b.inside?' · tap to go in':''}</small>`:''}if(h.kind==='tnpc'){const n=TNPC[h.data];return `<b>${n.n}</b><small>Tap to say hi</small>`}if(h.kind==='tpeer'){const p=TOWN.peers.get(h.data);return p?`<b>${esc(p.name)}</b><small>In town</small>`:''}return ''}
 
 // ==PINE ISLAND== The ferry is the third town project. Once it runs, Old Pete takes you across to Pine Island,
 // where the families of drowned Hollow Pines settled in 1938. The island is a zone of the town room ('isle'),
@@ -8143,6 +8197,7 @@ async function openCatchCard(fid){const c=await makeCatchCard(fid);if(!c)return;
 
 // ---------- Title screen & updates ----------
 const UPDATES=[
+ {v:181,hd:1,n:'Winterlight Festival',items:[`The Winterlight Festival${WN_FROM?` runs from ${new Date(WN_FROM).toLocaleDateString('en-US',{month:'long',day:'numeric'})} to ${wnEnds()}`:' is on its way'}. Christmas comes to Lantern Lake.`,'Snow settles on every shore, the Headwaters included: white pines, flurries over the water, and one tree on each far shore strung with lights. It is only for show, so the weather and the fish behave as usual. There is a new title screen too.','Everyone gets a Christmas sweater and Santa hat the first time they play during the festival. Change it or take it off under Costume in Settings.','Five festival fish: the Gingerbream at Dock Pond, the Candy Cane Pike at Reed Lake, the Tinsel Trout at Fork River, the Snowflake Shiner at Misty Bay and the legendary Old Saint Pickerel at Deepwater Basin at night. They get their own section at the top of the Logbook.','Santa’s Sack: open the new Winterlight app on your phone and give fish from your cooler to one sack for the whole lake. At 25%, 50%, 75% and 100%, everyone who has given at least 10 points gets a reward: $25,000, 3 Lucky Potions, Santa’s Sleigh for your yard, then $100,000 and a trophy.','The Giving Tree: a big tree on Harbor Green in Lantern Harbor. Each quarter of the sack switches on another section of its lights, and a full sack lights the star. Main street is strung with lights and wreaths.','Advent calendar: a door a day from December 1 to 25 in the Winterlight app. Cash, potions, an Elf hat, Reindeer antlers, a Santa suit, a Pile of Presents for your yard, and $100,000 with a trophy behind door 25. Doors you missed wait for you.','Eight Winterlight pieces in the Shop: a Christmas Tree, a Light-Up Reindeer, Nutcracker Guards, Candy Cane Path Lights, a Christmas Wreath, Roofline Lights, Window Candles and Dock Lights. They leave the Shop when the festival ends, and anything you own is yours to keep.','The Harvest Festival is over: its decor has left the Shop, and what you own stays yours.']},
  {v:180,hd:1,n:'A Clear Cabin Floor',items:['On phones, the Step outside, Decorate, Arrange and Head back out buttons no longer sit over your cabin floor. They now live just under the room, where the idle cast bar used to be, so you can see the whole room and tap your pet, your bed and your rug.']},
  {v:179,hd:1,n:'Tidier Phone Notifications',items:['On phones, notifications no longer cover the screen. Reward cards now sit over the title bar instead of the lake and leave sooner, faster still when several are queued. Tap one to dismiss it.','A phone alert (a text, a finished bounty, a call for help) is now one slim line above the bottom bar instead of the phone rising over your buttons. Tap it to open the phone, or the × to dismiss it.','The catch line at the top of the lake stays on one line.','The raid bar is two thin rows on phones, for lake monsters and the Big Hatch.']},
  {v:178,hd:1,n:'The Big Hatch',items:['The live lake reaches the Headwaters. Anglers on the same mountain water now see each other in real time, in canoes, with name tags, catches and emotes. Each of the five waters is its own spot.','The Big Hatch, the Headwaters’ own raid. When two or more of you share a mountain water, now and then a huge hatch boils off it. Land 40 fish per angler together within 3 minutes and the Hatch King rises.','Fish count, not pounds, so everyone helps the same. A fish caught on the fly that matches your hatch counts double, which is one more reason to fill the fly box.','Everyone who landed a fish is paid the bounty, and it grows with the group: $8,000 for each angler who helped at Miller’s Run, up to $30,000 for each at Mirror Tarn, counting up to four anglers. You also get a Mill Bait. Your third Big Hatch earns the Hatch King bobber.','Lake monster raids and calls for help stay down on the lake.']},
@@ -8330,7 +8385,7 @@ let titleOn=false,titleRAF=0;
 function showTitle(){titleOn=true;$('titleScreen').hidden=false;
  try{$('tNew').hidden=+(localStorage.getItem('ll-upd-seen')||0)>=UPDATES[0].v}catch(e){$('tNew').hidden=true}
 
- {const sp=hwOn(),hv=hvOn(),rb=$('tRibbon'),nm=sp?'Halloween Update':UPDATES[0].hd?'The Headwaters':hv?'Harvest Festival':`${UPDATES[0].n} Update`;$('titleScreen').classList.toggle('spooky',sp);$('titleScreen').classList.toggle('harvest',hv);rb.querySelector('.trb-txt').textContent=nm;rb.setAttribute('aria-label',`New: ${nm}. See what’s new`);rb.hidden=!(sp||hv||(S&&S.total>0));$('tGo').textContent=S&&S.total>0?'Continue':'Go fishing'}
+ {const sp=hwOn(),hv=hvOn(),wn=wnOn(),rb=$('tRibbon'),nm=sp?'Halloween Update':wn?'Winterlight Festival':UPDATES[0].hd?'The Headwaters':hv?'Harvest Festival':`${UPDATES[0].n} Update`;$('titleScreen').classList.toggle('spooky',sp);$('titleScreen').classList.toggle('harvest',hv);$('titleScreen').classList.toggle('winter',wn);rb.querySelector('.trb-txt').textContent=nm;rb.setAttribute('aria-label',`New: ${nm}. See what’s new`);rb.hidden=!(sp||hv||wn||(S&&S.total>0));$('tGo').textContent=S&&S.total>0?'Continue':'Go fishing'}
  $('tSave').innerHTML=S&&S.total>0?`<b>Day ${S.day} · $${money(S.coins)}</b><span>${S.total.toLocaleString()} fish landed${S.mp&&S.mp.id&&SETS().cloud!==false?' · ☁ Cloud sync on':''}${hwOn()&&S.hw&&S.hw.pk?` · ${S.hw.pk} pumpkin${S.hw.pk===1?'':'s'} found`:''}</span>${S.mp&&S.mp.titleNote?`<em>${esc(S.mp.titleNote)}</em>`:''}`:'A fresh lake is waiting.';
  cancelAnimationFrame(titleRAF);titleRAF=requestAnimationFrame(drawTitle);setTimeout(()=>{const g=$('tGo');if(g)g.focus()},50)}
 function hideTitle(){titleOn=false;$('titleScreen').hidden=true;cancelAnimationFrame(titleRAF)}
@@ -8340,6 +8395,7 @@ const TL={lan:Array.from({length:9},(_,i)=>({x:Math.random(),y:.5+Math.random()*
 function drawTitle(now){if(!titleOn)return;const c=$('titleCv'),x=c.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W=c.clientWidth,H=c.clientHeight;
  if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}x.setTransform(dpr,0,0,dpr,0,0);const T=now/1000,HZ=Math.round(H*.6);
  if(hwOn()){const dt=Math.min(.05,(now-(TLS.lt||now))/1000);TLS.lt=now;drawTitleHW(x,W,H,T,dt);titleRAF=requestAnimationFrame(drawTitle);return}
+ if(wnOn()){drawTitleWN(x,W,H,T);titleRAF=requestAnimationFrame(drawTitle);return}
  const hv=hvOn();
  let g=x.createLinearGradient(0,0,0,HZ);g.addColorStop(0,'#241c48');g.addColorStop(.35,'#6a2f62');g.addColorStop(.7,'#e0624a');g.addColorStop(1,'#ffc46a');x.fillStyle=g;x.fillRect(0,0,W,HZ);
  x.fillStyle='rgba(255,250,230,.8)';for(let i=0;i<40;i++){const sx=(i*137.5)%W,sy=(i*61.7)%(HZ*.35);x.globalAlpha=.25+.35*Math.sin(T*1.3+i);x.fillRect(sx,sy,1.6,1.6)}x.globalAlpha=1;
@@ -8407,7 +8463,7 @@ function ambient(dt){
   AMB.rock*=Math.exp(-dt*.75);
   const X=WX[S.wx.id],e=Math.min(1,dt*.25);
   AMB.cover+=(X.cover-AMB.cover)*e;AMB.wind+=(X.wind-AMB.wind)*e;AMB.rainK+=((X.rain||0)-AMB.rainK)*e;AMB.snowK+=((X.snow||0)-AMB.snowK)*e;AMB.fogK+=((S.wx.id==='fog'?1:0)-AMB.fogK)*e;
-  AMB.snowAcc=Math.max(0,Math.min(1,AMB.snowAcc+(S.wx.id==='snow'?dt/60:-dt/90)));
+  AMB.snowAcc=Math.max(wnOn()?WN_SNOW:0,Math.min(1,AMB.snowAcc+(S.wx.id==='snow'?dt/60:-dt/90)));
   if(AMB.rainK>1)for(const r of AMB.drops){r.y+=r.v*dt;r.x+=r.v*dt*AMB.wind/250;if(r.y>400){r.y=rnd(-40,0);r.x=rnd(-120,830)}}
   if(AMB.snowK>1)for(const f of AMB.flakes){f.y+=f.v*dt;f.x+=(AMB.wind*.5+Math.sin(f.y/20+f.p)*12)*dt;if(f.y>400){f.y=-5;f.x=rnd(-100,830)}if(f.x>860)f.x=-50}
   if(AMB.rainK>20&&Math.random()<AMB.rainK*dt*.05)AMB.rings.push({x:rnd(190,800),y:rnd(228,395),t:0});
@@ -8490,7 +8546,7 @@ function draw0(now){
   if(AMB.cover>.05){ctx.fillStyle=rgb(mix([34,38,50],[150,156,168],d),Math.min(.9,AMB.cover*.85));for(let i=0;i<12;i++){const x=((i*90+T*AMB.wind*.25)%1080)-140,y=12+(i%3)*16;ctx.beginPath();ctx.ellipse(x,y,80,26,0,0,7);ctx.fill()}}
   ctx.strokeStyle=rgb(mix([20,20,30],[40,44,56],d),.85);ctx.lineWidth=1.4;
   for(const f of AMB.birds)for(const b of f.b){const x=f.x+b.dx,y=f.y+b.dy,w=Math.sin(T*9+b.p)*3;ctx.beginPath();ctx.moveTo(x-6,y-w);ctx.quadraticCurveTo(x-3,y-1,x,y);ctx.quadraticCurveTo(x+3,y-1,x+6,y-w);ctx.stroke()}
-  scnDraw('back',d,T,loc);drawBackdrop(WL(loc),d,T);if(!isRealm(loc)&&loc!=='transit')hvBack(WL(loc),d);scnDraw('sky',d,T,loc);
+  scnDraw('back',d,T,loc);SNOWK=wnOn()&&!isRealm(loc)?(loc==='steam'?.3:.62):0;try{drawBackdrop(WL(loc),d,T)}finally{SNOWK=0}if(!isRealm(loc)&&loc!=='transit'){hvBack(WL(loc),d);wnBack(WL(loc),d,T)}scnDraw('sky',d,T,loc);
   const RL=isRealm(loc),PT=loc==='transit'&&trvPortal();
   // water
   if(RL)realmScene(loc,d,T);else if(PT)drawVortex(T);else{const wt=W(WL(loc==='transit'?TRV.to:loc)).tint,wl=mix([10,18,30],wt[0],d*.85+.1),wd=mix([4,8,16],wt[1],d*.7+.2);
@@ -8524,7 +8580,7 @@ function draw0(now){
   const ff=RL||PT?0:Math.max(0,night*1.3-.2);if(ff>0)for(const f of AMB.flies){const x=f.x+Math.sin(T*.6+f.p)*8,y=f.y+Math.cos(T*.5+f.p*2)*5,a=ff*Math.max(0,Math.sin(T*2+f.p*3));if(a>.05){glow(x,y,5,a*.5,'210,255,120');ctx.fillStyle=`rgba(230,255,150,${a})`;ctx.fillRect(x-.8,y-.8,1.6,1.6)}}
   if(loc==='bay')drawGhostWake(d,T);
   drawBoat(d,T);liveTop(d,T,loc);if(RL)realmFront(loc,T);
-  if(!home&&loc!=='transit')drawLocFront(loc,d,T);
+  if(!home&&loc!=='transit'){SNOWK=wnOn()&&!isRealm(loc)?(loc==='steam'?.2:.5):0;try{drawLocFront(loc,d,T)}finally{SNOWK=0}}
   if(loc==='pond')drawDrones(d,T);
   if(S.sleep)drawSleep(d,T);
   if(loc==='transit'){ctx.textAlign='center';ctx.font='800 26px Sniglet, "Trebuchet MS", sans-serif';ctx.fillStyle='rgba(0,0,0,.35)';const hd=TRV.label||`${TRV.dir<0?'Heading back to':'Heading to'} ${placeName(TRV.to)}`;ctx.fillText(hd,402,82);ctx.fillStyle='#fff6e6';ctx.fillText(hd,400,80);ctx.textAlign='left'}
@@ -8532,7 +8588,7 @@ function draw0(now){
   for(const f of fx){const bx=BOB.x,by=BOB.y;ctx.strokeStyle=`rgba(255,255,255,${1-f.t})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(bx,by+2,6+f.t*30,2+f.t*8,0,0,7);ctx.stroke();
     }
   setBase();
-  if(!RL&&!PT){drawWeatherFront(d,T);hvLeaves(d,T)}
+  if(!RL&&!PT){drawWeatherFront(d,T);hvLeaves(d,T);wnFlakes(d,T)}
   if(fade>0){ctx.fillStyle=`rgba(4,8,14,${Math.min(1,fade)})`;ctx.fillRect(0,0,800,400)}
 }
 function drawLighthouse(d,T,night){
@@ -8671,7 +8727,7 @@ function drawShack0(d,h,T){
   if(has('chimes')){const cx=x-3,cy=y+3;ctx.strokeStyle=dark;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx,cy+5);ctx.stroke();ctx.fillStyle=rgb(mix([60,60,60],[200,200,190],d));
     for(let i=0;i<4;i++){const sw=Math.sin(T*2.2+i)*1.5;ctx.fillRect(cx-4+i*2.5+sw,cy+6,1,6+i%2*2)}}
   if(has('lantern')){const lx=G.door+17,ly=222;ctx.fillStyle=dark;ctx.fillRect(lx-1,ly-4,3,1.5);ctx.fillStyle=lit(d)?'#ffdc8a':'#c8b890';ctx.fillRect(lx-1.5,ly-2,4,6);if(lit(d))glow(lx,ly+1,20,.5*(1-d))}
-  hwHouse(G,wins,d,T);hvHouse(G,wins,d,T);hvHouse2(G,wins,d,T);
+  hwHouse(G,wins,d,T);hvHouse(G,wins,d,T);hvHouse2(G,wins,d,T);wnHouse(G,wins,d,T);
   drawTrophies(G);
 }
 function drawTrophies(G){
@@ -8919,7 +8975,8 @@ const YI={
   birch:{ox:0,oy:242,w:24,h:114,def:[[12,242],[136,242]]},
   steeple:{ox:186,oy:330,w:34,h:84,def:[[124,324]]},hpsign:{ox:0,oy:0,w:44,h:32,def:[[96,262]]},feasttable:{ox:0,oy:0,w:90,h:30,def:[[30,300]]},lodgesign:{ox:0,oy:0,w:48,h:44,def:[[150,268]]},birdbath:{ox:0,oy:0,w:30,h:34,def:[[150,322]]},birdhouse:{ox:0,oy:0,w:24,h:68,def:[[106,308]]},carvedbear:{ox:0,oy:0,w:24,h:46,def:[[168,314]]},xingsign:{ox:0,oy:0,w:28,h:54,def:[[92,326]]},lodgerocker:{ox:0,oy:0,w:34,h:42,def:[[132,312]]},transit:{ox:0,oy:0,w:28,h:44,def:[[112,330]]},antlerrack:{ox:0,oy:0,w:30,h:54,def:[[160,300]]},mgbell:{ox:0,oy:0,w:34,h:46,def:[[120,292]]},wscale:{ox:0,oy:0,w:40,h:52,def:[[178,300]]},tractor:{ox:0,oy:0,w:40,h:30,def:[[100,360]]},goldturkey:{ox:0,oy:0,w:34,h:40,def:[[-30,330]]},jacks:{ox:141,oy:294,w:48,h:26,def:[[141,294]]},scarecrow:{ox:44,oy:312,w:30,h:44,def:[[44,312]]},tombstones:{ox:28,oy:369,w:46,h:22,def:[[28,369]]},cauldron:{ox:130,oy:380,w:24,h:28,def:[[130,380]]},
   cornstalks:{ox:70,oy:300,w:34,h:36,def:[[70,300]]},harvtable:{ox:170,oy:372,w:50,h:26,def:[[170,372]]},cornucopia:{ox:118,oy:300,w:42,h:22,def:[[118,300]]},
-  pumpkinpatch:{ox:61,oy:385,w:56,h:14,def:[[61,385]]},wheelbarrow:{ox:100,oy:347,w:44,h:33,def:[[100,347]]},ciderpress:{ox:44,oy:352,w:60,h:46,def:[[44,352]]},maple:{ox:14,oy:296,w:57,h:83,def:[[14,296]]},hayride:{ox:94,oy:396,w:89,h:62,def:[[94,396]]}};
+  pumpkinpatch:{ox:61,oy:385,w:56,h:14,def:[[61,385]]},wheelbarrow:{ox:100,oy:347,w:44,h:33,def:[[100,347]]},ciderpress:{ox:44,oy:352,w:60,h:46,def:[[44,352]]},maple:{ox:14,oy:296,w:57,h:83,def:[[14,296]]},hayride:{ox:94,oy:396,w:89,h:62,def:[[94,396]]},
+  xmastree:{ox:0,oy:0,w:38,h:72,def:[[58,318]]},lightdeer:{ox:0,oy:0,w:32,h:36,def:[[112,352]]},nutcrackers:{ox:0,oy:0,w:28,h:34,def:[[150,300]]},candycanes:{ox:0,oy:0,w:46,h:16,def:[[40,372]]},sleigh:{ox:0,oy:0,w:64,h:28,def:[[84,392]]},giftpile:{ox:0,oy:0,w:30,h:16,def:[[78,322]]}};
 // v156 and earlier anchored these five at their top-left corner, so they couldn't come up to the house. Saves shift them once so they stay put.
 const YRE={pumpkinpatch:[27,15],wheelbarrow:[22,33],ciderpress:[32,46],maple:[26,74],hayride:[46,64]};
 const YIDS=Object.keys(YI),yQty=id=>YI[id].unit?yInv(id):YI[id].def.length;
@@ -9011,6 +9068,7 @@ function yDraw(id,d,T,night,ph){
   else if(id==='jacks'||id==='scarecrow'||id==='tombstones'||id==='cauldron')hwLandOne(id,d,T);
   else if(id==='cornstalks'||id==='harvtable'||id==='cornucopia')hvLandOne(id,d,T);
   else if(id==='pumpkinpatch'||id==='wheelbarrow'||id==='ciderpress'||id==='maple'||id==='hayride')hvLand2(id,d,T);
+  else if(WN_LAND[id])wnLand(id,d,T);
   else if(YI[id]&&YI[id].fruit)treeDraw(YI[id].fruit,d,T,YCUR);
   else if(id==='plot')plotDraw(d,T,YCUR);
   else if(id==='pethouse'){petHouseDraw(d);petTrimDraw(d)}
@@ -9037,7 +9095,7 @@ function drawInland(d,T){const g1=C2([16,26,22],[66,92,54],d);
   ctx.fillStyle=g1;ctx.beginPath();ctx.moveTo(-830,215);ctx.lineTo(-64,215);ctx.quadraticCurveTo(-14,217,0,232);ctx.lineTo(3,233);ctx.lineTo(3,400);ctx.lineTo(-830,400);ctx.fill();
   if(AMB.snowAcc>0){ctx.fillStyle=`rgba(234,240,248,${.65*AMB.snowAcc*(.5+.5*d)})`;ctx.fill()}
   const pc=C2([10,18,16],[38,66,46],d),pc2=C2([14,24,20],[52,84,56],d);
-  for(let x=-820;x<-50;x+=17){const h=22+((x*7919)%13+13)%13;pine(x,217,h,(x/17|0)%2?pc:pc2)}hvInland(d);
+  for(let x=-820;x<-50;x+=17){const h=22+((x*7919)%13+13)%13;pine(x,217,h,(x/17|0)%2?pc:pc2)}hvInland(d);wnInland(d);
   ctx.fillStyle=C2([24,36,26],[110,136,70],d);for(let x=-820;x<0;x+=9)ctx.fillRect(x,226+Math.sin(x)*3,2,-8-Math.sin(x*3)*4);
   // soft patches and tufts so the open ground isn't flat
   ctx.fillStyle=C2([20,32,26],[76,104,60],d);for(let i=0;i<46;i++){const x=-820+((i*7919)%820),y=244+((i*104729)%150);ctx.beginPath();ctx.ellipse(x,y,10+(i%4)*4,2.5+(i%3),0,0,7);ctx.fill()}
@@ -9963,7 +10021,7 @@ setInterval(()=>{const on=joyOn(),j=$('joy'),ab=$('actBtn');if(j.hidden===on)j.h
   let a=on?actNear():null;if(on&&!a&&TOWN.on&&(!TOWN.z||TOWN.z==='isle')&&!TOWN.cross&&TOWN.tx==null)a={go:1,label:'📍 Go to…'};ACT.cur=a;const sig=a?a.label:'';if(sig!==ACT.sig){ACT.sig=sig;ab.textContent=sig;ab.hidden=!a}},200);
 $('actBtn').onclick=e=>{e.stopPropagation();actDo()};
 // "Go to…": every place on Lantern Harbor's street, and your character walks there.
-function townGoUI(){if(TOWN.z==='isle'){const B=$('plotBody');$('plotEye').textContent='Pine Island';$('plotTitle').textContent='Go to…';B.innerHTML=`<div class="go-list">${ISLE_SPOTS.map(s=>`<button class="ghost" data-go="${s.x}">${esc(s.n)}</button>`).join('')}</div>`;$('plotModal').hidden=false;B.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{$('plotModal').hidden=true;townTo(+b.dataset.go,TW_Y0+16);sfx('click')});return}const B=$('plotBody'),P=[...TBLD.filter(b=>b.kind!=='soon'||b.open||(b.id==='cannery'&&(tpActive('cannery')||tpDone('cannery')))).map(b=>[b.n,b.x]),['Town Square fountain',FOUNT_X-40],['Bandstand',1030],...(hvOn()?[['Harvest Fair',HVF_X]]:[])].sort((a,b)=>a[1]-b[1]);
+function townGoUI(){if(TOWN.z==='isle'){const B=$('plotBody');$('plotEye').textContent='Pine Island';$('plotTitle').textContent='Go to…';B.innerHTML=`<div class="go-list">${ISLE_SPOTS.map(s=>`<button class="ghost" data-go="${s.x}">${esc(s.n)}</button>`).join('')}</div>`;$('plotModal').hidden=false;B.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{$('plotModal').hidden=true;townTo(+b.dataset.go,TW_Y0+16);sfx('click')});return}const B=$('plotBody'),P=[...TBLD.filter(b=>b.kind!=='soon'||b.open||(b.id==='cannery'&&(tpActive('cannery')||tpDone('cannery')))).map(b=>[b.n,b.x]),['Town Square fountain',FOUNT_X-40],['Bandstand',1030],...(hvOn()?[['Harvest Fair',HVF_X]]:[]),...(wnOn()?[['The Giving Tree',WNT_X-70]]:[])].sort((a,b)=>a[1]-b[1]);
   $('plotEye').textContent='Lantern Harbor';$('plotTitle').textContent='Go to…';B.innerHTML=`<div class="go-list">${P.map(([n,x],i)=>`<button class="ghost" data-go="${x}">${esc(n)}</button>`).join('')}</div>`;$('plotModal').hidden=false;
   B.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{$('plotModal').hidden=true;if(TOWN.z){townExit();setTimeout(()=>townTo(+b.dataset.go,TW_Y0+16),300)}else townTo(+b.dataset.go,TW_Y0+16);sfx('click')})}
 function walkCtx(){const c=yardCtx();if(!c||YED.on||dockFishing()||!S.sleep)return '';const ph=S.sleep.ph;return (c==='home'&&ph==='yard')||(c==='friend'&&ph==='door')?c:''}
@@ -11510,7 +11568,7 @@ function hwDock(d,T){
     ctx.strokeStyle=rgb(mix([30,24,20],[90,60,36],d));ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(sx+5,240);ctx.lineTo(sx+24,224);ctx.stroke();ctx.strokeStyle='rgba(220,220,220,.4)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(sx+24,224);ctx.lineTo(sx+30,282);ctx.stroke()})
   dk('mums',()=>{for(const [mx,my,k] of [[192,272,0],[202,269,1]]){ctx.fillStyle=rgb(mix([40,22,16],[176,96,60],d));ctx.beginPath();ctx.moveTo(mx-4,my-5);ctx.lineTo(mx+4,my-5);ctx.lineTo(mx+3,my);ctx.lineTo(mx-3,my);ctx.fill();
     const fc=k?[240,186,62]:[230,118,40];for(let i=0;i<9;i++){const a=i/9*Math.PI,r=3.4+(i%2);ctx.fillStyle=rgb(mix(fc.map(v=>v*.2),fc,d*.85+.1));ctx.beginPath();ctx.arc(mx+Math.cos(a)*r*1.2,my-6-Math.sin(a)*r,1.7,0,7);ctx.fill()}}},-26)
-  hvDock2(d,T);
+  hvDock2(d,T);wnDock(d,T);
   if(has('floatjacks'))for(let i=0;i<4;i++)jack(262+i*30,316+(i%2)*10+Math.sin(T*1.4+i)*1.5,.85,d,T);
 }
 function drawGhostShip(d,T){
@@ -12939,12 +12997,12 @@ const XKIND={
   yard:{name:it=>{const [c]=String(it).split('|');return `Best yard of the week: $${money(+c)}`},give:it=>{const [c]=String(it).split('|');S.coins+=+c||0;S.trophies.unshift({name:'Best Yard',water:'pond',type:'big',score:'Most liked',day:S.day});celebrate({lbl:'Best yard!',r:'L',name:'Your yard got the most likes',sub:`+$${money(+c)} and a trophy`,icon:cupSvg});return true}},
   chal:{name:it=>{const [k,c,o,f]=String(it).split('|');const fn=FI(f)?FI(f).n:f;return k==='win'?`Challenge won vs ${o} (${fn}): $${money(+c)}`:k==='tie'?`Challenge tie with ${o}: $${money(+c)} back`:`Challenge refund (${o}): $${money(+c)}`},give:it=>{const [k,c,o]=String(it).split('|');S.coins+=+c||0;if(k==='win')celebrate({lbl:'Challenge won!',r:'R',name:`You beat ${o}`,sub:`+$${money(+c)}`,icon:cupSvg});else showToast(`+$${money(+c)}`,k==='tie'?'Challenge tie':'Challenge refund');return true}}};
 XKIND.cos={name:it=>ITEM_BY[it]?`${ITEM_BY[it].n} (${KIND_LBL[kindOf(it)]||'cosmetic'})`:'a parcel',give:(it,n)=>{if(!ITEM_BY[it])return false;const P=PNT();P.own[it]=(P.own[it]||0)+1;storeDirty=true;celebrate({lbl:'A parcel for you!',r:ITEM_BY[it].t||'R',name:ITEM_BY[it].n,sub:`A ${KIND_LBL[kindOf(it)]||'cosmetic'} for your locker`,icon:svgI('crown','#ffd05a')});return true}};
-function mpSyncExtras(body){const m=mpS(),h=S.hw;if(SETS().push){try{const al=alertsDue(),sig=al.map(a=>a.k+Math.round(a.due/6e4)).join(',');if(sig!==m.alSig){m.alSig=sig;body.alerts=al}}catch(e){}}if(h&&h.gg>(h.ggSent||0))body.ev={id:HW_ID,w:h.gg};if(m.mdmg>0)body.mdmg=Math.round(m.mdmg);if(hvOn()||(S.hv&&S.hv.pts)){body.hvq=1;if(m.hvb>0)body.hvb=Math.round(m.hvb)}{const ms=mstTotal(),nw=Date.now();if(ms>0&&(ms!==m.msSent||nw-(m.msQ||0)>9e5)){body.msq=1;m.msQ=nw;if(ms!==m.msSent){body.ms=ms;m.msSent=ms}}}if(hvOn()||(S.hv&&S.hv.tk&&!S.hv.tkDone)){body.hvtq=1;if(m.hvtDirty&&TKY())body.hvt=tkScore(TKY())}if(m.chw&&Object.keys(m.chw).length)body.chw=m.chw;body.gbSeen=m.gbSeen||0}
+function mpSyncExtras(body){const m=mpS(),h=S.hw;if(SETS().push){try{const al=alertsDue(),sig=al.map(a=>a.k+Math.round(a.due/6e4)).join(',');if(sig!==m.alSig){m.alSig=sig;body.alerts=al}}catch(e){}}if(h&&h.gg>(h.ggSent||0))body.ev={id:HW_ID,w:h.gg};if(m.mdmg>0)body.mdmg=Math.round(m.mdmg);if(hvOn()||(S.hv&&S.hv.pts)){body.hvq=1;if(m.hvb>0)body.hvb=Math.round(m.hvb)}if(wnOn()||(S.wn&&S.wn.pts)){body.wnq=1;if(m.wnb>0)body.wnb=Math.round(m.wnb)}{const ms=mstTotal(),nw=Date.now();if(ms>0&&(ms!==m.msSent||nw-(m.msQ||0)>9e5)){body.msq=1;m.msQ=nw;if(ms!==m.msSent){body.ms=ms;m.msSent=ms}}}if(hvOn()||(S.hv&&S.hv.tk&&!S.hv.tkDone)){body.hvtq=1;if(m.hvtDirty&&TKY())body.hvt=tkScore(TKY())}if(m.chw&&Object.keys(m.chw).length)body.chw=m.chw;body.gbSeen=m.gbSeen||0}
 // Supporters get the Mythic Lantern Keeper kit once. It stays theirs.
 const SUP_KIT=['leviathan','r_starforged','b_sun'];
 function supKit(){if(S.supKit)return;const P=PNT();for(const id of SUP_KIT)P.own[id]=Math.max(1,P.own[id]|0);const cb=CAB();try{cabSync()}catch(e){}cb.own.eternal=1;try{cabSync()}catch(e){}S.supKit=1;storeDirty=true;save();
   setTimeout(()=>celebrate({lbl:'Mythic! Thank you, supporter',r:'M',name:'The Lantern Keeper kit',sub:'Aurora Leviathan paint, Starforged rod, Pocket Sun bobber and the Eternal Lantern for your cabin. Find them in Crates → Locker and Decorate.',icon:svgI('crown','#ff8fb8')}),4500)}
-function mpSyncDone(body,r){const m=mpS();try{if(r.inv)showInvites(r.inv);blocksLoad()}catch(e){}try{if(r.beta)betaGrant()}catch(e){}try{if(r.sup!==undefined){const was=!!S.sup;S.sup=r.sup?1:0;if(S.sup&&!was&&!S.supThanked){S.supThanked=1;setTimeout(()=>showToast('Thank you for supporting Lantern Lake! A ♥ Supporter badge now shows on your contact card.','Supporter'),3000)}if(S.sup)supKit()}}catch(e){}try{if(!MUS.map||(r.musv&&r.musv!==MUS.ver))musFetch(true);for(const n of (r.mnotes||[])){phNotify('friends','Museum',n.body);showToast(n.body,'Museum');S.musBeat=(S.musBeat||[]).concat([n.body]).slice(-3)}}catch(e){}if(body.ev&&S.hw)S.hw.ggSent=body.ev.w;if(body.mdmg)m.mdmg=Math.max(0,(m.mdmg||0)-body.mdmg);if(body.hvb&&r.hvb)m.hvb=Math.max(0,(m.hvb||0)-body.hvb);if(r.hvb){const pv=MPV.hvb;MPV.hvb=r.hvb;if(pv&&pv.goal===r.hvb.goal)MPV.hvb.total=Math.max(r.hvb.total,pv.total|0);try{hvFeastClaim();hvLedgerClaim()}catch(e){}if(r.mst)MPV.mst=r.mst;if(r.hvt){MPV.hvt=r.hvt;if(body.hvt)m.hvtDirty=0;try{tkSettle()}catch(e){}}hvClaim();if(phView==='hv'&&!$('slotsModal').hidden)renderHV()};
+function mpSyncDone(body,r){const m=mpS();try{if(r.inv)showInvites(r.inv);blocksLoad()}catch(e){}try{if(r.beta)betaGrant()}catch(e){}try{if(r.sup!==undefined){const was=!!S.sup;S.sup=r.sup?1:0;if(S.sup&&!was&&!S.supThanked){S.supThanked=1;setTimeout(()=>showToast('Thank you for supporting Lantern Lake! A ♥ Supporter badge now shows on your contact card.','Supporter'),3000)}if(S.sup)supKit()}}catch(e){}try{if(!MUS.map||(r.musv&&r.musv!==MUS.ver))musFetch(true);for(const n of (r.mnotes||[])){phNotify('friends','Museum',n.body);showToast(n.body,'Museum');S.musBeat=(S.musBeat||[]).concat([n.body]).slice(-3)}}catch(e){}if(body.ev&&S.hw)S.hw.ggSent=body.ev.w;if(body.mdmg)m.mdmg=Math.max(0,(m.mdmg||0)-body.mdmg);if(body.hvb&&r.hvb)m.hvb=Math.max(0,(m.hvb||0)-body.hvb);if(body.wnb&&r.wnb)m.wnb=Math.max(0,(m.wnb||0)-body.wnb);if(r.wnb){const pw=MPV.wnb;MPV.wnb=r.wnb;if(pw&&pw.goal===r.wnb.goal)MPV.wnb.total=Math.max(r.wnb.total,pw.total|0);wnClaim();if(phView==='wn'&&!$('slotsModal').hidden)renderWN()}if(r.hvb){const pv=MPV.hvb;MPV.hvb=r.hvb;if(pv&&pv.goal===r.hvb.goal)MPV.hvb.total=Math.max(r.hvb.total,pv.total|0);try{hvFeastClaim();hvLedgerClaim()}catch(e){}if(r.mst)MPV.mst=r.mst;if(r.hvt){MPV.hvt=r.hvt;if(body.hvt)m.hvtDirty=0;try{tkSettle()}catch(e){}}hvClaim();if(phView==='hv'&&!$('slotsModal').hidden)renderHV()};
   if(r.ev!==undefined){MPV.ev=r.ev;if(phView==='hw'&&!$('slotsModal').hidden)renderHW()}if(r.mon)MPV.mon=r.mon;MPV.owner=!!r.owner;if(r.owner&&!S.wdOwn){S.wdOwn=1;save();setTimeout(()=>showToast('Your Game Warden boat is ready. Turn it on in the Owner tools.','Game Warden'),5000)}
   if(r.chal){const prev=MPV.chal||[];MPV.chal=r.chal;const newIn=r.chal.filter(c=>c.mine==='b'&&c.st==='pend'&&!(m.chSeen||[]).includes(c.id));if(newIn.length){m.chSeen=(m.chSeen||[]).concat(newIn.map(c=>c.id)).slice(-40);phNotify('friends','Challenge!',`${newIn[0].other} challenges you: biggest ${FI(newIn[0].fish)?FI(newIn[0].fish).n:newIn[0].fish} for $${money(newIn[0].stake)}`)}
     const live=new Set(r.chal.filter(c=>c.st==='live').map(c=>String(c.id)));if(m.chw)for(const k of Object.keys(m.chw))if(!live.has(k))delete m.chw[k]}
@@ -13216,6 +13274,277 @@ function renderHV(){const b=$('hvBody');if(!b)return;const h=HV(),m=mpS(),B=MPV.
   b.querySelectorAll('[data-hvg]').forEach(x=>x.onclick=()=>hvbGive(x.dataset.hvg,+x.dataset.n));try{hvGobbleBind(b)}catch(e){}const ga=$('hvAll');if(ga){if(Date.now()-HVARM<5000){ga.dataset.arm=1;ga.textContent='Tap again to give them all'}ga.onclick=()=>{if(!ga.dataset.arm){ga.dataset.arm=1;HVARM=Date.now();ga.textContent='Tap again to give them all';return}HVARM=0;hvbGiveAll()}};
   {const tb=$('hvTown');if(tb)tb.onclick=()=>{closePhone();openTown()}}
   b.querySelectorAll('[data-hvw]').forEach(x=>x.onclick=()=>{HW().wear=x.dataset.hvw||null;sfx('click');save();renderHV()})}
+// ==WINTERLIGHT== the Christmas festival. Same shape as the Harvest Festival: a season switch, snow at every water,
+// a free costume, festival fish, decor in the Shop's holiday spot and one lake-wide goal (Santa's Sack), plus an Advent calendar.
+I.snow=c=>`<g stroke="${c}" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M16 3v26M4.7 9.5l22.6 13M27.3 9.5l-22.6 13"/><path d="M12.5 5.5L16 9l3.5-3.5M12.5 26.5L16 23l3.5 3.5M5 14.6l4.8-1.3-1.3-4.8M27 17.4l-4.8 1.3 1.3 4.8M27 14.6l-4.8-1.3 1.3-4.8M5 17.4l4.8 1.3-1.3 4.8"/></g>`;
+I.gift=c=>`<rect x="5" y="13" width="22" height="15" rx="2" fill="${c}"/><rect x="3.5" y="9" width="25" height="6" rx="2" fill="${c}"/><path d="M16 9v19M3.5 12h25" stroke="#fff6dc" stroke-width="3"/><path d="M16 9c-3-6-9-5-7-1 1 2 4 1.6 7 1zm0 0c3-6 9-5 7-1-1 2-4 1.6-7 1z" fill="#fff6dc"/>`;
+const XMAS=[[226,52,52],[60,170,90],[250,206,80],[240,244,250],[70,140,230]];
+const wnC=(c,d)=>rgb(mix(c.map(v=>v*.22),c,d*.82+.12));
+const wnHasCos=k=>!!(S.wn&&S.wn.cos&&S.wn.cos[k]);
+function wnCos(k,n){const h=WN();h.cos=h.cos||{};if(h.cos[k])return;h.cos[k]=1;celebrate({lbl:'Costume unlocked!',r:'R',name:n,sub:'Wear it from the Winterlight app, or Settings any time',icon:svgI('gift','#d8343c')})}
+// The gift: a Christmas sweater and Santa hat the first time you play during the festival. It takes over from last
+// season's flannel (or no costume at all); anything else you chose to wear is left alone.
+function wnTick(){if(!wnOn()||titleOn||!S)return;const h=WN();
+  if(!h.gift){h.gift=1;const w=HW();if(!w.wear||w.wear==='flannel')w.wear='sweater';save();
+    setTimeout(()=>{try{celebrate({lbl:'Winterlight Festival!',r:'R',name:'Christmas sweater & Santa hat',sub:'A festival gift. Change or take it off in Settings any time',icon:svgI('snow','#dff1ff')})}catch(e){}},1200)}
+  const day=wnDay();if(day>0&&h.advN!==day){h.advN=day;if(!(h.adv&&h.adv[day])){try{phNotify('wn','Advent calendar',`Door ${day} is ready to open`)}catch(e){}}}}
+// Santa hat, shared by the sweater and the Santa suit.
+function wnHat(ax,ay,sh){ctx.fillStyle=sh([196,36,40]);ctx.beginPath();ctx.arc(ax,ay-32,6.4,Math.PI,0);ctx.fill();ctx.beginPath();ctx.moveTo(ax-5.6,ay-35);ctx.quadraticCurveTo(ax-4,ay-43,ax-10.5,ay-36.5);ctx.lineTo(ax-11.4,ay-33);ctx.quadraticCurveTo(ax-7,ay-37,ax-3,ay-33);ctx.fill();
+  ctx.fillStyle=sh([246,246,242]);ctx.fillRect(ax-6.8,ay-33.4,13.6,2.8);ctx.beginPath();ctx.arc(ax-11.2,ay-32.4,2.3,0,7);ctx.fill()}
+function wnCostume(ax,ay,d,T,k,sh){
+  if(k==='sweater'){ctx.fillStyle=sh([30,112,72]);ctx.fillRect(ax-6,ay-22,12,20);ctx.fillStyle=sh([240,236,226]);ctx.fillRect(ax-6,ay-16,12,1.1);ctx.fillRect(ax-6,ay-9.4,12,1.1);for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(ax-6+i*3,ay-10);ctx.lineTo(ax-4.5+i*3,ay-13.6);ctx.lineTo(ax-3+i*3,ay-10);ctx.fill()}
+    ctx.fillStyle=sh([214,44,46]);for(let i=0;i<4;i++)ctx.fillRect(ax-5.2+i*3,ay-19.6,1.5,1.5);ctx.fillRect(ax-6,ay-4.4,12,2.4);ctx.fillStyle=sh([240,236,226]);ctx.beginPath();ctx.ellipse(ax,ay-22,5.2,1.8,0,0,7);ctx.fill();wnHat(ax,ay,sh);return}
+  if(k==='santa'){ctx.fillStyle=sh([196,36,40]);ctx.fillRect(ax-7,ay-22,14,21);ctx.fillStyle=sh([246,246,242]);ctx.fillRect(ax-1.2,ay-22,2.4,21);ctx.fillRect(ax-7,ay-3.4,14,2.8);ctx.fillStyle=sh([26,24,26]);ctx.fillRect(ax-7,ay-11.4,14,2.8);ctx.fillStyle=sh([240,200,80]);ctx.fillRect(ax-2.2,ay-12,4.4,4);ctx.fillStyle=sh([26,24,26]);ctx.fillRect(ax-1,ay-10.8,2,1.6);
+    ctx.fillStyle=sh([248,248,244]);ctx.beginPath();ctx.moveTo(ax-5.8,ay-27);ctx.quadraticCurveTo(ax+1,ay-13,ax+6.6,ay-27);ctx.quadraticCurveTo(ax+1,ay-23.4,ax-5.8,ay-27);ctx.fill();wnHat(ax,ay,sh);return}
+  if(k==='elf'){ctx.fillStyle=sh([214,44,46]);for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(ax-6.4+i*3.2,ay-22.4);ctx.lineTo(ax-4.8+i*3.2,ay-17.6);ctx.lineTo(ax-3.2+i*3.2,ay-22.4);ctx.fill()}
+    ctx.fillStyle=sh([240,200,80]);for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(ax-4.8+i*3.2,ay-17.2,.8,0,7);ctx.fill()}
+    ctx.fillStyle=sh([40,140,80]);ctx.beginPath();ctx.moveTo(ax-6.6,ay-33);ctx.lineTo(ax+6.6,ay-33);ctx.quadraticCurveTo(ax+2,ay-42,ax-8,ay-47);ctx.quadraticCurveTo(ax-4,ay-41,ax-6.6,ay-33);ctx.fill();
+    ctx.fillStyle=sh([214,44,46]);ctx.fillRect(ax-6.8,ay-35,13.6,2.6);ctx.fillStyle=sh([240,200,80]);ctx.beginPath();ctx.arc(ax-8.4,ay-47,1.7,0,7);ctx.fill();return}
+  if(k==='reindeer'){ctx.strokeStyle=sh([120,84,50]);ctx.lineWidth=1.5;ctx.lineCap='round';ctx.beginPath();for(const s of [-1,1]){ctx.moveTo(ax+s*2.6,ay-33.4);ctx.lineTo(ax+s*5,ay-43);ctx.moveTo(ax+s*3.6,ay-37.4);ctx.lineTo(ax+s*7.6,ay-39.4);ctx.moveTo(ax+s*4.4,ay-40.6);ctx.lineTo(ax+s*1.8,ay-44)}ctx.stroke();ctx.lineCap='butt';
+    ctx.fillStyle=sh([96,64,38]);ctx.fillRect(ax-6.2,ay-34.2,12.4,1.8);ctx.fillStyle=sh([230,40,40]);ctx.beginPath();ctx.arc(ax+6,ay-27,1.8,0,7);ctx.fill();if(lit(d)){ctx.globalCompositeOperation='lighter';glow(ax+6,ay-27,9,.55,'255,70,50');ctx.globalCompositeOperation='source-over'}return}}
+// Snow at every water: snow-laden pines and bare birches along the far shore, one tree on each shore strung with lights,
+// and a light, steady snowfall. The ground snow comes from the game's own snow cover (AMB.snowAcc), which the festival
+// keeps topped up without changing the weather, so the fish bite as they always do.
+const WN_SNOW=.85;
+function wnTree(x,y,s,i,d){
+  if(i%5===2){ctx.strokeStyle=C2([44,46,54],[206,204,196],d);ctx.lineWidth=Math.max(.8,s);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-13*s);ctx.moveTo(x,y-6*s);ctx.lineTo(x-4*s,y-11*s);ctx.moveTo(x,y-8.5*s);ctx.lineTo(x+4.4*s,y-13.5*s);ctx.moveTo(x,y-11*s);ctx.lineTo(x-2.4*s,y-15*s);ctx.stroke();return}
+  const g=C2([10,20,18],[40,84,64],d),sn=`rgba(238,244,251,${.42+.5*d})`;
+  for(const [w,b,t] of [[5.4,0,-8.5],[4.3,-5,-12.5],[3,-9.5,-16]]){ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-w*s,y+b*s);ctx.lineTo(x,y+t*s);ctx.lineTo(x+w*s,y+b*s);ctx.fill();
+    const m=b+(t-b)*.5;ctx.fillStyle=sn;ctx.beginPath();ctx.moveTo(x-w*s*.52,y+m*s);ctx.lineTo(x,y+t*s);ctx.lineTo(x+w*s*.52,y+m*s);ctx.quadraticCurveTo(x,y+(m-1.6)*s,x-w*s*.52,y+m*s);ctx.fill()}}
+// One tree per shore wears a string of lights. They twinkle, and glow once it gets dark.
+function wnLitTree(x,y,s,d,T){const g=C2([8,22,18],[30,92,62],d);for(const [w,b,t] of [[6.4,0,-10],[5,-6,-15],[3.5,-11.5,-19.5]]){ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-w*s,y+b*s);ctx.lineTo(x,y+t*s);ctx.lineTo(x+w*s,y+b*s);ctx.fill()}
+  const night=lit(d);for(let i=0;i<11;i++){const ty=-2-i*1.6,hw=6.2*(1-i/12.5),lx=x+Math.sin(i*2.3)*hw*s*.8,ly=y+ty*s,c=XMAS[i%4],tw=RM?1:.55+.45*Math.sin(T*2.6+i*1.9);
+    if(night){ctx.globalCompositeOperation='lighter';glow(lx,ly,5*s,.4*tw,c.join(','));ctx.globalCompositeOperation='source-over'}ctx.fillStyle=night?rgb(c,.55+.45*tw):rgb(mix(c.map(v=>v*.5),c,d));ctx.fillRect(lx-.7*s,ly-.7*s,1.4*s,1.4*s)}
+  ctx.fillStyle=night?'#ffe9a0':C2([90,80,40],[240,206,96],d);ctx.beginPath();ctx.arc(x,y-20.4*s,1.5*s,0,7);ctx.fill();if(night)glow(x,y-20.4*s,7*s,.5,'255,226,150')}
+const WN_LIT={lake:[590,207,1.5],pond:[430,206,1.5],river:[310,196,1.7],deep:[250,196,1.5],bay:[736,197,1.5],mill:[92,216,1.6],meadow:[704,214,1.6],falls:[96,218,1.6],steam:[104,214,1.6]};
+function wnBack(loc,d,T){if(!wnOn())return;
+  if(loc==='lake'){for(let i=0,x=6;x<800;x+=17,i++){if((x>528&&x<662)||(x>76&&x<114)||(i*37)%10<4)continue;wnTree(x,206-(x*7)%4,1+((i*13)%5)/10,i,d)}}
+  else if(loc==='pond'){for(let i=0,x=-830;x<800;x+=19,i++){if((i*37)%10<3)continue;wnTree(x,204+Math.sin(x/90)*3,1.05+((i*13)%5)/10,i,d)}}
+  else if(loc==='river'){for(let i=0,x=23;x<800;x+=26,i++){if(i%3===1)continue;wnTree(x,194+Math.sin(x)*3,1.35,i,d)}}
+  else if(loc==='deep'){for(let i=0,x=8;x<670;x+=22,i++){if((i*37)%10<4)continue;wnTree(x,190+Math.sin(x/60)*10+(x%36<18?-10:0),1.15,i,d)}}
+  else if(loc==='bay'){for(const [x,i] of [[684,0],[704,1],[768,3],[790,4]])wnTree(x,222-(x-640)*.26,1.2,i,d)}
+  const L=WN_LIT[loc];if(L)wnLitTree(L[0],L[1],L[2],d,T)}
+function wnInland(d){if(!wnOn())return;for(let i=0,x=-812;x<-60;x+=34,i++)wnTree(x,219,1.3,i+3,d)}
+const WNF={a:[],lt:0};
+function wnFlakes(d,T){if(!wnOn()||RM||AMB.snowK>1||AMB.rainK>1)return;const dt=Math.min(.05,Math.max(0,T-(WNF.lt||T)));WNF.lt=T;const A=WNF.a,wind=(AMB.wind||0)/12;
+  if(!A.length)for(let i=0;i<72;i++)A.push({x:Math.random()*900-60,y:Math.random()*400,v:13+Math.random()*20,p:Math.random()*6,s:.8+Math.random()*1.2});
+  ctx.fillStyle=`rgba(246,249,253,${.5+.4*d})`;
+  for(const f of A){f.y+=f.v*dt;f.x+=(wind*10+Math.sin(T*.9+f.p)*9)*dt;if(f.y>404){f.y=-4;f.x=Math.random()*900-60}if(f.x>850)f.x=-40;ctx.beginPath();ctx.arc(f.x,f.y,f.s,0,7);ctx.fill()}}
+// Winterlight decor for the yard. Each piece is drawn around its own base: (0,0) is the bottom centre.
+const WN_LAND={xmastree:1,lightdeer:1,nutcrackers:1,candycanes:1,sleigh:1,giftpile:1};
+function wnPresent(x,y,w,h,c,rb,d){ctx.fillStyle=wnC(c,d);ctx.fillRect(x-w/2,y-h,w,h);ctx.fillStyle=wnC(rb,d);ctx.fillRect(x-1,y-h,2,h);ctx.fillRect(x-w/2,y-h*.58,w,1.6);ctx.beginPath();ctx.ellipse(x-1.8,y-h-1,1.9,1.2,-.5,0,7);ctx.ellipse(x+1.8,y-h-1,1.9,1.2,.5,0,7);ctx.fill()}
+function wnLand(id,d,T){const night=lit(d),tw=(ph,sp)=>RM?1:.55+.45*Math.sin(T*(sp||2.6)+ph);
+  if(id==='xmastree'){ctx.fillStyle=wnC([98,66,42],d);ctx.fillRect(-2.6,-7,5.2,7);const tiers=[[17,-5,-27],[14,-20,-40],[10.5,-34,-52],[7,-47,-63]];
+    for(const [w,b,t] of tiers){ctx.fillStyle=wnC([34,104,64],d);ctx.beginPath();ctx.moveTo(-w,b);ctx.lineTo(0,t);ctx.lineTo(w,b);ctx.fill();ctx.fillStyle=`rgba(238,244,251,${.5+.4*d})`;ctx.beginPath();ctx.moveTo(-w*.46,b+(t-b)*.54);ctx.lineTo(0,t);ctx.lineTo(w*.46,b+(t-b)*.54);ctx.quadraticCurveTo(0,b+(t-b)*.42,-w*.46,b+(t-b)*.54);ctx.fill()}
+    let k=0;for(const [w,b] of tiers){const n=Math.max(3,Math.round(w/2.4));for(let i=0;i<n;i++,k++){const p=(i+.5)/n,lx=-w*.82+p*w*1.64,ly=b-2.4-Math.sin(p*Math.PI)*-2.2,c=XMAS[k%5],a=tw(k*1.7);
+        if(night){ctx.globalCompositeOperation='lighter';glow(lx,ly,5.5,.42*a,c.join(','));ctx.globalCompositeOperation='source-over'}ctx.fillStyle=night?rgb(c,.5+.5*a):wnC(c,d);ctx.beginPath();ctx.arc(lx,ly,1.25,0,7);ctx.fill()}}
+    ctx.fillStyle=night?'#ffe9a0':wnC([240,206,96],d);ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?1.8:4.2;ctx.lineTo(Math.cos(a)*r,-66+Math.sin(a)*r)}ctx.fill();if(night){ctx.globalCompositeOperation='lighter';glow(0,-66,14,.5*tw(0,1.8),'255,226,150');glow(0,-34,44,.16,'255,214,150');ctx.globalCompositeOperation='source-over'}
+    wnPresent(-9,0,7,5.4,[214,44,46],[250,220,120],d);wnPresent(8.5,0,6,4.4,[60,120,210],[240,244,250],d)}
+  else if(id==='lightdeer'){const c=night?[255,246,214]:[214,214,208];ctx.strokeStyle=night?rgb(c):wnC(c,d);ctx.lineWidth=1.3;ctx.lineCap='round';if(night){ctx.save();ctx.shadowColor='rgba(255,236,170,.9)';ctx.shadowBlur=7}
+    ctx.beginPath();ctx.ellipse(-1,-13,8.4,4.4,0,0,7);ctx.moveTo(-7,-10);ctx.lineTo(-8,0);ctx.moveTo(-3.6,-9);ctx.lineTo(-3.4,0);ctx.moveTo(3,-9);ctx.lineTo(3.2,0);ctx.moveTo(6,-10);ctx.lineTo(7,0);ctx.moveTo(6,-15.6);ctx.lineTo(10.4,-23);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(11.6,-24.4,3.3,2.3,-.3,0,7);ctx.moveTo(10.6,-26.4);ctx.lineTo(8.4,-33);ctx.moveTo(9.6,-29.6);ctx.lineTo(6,-31);ctx.moveTo(12,-26.6);ctx.lineTo(13.6,-33);ctx.moveTo(12.8,-29.8);ctx.lineTo(16,-31.4);ctx.moveTo(-9,-14.4);ctx.lineTo(-11.4,-16.4);ctx.stroke();if(night)ctx.restore();ctx.lineCap='butt';
+    ctx.fillStyle=night?'#ff5a4a':wnC([214,44,46],d);ctx.beginPath();ctx.arc(14.6,-23.6,1.3,0,7);ctx.fill();if(night){ctx.globalCompositeOperation='lighter';glow(1,-14,24,.28,'255,236,180');ctx.globalCompositeOperation='source-over'}}
+  else if(id==='nutcrackers'){for(const [x,c] of [[-8,[196,36,40]],[8,[44,84,170]]]){ctx.fillStyle=wnC([26,24,26],d);ctx.fillRect(x-3.4,-3,6.8,3);ctx.fillStyle=wnC([240,240,236],d);ctx.fillRect(x-2.8,-12,5.6,9);ctx.fillStyle=wnC(c,d);ctx.fillRect(x-3.4,-21,6.8,9.4);ctx.fillRect(x-5.4,-21,2,7.4);ctx.fillRect(x+3.4,-21,2,7.4);
+      ctx.fillStyle=wnC([240,200,80],d);ctx.fillRect(x-3.4,-13.4,6.8,1.4);for(let i=0;i<3;i++)ctx.fillRect(x-.6,-19.6+i*2.2,1.2,1.2);ctx.fillRect(x-5.6,-21.6,2.4,1.4);ctx.fillRect(x+3.2,-21.6,2.4,1.4);
+      ctx.fillStyle=wnC([232,190,156],d);ctx.fillRect(x-2.8,-26.4,5.6,5.4);ctx.fillStyle=wnC([246,246,242],d);ctx.fillRect(x-2.8,-22.6,5.6,1.8);ctx.fillStyle=wnC([30,26,26],d);ctx.fillRect(x-1.8,-24.8,1,1);ctx.fillRect(x+.8,-24.8,1,1);
+      ctx.fillStyle=wnC([26,24,26],d);ctx.fillRect(x-3.2,-33,6.4,6.8);ctx.fillStyle=wnC([240,200,80],d);ctx.fillRect(x-3.2,-27.6,6.4,1.4);ctx.fillRect(x-.8,-31.6,1.6,2.4)}}
+  else if(id==='candycanes'){for(let i=0;i<4;i++){const x=-18+i*12;ctx.lineCap='round';ctx.lineWidth=2.2;ctx.strokeStyle=wnC([246,246,242],d);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,-10);ctx.arc(x+2.6,-10,2.6,Math.PI,0);ctx.stroke();
+      ctx.strokeStyle=wnC([214,44,46],d);ctx.lineWidth=2.2;ctx.setLineDash([1.6,2.4]);ctx.beginPath();ctx.moveTo(x,-.6);ctx.lineTo(x,-10);ctx.arc(x+2.6,-10,2.6,Math.PI,0);ctx.stroke();ctx.setLineDash([]);ctx.lineCap='butt';
+      if(night){ctx.globalCompositeOperation='lighter';glow(x+1.4,-8,9,.3*tw(i*1.4,1.6),'255,200,190');ctx.globalCompositeOperation='source-over'}}}
+  else if(id==='sleigh'){const red=wnC([190,34,38],d),gold=wnC([236,196,84],d);ctx.strokeStyle=gold;ctx.lineWidth=1.6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-26,-3);ctx.quadraticCurveTo(-32,-3,-31,-9);ctx.moveTo(-26,-1.2);ctx.lineTo(22,-1.2);ctx.quadraticCurveTo(30,-1.2,29,-9);ctx.moveTo(-18,-1.2);ctx.lineTo(-18,-7);ctx.moveTo(14,-1.2);ctx.lineTo(14,-7);ctx.stroke();ctx.lineCap='butt';
+    ctx.fillStyle=red;ctx.beginPath();ctx.moveTo(-25,-7);ctx.lineTo(21,-7);ctx.quadraticCurveTo(27,-8,27,-17);ctx.lineTo(23,-17);ctx.quadraticCurveTo(22,-13,15,-13);ctx.lineTo(-10,-13);ctx.quadraticCurveTo(-13,-22,-22,-25);ctx.quadraticCurveTo(-28,-25,-27,-19);ctx.quadraticCurveTo(-23,-18,-25,-7);ctx.fill();
+    ctx.strokeStyle=gold;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-24,-9);ctx.lineTo(21,-9);ctx.stroke();
+    ctx.fillStyle=wnC([150,96,54],d);ctx.beginPath();ctx.ellipse(1,-17,9.4,7.4,0,0,7);ctx.fill();ctx.fillStyle=wnC([120,74,40],d);ctx.fillRect(-2,-25.6,6,2.4);wnPresent(11,-13,6,5,[60,150,90],[250,220,120],d);wnPresent(-7.4,-13,5,4.2,[60,120,210],[240,244,250],d);
+    if(night){ctx.globalCompositeOperation='lighter';glow(27,-17,10,.4,'255,214,140');ctx.globalCompositeOperation='source-over'}ctx.fillStyle=night?'#ffdc8a':gold;ctx.beginPath();ctx.arc(27.4,-18,1.6,0,7);ctx.fill()}
+  else if(id==='giftpile'){wnPresent(-7,0,10,8,[214,44,46],[250,220,120],d);wnPresent(6,0,9,6.4,[60,150,90],[240,244,250],d);wnPresent(-1,-8.2,7.4,5.6,[60,120,210],[250,220,120],d);wnPresent(11.4,0,4.6,4,[170,90,200],[240,244,250],d)}}
+function wnHouse(G,wins,d,T){const night=lit(d),tw=(ph)=>RM?1:.55+.45*Math.sin(T*2.6+ph);
+  if(has('wnwreath')){const cx=G.door+7,cy=222;for(let i=0;i<14;i++){const a=i/14*Math.PI*2;ctx.fillStyle=wnC(i%2?[30,100,58]:[44,128,74],d);ctx.beginPath();ctx.ellipse(cx+Math.cos(a)*4.6,cy+Math.sin(a)*4.6,2.2,1.5,a,0,7);ctx.fill()}
+    ctx.fillStyle=wnC([214,40,44],d);for(const a of [.6,2.2,3.6,5]){ctx.beginPath();ctx.arc(cx+Math.cos(a)*4.6,cy+Math.sin(a)*4.6,.9,0,7);ctx.fill()}
+    ctx.beginPath();ctx.moveTo(cx,cy+4.2);ctx.lineTo(cx-3.6,cy+2.6);ctx.lineTo(cx-3.6,cy+6);ctx.fill();ctx.beginPath();ctx.moveTo(cx,cy+4.2);ctx.lineTo(cx+3.6,cy+2.6);ctx.lineTo(cx+3.6,cy+6);ctx.fill();ctx.fillRect(cx-1.6,cy+4.4,1.2,4);ctx.fillRect(cx+.4,cy+4.4,1.2,4)}
+  if(has('rooflights')&&G.t>0){const {x,y,w}=G;let k=0;const seg=(x0,y0,x1,y1,n)=>{ctx.strokeStyle=wnC([40,44,40],d);ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(x0,y0+1);ctx.lineTo(x1,y1+1);ctx.stroke();
+      for(let i=0;i<n;i++,k++){const p=(i+.5)/n,lx=x0+(x1-x0)*p,ly=y0+(y1-y0)*p+2.4,c=XMAS[k%5],a=tw(k*1.9);if(night){ctx.globalCompositeOperation='lighter';glow(lx,ly,6,.4*a,c.join(','));ctx.globalCompositeOperation='source-over'}ctx.fillStyle=night?rgb(c,.5+.5*a):wnC(c,d);ctx.beginPath();ctx.ellipse(lx,ly,1.1,1.5,0,0,7);ctx.fill()}};
+    const n=Math.max(5,Math.round((G.px-x+8)/8));seg(x-8,y+2,G.px,G.py,n);seg(G.px,G.py,x+w+8,y+2,n)}
+  if(has('wincandles')&&wins&&wins.length)for(let i=0;i<wins.length;i++){const [wx,wy]=wins[i],by=wy+(wy===212?12:10),px=wx+7;ctx.fillStyle=wnC([244,240,226],d);ctx.fillRect(px-.7,by-5,1.4,4.6);ctx.fillStyle=wnC([200,160,80],d);ctx.fillRect(px-1.6,by-.6,3.2,1);
+      const f=RM?0:Math.sin(T*7+i*2)*.3;ctx.fillStyle=night?'#ffd870':wnC([250,200,90],d);ctx.beginPath();ctx.ellipse(px+f*.4,by-6.2,.9,1.6+f*.3,0,0,7);ctx.fill();if(night){ctx.globalCompositeOperation='lighter';glow(px,by-6,9,.5,'255,206,120');ctx.globalCompositeOperation='source-over'}}}
+function wnDock(d,T){if(!has('docklights'))return;const e=dockEnd(),night=lit(d);ctx.strokeStyle=wnC([34,38,34],d);ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(142,250.6);ctx.lineTo(e-2,250.6);ctx.stroke();
+  for(let x=146,k=0;x<e-3;x+=7,k++){const c=XMAS[k%5],a=RM?1:.55+.45*Math.sin(T*2.6+k*1.9),y=252+(k%2)*.6;if(night){ctx.globalCompositeOperation='lighter';glow(x,y,6,.38*a,c.join(','));ctx.fillStyle=rgb(c,.1*a);ctx.fillRect(x-1,258,2,12);ctx.globalCompositeOperation='source-over'}
+    ctx.fillStyle=night?rgb(c,.5+.5*a):wnC(c,d);ctx.beginPath();ctx.ellipse(x,y,1.1,1.5,0,0,7);ctx.fill()}}
+// ==WINTERLIGHT IN TOWN== lights and wreaths down Lantern Harbor's main street, and the Giving Tree on Harbor Green.
+// The tree is the whole lake's progress on Santa's Sack: each quarter filled switches on another section of lights, and a full sack lights the star.
+const WNT_X=2760;
+function wnLit(){const B=MPV.wnb;if(!B||!B.goal)return 0;return WNB_T.filter(([fr])=>B.total>=Math.ceil(B.goal*fr)).length}
+// Every building on main street is dressed for the festival: lights along the roofline, icicle lights over the shopfront,
+// snow on the roofs and sills, a garland and a wreath at the door. After dark all those bulbs wash the fronts in warm light.
+function wnDress(b,d,T,night,bulb){const L=b.x-b.w/2,base=TW_Y0,snow=rgb(mix([150,160,190],[240,244,250],d)),grn=rgb(mix([18,60,36],[40,120,70],d)),red=rgb(mix([120,22,26],[214,40,44],d));
+  if(b.kind==='green'||b.kind==='board'||b.kind==='square'||b.id==='ferry'||(b.id==='cannery'&&tpDone('cannery')))return;
+  const line=(x0,y0,x1,y1,step,k0)=>{const n=Math.max(2,Math.round(Math.hypot(x1-x0,y1-y0)/step));for(let i=0;i<=n;i++)bulb(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,XMAS[(i+k0)%5],i+k0,2.4)};
+  const cap=(x0,y0,x1,y1,w)=>{ctx.strokeStyle=snow;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();ctx.lineCap='butt'};
+  if(b.kind==='soon'){if(b.stall){cap(L+8,base-114,L+b.w-8,base-114,5);line(L+8,base-86,L+b.w-8,base-86,12,1)}else{cap(L+2,base-162,L+b.w-2,base-162,6);line(L+2,base-145,L+b.w-2,base-145,14,2)}
+    if(night>.15){ctx.globalCompositeOperation='lighter';glow(b.x,base-90,b.w*.7,.1*night,'255,200,150');ctx.globalCompositeOperation='source-over'}return}
+  const H=b.cols?210:b.kiosk?178:270,top=base-H;
+  if(b.cols||b.kiosk){const ox=b.cols?12:10,py=b.cols?top-46:top-26,ey=b.cols?top+2:top+6;cap(L-ox,ey-2,b.x,py-2,5);cap(b.x,py-2,L+b.w+ox,ey-2,5);line(L-ox+3,ey+3,b.x,py+4,12,0);line(b.x,py+4,L+b.w+ox-3,ey+3,12,3);
+    if(b.cols)line(L+2,top+38,L+b.w-2,top+38,12,1)}
+  else{if(b.marquee)cap(L+12,top-48,L+b.w-12,top-48,4);else{cap(L-6,top-15,L+b.w+6,top-15,6);ctx.fillStyle=snow;for(let x=L+6;x<L+b.w-10;x+=34){ctx.beginPath();ctx.ellipse(x+12,top-16,13,4,0,Math.PI,0);ctx.fill()}}
+    line(L-5,top+5,L+b.w+5,top+5,13,(b.x|0)%5);
+    ctx.fillStyle=snow;for(let r=0;r<2;r++)for(let i=0;i<3;i++){const wx=L+20+i*((b.w-56)/2),wy=top+18+r*50;ctx.fillRect(wx-2,wy+22,20,2.6)}
+    // icicle lights under the sign band
+    for(let x=L+5,k=0;x<=L+b.w-4;x+=8,k++){if(Math.abs(x-b.x)<34)continue;bulb(x,top+157+(k%3)*2.6,[255,236,190],k*1.3,1.4)}}
+  // a garland over the door with a bow at each end, and a wreath on the door
+  ctx.strokeStyle=grn;ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(b.x-33,base-116);ctx.quadraticCurveTo(b.x,base-101,b.x+33,base-116);ctx.stroke();ctx.lineCap='butt';
+  for(let i=1;i<6;i++){const p=i/6,gx=b.x-33+66*p,gy=base-116+15*2*p*(1-p);bulb(gx,gy+1,XMAS[i%5],i+b.x,1.8)}
+  ctx.fillStyle=red;for(const s of [-1,1]){const bx=b.x+s*33,by=base-116;ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx-6,by-4);ctx.lineTo(bx-6,by+4);ctx.fill();ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx+6,by-4);ctx.lineTo(bx+6,by+4);ctx.fill();ctx.fillRect(bx-2.4,by,2,9);ctx.fillRect(bx+.6,by,2,9)}
+  {const wx=b.x,wy=base-80,r=9.5;ctx.strokeStyle=grn;ctx.lineWidth=5.4;ctx.beginPath();ctx.arc(wx,wy,r,0,7);ctx.stroke();for(let i=0;i<5;i++){const a=i*1.26+.3;bulb(wx+Math.cos(a)*r,wy+Math.sin(a)*r,i%2?[255,236,190]:[226,52,52],i*2+b.x,1.5)}
+    ctx.fillStyle=red;ctx.beginPath();ctx.moveTo(wx,wy+r);ctx.lineTo(wx-7,wy+r-4);ctx.lineTo(wx-7,wy+r+5);ctx.fill();ctx.beginPath();ctx.moveTo(wx,wy+r);ctx.lineTo(wx+7,wy+r-4);ctx.lineTo(wx+7,wy+r+5);ctx.fill()}
+  if(night>.15){ctx.globalCompositeOperation='lighter';glow(b.x,top+16,b.w*.75,.13*night,'255,196,160');glow(b.x,base-74,b.w*.7,.13*night,'255,208,150');ctx.globalCompositeOperation='source-over'}}
+function wnStreet(d,T,night,V,cam){const Y=TW_Y0,top=Y-124,sag=6,see=(x,m)=>x>cam-m&&x<cam+V.VW+m;
+  const bulb=(x,y,c,k,r)=>{const a=RM?1:.6+.4*Math.sin(T*2.4+k*1.7);if(night>.15){ctx.fillStyle=`rgba(${c},${(.12+.26*night)*a})`;ctx.beginPath();ctx.arc(x,y,r*3.2,0,7);ctx.fill()}ctx.fillStyle=night>.15?`rgba(${c},${.65+.35*a})`:rgb(mix(c.map(v=>v*.5),c,d));ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()};
+  for(const b of TBLD)if(b.x+b.w/2+80>cam&&b.x-b.w/2-80<cam+V.VW)wnDress(b,d,T,night,bulb);
+  // snow banked along the foot of the buildings
+  ctx.fillStyle=rgb(mix([120,130,160],[236,241,249],d));for(let x=Math.floor((cam-60)/52)*52;x<cam+V.VW+60;x+=52){const h=4+((x*13)%5+5)%5;ctx.beginPath();ctx.ellipse(x+((x*7)%17),Y-9,34,h,0,Math.PI,0);ctx.fill()}ctx.fillRect(cam-10,Y-10,V.VW+20,3);
+  // festival poles on the lamps, each with a lit snowflake on top and a wreath below it
+  for(const x of TLAMP){if(!see(x,60))continue;ctx.fillStyle=rgb(mix([24,18,12],[120,84,52],d));ctx.fillRect(x-1.5,top-2,3,(Y-80)-top+2);
+    const sy=top-17,a=RM?1:.8+.2*Math.sin(T*1.6+x);if(night>.15){ctx.globalCompositeOperation='lighter';glow(x,sy,34,.38*night*a,'190,220,255');ctx.globalCompositeOperation='source-over'}
+    ctx.strokeStyle=night>.15?`rgba(236,246,255,${.75+.25*a})`:rgb(mix([120,130,150],[236,242,250],d));ctx.lineWidth=2.2;ctx.lineCap='round';ctx.beginPath();for(let i=0;i<6;i++){const an=i*Math.PI/3+Math.PI/6,c=Math.cos(an),s=Math.sin(an);ctx.moveTo(x,sy);ctx.lineTo(x+c*13,sy+s*13);for(const q of [-1,1]){const an2=an+q*.7;ctx.moveTo(x+c*8,sy+s*8);ctx.lineTo(x+c*8+Math.cos(an2)*4.4,sy+s*8+Math.sin(an2)*4.4)}}ctx.stroke();ctx.lineCap='butt';
+    ctx.strokeStyle=rgb(mix([16,54,32],[40,116,66],d));ctx.lineWidth=3.2;ctx.beginPath();ctx.arc(x,Y-100,6.4,0,7);ctx.stroke();ctx.fillStyle=rgb(mix([120,22,26],[214,40,44],d));ctx.beginPath();ctx.moveTo(x,Y-94.4);ctx.lineTo(x-4.4,Y-96.6);ctx.lineTo(x-4.4,Y-91.6);ctx.fill();ctx.beginPath();ctx.moveTo(x,Y-94.4);ctx.lineTo(x+4.4,Y-96.6);ctx.lineTo(x+4.4,Y-91.6);ctx.fill()}
+  // strings of big bulbs from pole to pole
+  for(let i=0;i<TLAMP.length-1;i++){const a=TLAMP[i],b=TLAMP[i+1];if(b-a>420||b<cam-40||a>cam+V.VW+40)continue;
+    ctx.strokeStyle=rgb(mix([20,20,22],[60,56,50],d));ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(a,top);ctx.quadraticCurveTo((a+b)/2,top+sag*2,b,top);ctx.stroke();
+    for(let x=a+12,k=0;x<b-6;x+=18,k++){const t=(x-a)/(b-a),y=top+4*sag*t*(1-t)+3,c=XMAS[(k+i)%4],tw=RM?1:.8+.2*Math.sin(T*2.4+k*1.7+i);
+      ctx.fillStyle=`rgba(${c},${(.2+.34*night)*tw})`;ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.fill();
+      ctx.fillStyle=`rgba(${c},${tw})`;ctx.beginPath();ctx.arc(x,y,3.8,0,7);ctx.fill();ctx.fillStyle=`rgba(255,252,240,${.75*tw})`;ctx.beginPath();ctx.arc(x-.8,y-.8,1.3,0,7);ctx.fill()}}
+  // a banner over the Town Square
+  if(see(1125,140)){const bx=1125,by=top+13;ctx.strokeStyle=rgb(mix([20,20,22],[60,56,50],d));ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(bx-70,top+10);ctx.lineTo(bx-70,by+4);ctx.moveTo(bx+70,top+10);ctx.lineTo(bx+70,by+4);ctx.stroke();
+    ctx.fillStyle=rgb(mix([70,14,18],[176,34,40],d));rrect(bx-84,by+2,168,28,6);ctx.fill();ctx.strokeStyle=rgb(mix([120,100,40],[244,208,96],d));ctx.lineWidth=1.6;rrect(bx-84,by+2,168,28,6);ctx.stroke();
+    if(night>.15){ctx.globalCompositeOperation='lighter';glow(bx,by+16,110,.16*night,'255,210,150');ctx.globalCompositeOperation='source-over'}
+    ctx.fillStyle=night>.15?'#fff6dc':rgb(mix([150,140,120],[255,246,224],d));ctx.font='800 15px Sniglet, "Trebuchet MS", sans-serif';ctx.textAlign='center';ctx.fillText('MERRY CHRISTMAS',bx,by+21.5);ctx.textAlign='left';
+    for(let i=0;i<=12;i++)bulb(bx-80+i*160/12,by+2,XMAS[i%5],i,1.7)}
+  // a little lit tree in a tub by every other lamp
+  TLAMP.forEach((x,i)=>{if(i%2||!see(x,90))return;const tx=x+30,ty=Y-9;ctx.fillStyle=rgb(mix([90,20,22],[176,40,44],d));ctx.fillRect(tx-8,ty-9,16,10);ctx.fillStyle=rgb(mix([120,100,40],[236,200,90],d));ctx.fillRect(tx-8,ty-9,16,2);
+    for(const [w,b0,t0] of [[15,-8,-30],[12,-22,-42],[8.4,-35,-54]]){ctx.fillStyle=rgb(mix([14,52,32],[34,104,64],d));ctx.beginPath();ctx.moveTo(tx-w,ty+b0);ctx.lineTo(tx,ty+t0);ctx.lineTo(tx+w,ty+b0);ctx.fill();ctx.fillStyle=rgb(mix([140,150,180],[236,242,250],d));ctx.beginPath();ctx.moveTo(tx-w*.4,ty+b0+(t0-b0)*.56);ctx.lineTo(tx,ty+t0);ctx.lineTo(tx+w*.4,ty+b0+(t0-b0)*.56);ctx.fill()}
+    for(let k=0;k<9;k++){const yy=-11-k*4.6,hw=13*(1-k/10.5);bulb(tx+Math.sin(k*2.3+i)*hw*.8,ty+yy,XMAS[k%5],k+i*3,1.7)}
+    ctx.fillStyle=night>.15?'#ffe48a':rgb(mix([120,104,50],[240,206,96],d));ctx.beginPath();ctx.arc(tx,ty-56,2.6,0,7);ctx.fill();if(night>.15){ctx.globalCompositeOperation='lighter';glow(tx,ty-30,42,.2*night,'255,214,150');ctx.globalCompositeOperation='source-over'}});
+  // the bulbs overhead pool warm light on the street
+  if(night>.15){ctx.globalCompositeOperation='lighter';for(let x=Math.floor((cam-200)/240)*240;x<cam+V.VW+200;x+=240){const g=ctx.createRadialGradient(x,Y+34,0,x,Y+34,210);g.addColorStop(0,`rgba(255,204,150,${.13*night})`);g.addColorStop(1,'rgba(255,204,150,0)');ctx.fillStyle=g;ctx.fillRect(x-210,Y-12,420,124)}ctx.globalCompositeOperation='source-over'}
+  wnGivingTree(d,T,night,V,cam)}
+function wnGivingTree(d,T,night,V,cam){const X=WNT_X,Y=TW_Y0-4;if(X+80<cam||X-80>cam+V.VW)return;const n=wnLit(),g=c=>rgb(mix(c.map(v=>v*.25),c,d*.8+.2));
+  ctx.fillStyle=g([226,234,244]);ctx.beginPath();ctx.ellipse(X,Y+2,76,10,0,Math.PI,0);ctx.fill();
+  ctx.fillStyle=g([92,62,40]);ctx.fillRect(X-7,Y-18,14,20);const tiers=[[62,-12,-78],[51,-55,-118],[39,-95,-152],[26,-130,-182]];
+  for(const [w,b,t] of tiers){ctx.fillStyle=g([30,96,60]);ctx.beginPath();ctx.moveTo(X-w,Y+b);ctx.lineTo(X,Y+t);ctx.lineTo(X+w,Y+b);ctx.fill();const m=b+(t-b)*.56;
+    ctx.fillStyle=g([228,236,246]);ctx.beginPath();ctx.moveTo(X-w*.42,Y+m);ctx.lineTo(X,Y+t);ctx.lineTo(X+w*.42,Y+m);ctx.quadraticCurveTo(X,Y+m-7,X-w*.42,Y+m);ctx.fill()}
+  // sections 1 to 3 are the three lower rings of bulbs; section 4 is the top ring and the star
+  let k=0;tiers.forEach(([w,b],ti)=>{const on=n>ti,cnt=Math.max(4,Math.round(w/5.4));for(let i=0;i<cnt;i++,k++){const p=(i+.5)/cnt,lx=X-w*.84+p*w*1.68,ly=Y+b-5+Math.sin(p*Math.PI)*4,c=XMAS[k%5],a=RM?1:.6+.4*Math.sin(T*2.4+k*1.7);
+      if(on){ctx.fillStyle=`rgba(${c},${(.16+.3*night)*a})`;ctx.beginPath();ctx.arc(lx,ly,8,0,7);ctx.fill();ctx.fillStyle=`rgba(${c},${.6+.4*a})`;ctx.beginPath();ctx.arc(lx,ly,2.8,0,7);ctx.fill();ctx.fillStyle=`rgba(255,252,240,${.7*a})`;ctx.beginPath();ctx.arc(lx-.6,ly-.6,1,0,7);ctx.fill()}
+      else{ctx.fillStyle=g([96,104,100]);ctx.beginPath();ctx.arc(lx,ly,2,0,7);ctx.fill()}}});
+  const star=n>=4;ctx.fillStyle=star?'#ffe48a':g([150,140,110]);ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?5:11.5;ctx.lineTo(X+Math.cos(a)*r,Y-190+Math.sin(a)*r)}ctx.fill();
+  if(star){const a=RM?1:.75+.25*Math.sin(T*1.8);glow(X,Y-190,34,(.3+.35*night)*a,'255,226,140')}if(n&&night>.2)glow(X,Y-96,150,.05*n*night,'255,214,150');
+  for(const [px,w,h,c,rb] of [[-34,15,12,[214,44,46],[250,220,120]],[-17,12,9,[60,120,210],[240,244,250]],[22,16,13,[60,150,90],[250,220,120]],[40,11,8,[170,90,200],[240,244,250]]]){ctx.fillStyle=g(c);ctx.fillRect(X+px-w/2,Y-h+2,w,h);ctx.fillStyle=g(rb);ctx.fillRect(X+px-1.4,Y-h+2,2.8,h);ctx.fillRect(X+px-w/2,Y-h*.56+2,w,2.2)}
+  RH2(V,X-64,Y-204,128,210,'twn',0)}
+function wnTreeUI(){const B=$('plotBody'),K=MPV.wnb,n=wnLit();$('plotEye').textContent='Lantern Harbor';$('plotTitle').textContent='The Giving Tree';
+  B.innerHTML=`<div class="hvf"><div class="hvf-c"><b>🎄 ${n>=4?'Every light is on, and so is the star!':n?`${n} of 4 sections lit`:'Waiting for its lights'}</b><p>The whole lake lights this tree together. Each quarter of Santa’s Sack that gets filled switches on another section of lights, and a full sack lights the star.</p><p>${K&&K.goal?`${K.total.toLocaleString()} of ${K.goal.toLocaleString()} points so far.`:'Give fish from your cooler to get it started.'}</p><button class="ghost" id="wntApp">Open the Winterlight app</button></div></div>`;
+  $('plotModal').hidden=false;$('wntApp').onclick=()=>{$('plotModal').hidden=true;openPhone();phShow('wn')}}
+// ==SANTA'S SACK== everyone gives fish from their cooler to fill one sack for the whole lake. Each quarter filled pays every helper
+// and lights another section of the Giving Tree in town. Works the way the Harvest Basket did.
+const WNB_T=[[.25,'$25,000','Cash for every helper'],[.5,'3 Lucky Potions','Rare and legendary fish bite 2.5× as often while one lasts'],[.75,'Santa’s Sleigh','A festival-only yard piece, delivered by drone'],[1,'$100,000 and a trophy','The Santa’s Sack 2026 trophy for your case, and the star on the Giving Tree']];
+const WNB_MIN=10;
+const wnPts=f=>({C:1,U:2,R:4,L:10,M:25}[f.r]||1)*(f.ev===WN_ID?2:1);
+function wnReward(i){const ic=svgI('gift','#d8343c');
+  if(i===0){S.coins+=25000;celebrate({lbl:'Santa’s Sack: a quarter full!',r:'R',name:'+$25,000',sub:'The first lights are on in town',icon:ic})}
+  else if(i===1){givePotion('luck',3);storeDirty=true;celebrate({lbl:'Santa’s Sack: half full!',r:'R',name:'3 Lucky Potions',sub:'Rare and legendary fish bite 2.5× as often while one lasts',icon:ic})}
+  else if(i===2){hvGiveDecor('sleigh');celebrate({lbl:'Santa’s Sack: three-quarters full!',r:'L',name:'Santa’s Sleigh',sub:'A drone is bringing it to your yard',icon:ic})}
+  else{S.coins+=100000;S.trophies.unshift({name:'Santa’s Sack 2026',water:'pond',type:'bag',score:'Filled it together',day:S.day});celebrate({lbl:'Santa’s Sack is full!',r:'L',name:'+$100,000 and a trophy',sub:'The star is lit on the Giving Tree',icon:ic})}
+  save()}
+function wnClaim(){const B=MPV.wnb,h=WN();if(!B||!B.goal||(h.pts||0)<WNB_MIN)return;h.tiers=h.tiers||{};let any=false;
+  WNB_T.forEach(([fr],i)=>{if(B.total>=Math.ceil(B.goal*fr)&&!h.tiers[i]){h.tiers[i]=1;any=true;wnReward(i)}});if(any){try{renderAll()}catch(e){}}}
+function wnbGive(k,n){const c=S.cooler[k],f=FI(k),m=mpS();if(!c||!f||!m.id||!wnOn())return;n=Math.min(n,c.n);if(n<=0)return;
+  const per=c.val/c.n;c.n-=n;c.val=Math.max(0,c.val-per*n);if(c.n<=0)delete S.cooler[k];const p=n*wnPts(f),h=WN();h.pts=(h.pts||0)+p;m.wnb=(m.wnb||0)+p;
+  if(MPV.wnb){MPV.wnb.total+=p;MPV.wnb.mine=(MPV.wnb.mine||0)+p}coolDirty=true;renderCooler();sfx('coin');showToast(`Gave ${n.toLocaleString()} ${f.n} to Santa’s Sack`,`+${p.toLocaleString()} point${p>1?'s':''}`);save();wnClaim();renderWN()}
+function wnbGiveAll(){const ids=coolerIds().filter(k=>!S.locked[k]);if(!ids.length)return;let p=0,n=0;const m=mpS();if(!m.id||!wnOn())return;
+  for(const k of ids){const c=S.cooler[k],f=FI(k);p+=c.n*wnPts(f);n+=c.n;delete S.cooler[k]}const h=WN();h.pts=(h.pts||0)+p;m.wnb=(m.wnb||0)+p;if(MPV.wnb){MPV.wnb.total+=p;MPV.wnb.mine=(MPV.wnb.mine||0)+p}
+  coolDirty=true;renderCooler();sfx('coin');showToast(`Gave ${n.toLocaleString()} fish to Santa’s Sack`,`+${p.toLocaleString()} points`);save();wnClaim();renderWN()}
+// ==ADVENT CALENDAR== one door a day from December 1 to 25. A door you missed stays there to open later, so nobody falls behind.
+// Doors go by the real date on your device; opening one needs the festival to be running.
+const WN_ADV=[['c',5000],['p','haste',2],['c',8000],['p','luck',1],['c',10000],['cos','elf','Elf hat & collar'],['c',10000],['p','giant',2],['c',12000],['p','magnet',2],['c',12000],['cos','reindeer','Reindeer antlers & red nose'],['c',15000],
+  ['p','gold',1],['c',15000],['p','haste',3],['c',18000],['dec','giftpile'],['c',20000],['p','luck',2],['c',20000],['p','gold',2],['c',25000],['cos','santa','Santa suit'],['big',100000]];
+const wnDay=()=>{if(WN_DAYF)return Math.max(0,Math.min(25,WN_DAYF));const n=new Date();if(n.getFullYear()===2026&&n.getMonth()===11)return Math.min(25,n.getDate());return n.getFullYear()>=2027?25:0};
+function wnAdvName(r){return r[0]==='c'?'$'+money(r[1]):r[0]==='p'?`${r[2]} ${POT[r[1]].n}${r[2]>1?'s':''}`:r[0]==='cos'?r[2]:r[0]==='dec'?DECOR.find(x=>x.id===r[1]).n:'$'+money(r[1])+' and a trophy'}
+function wnAdvOpen(n){const h=WN(),r=WN_ADV[n-1];h.adv=h.adv||{};if(!r||!wnOn()||n>wnDay()||h.adv[n])return false;h.adv[n]=1;const ic=svgI('gift','#d8343c'),lbl=`Advent calendar: door ${n}`;
+  if(r[0]==='c'){S.coins+=r[1];celebrate({lbl,r:'U',name:'+$'+money(r[1]),sub:n<25?'Another door tomorrow':'Merry Christmas!',icon:ic})}
+  else if(r[0]==='p'){givePotion(r[1],r[2]);storeDirty=true;celebrate({lbl,r:'U',name:wnAdvName(r),sub:POT[r[1]].d,icon:ic})}
+  else if(r[0]==='cos'){wnCos(r[1],r[2])}
+  else if(r[0]==='dec'){hvGiveDecor(r[1]);celebrate({lbl,r:'R',name:wnAdvName(r),sub:'A drone is bringing it to your yard',icon:ic})}
+  else{S.coins+=r[1];S.trophies.unshift({name:'Winterlight 2026',water:'pond',type:'bag',score:'Opened door 25',day:S.day});celebrate({lbl:'Merry Christmas!',r:'L',name:'+$'+money(r[1])+' and a trophy',sub:'The last door of the Advent calendar',icon:ic})}
+  sfx('chime','R');save();renderWN();return true}
+function wnAdvHTML(){const h=WN(),day=wnDay(),on=wnOn(),A=h.adv||{},left=WN_ADV.map((_,i)=>i+1).filter(n=>n<=day&&!A[n]).length;
+  const ico=r=>r[0]==='c'||r[0]==='big'?'$':r[0]==='p'?'⚗':r[0]==='cos'?'🎩':'🎁';
+  return `<div class="hw-card"><b>Advent calendar</b><p>${!on?'The calendar is put away until next year.':day<1?'The first door opens on December 1. One more opens every day until Christmas.':left?`${left} door${left>1?'s are':' is'} ready to open. Missed doors wait for you.`:day<25?'You’re all caught up. The next door opens tomorrow.':'Every door is open. Merry Christmas!'}</p>
+    <div class="wn-adv">${WN_ADV.map((r,i)=>{const n=i+1,got=!!A[n],can=on&&n<=day&&!got;return `<button data-wnd="${n}" class="${got?'got':can?'can':''}" ${can?'':'disabled'} aria-label="Door ${n}${got?', opened: '+wnAdvName(r):can?', ready to open':', not yet'}">${got?`<i>${ico(r)}</i>`:''}<b>${n}</b></button>`}).join('')}</div>
+    ${Object.keys(A).length?`<small class="wn-last">Opened so far: ${WN_ADV.map((r,i)=>A[i+1]?wnAdvName(r):null).filter(Boolean).slice(-3).join(' · ')}</small>`:''}</div>`}
+let WNARM=0;
+function renderWN(){const b=$('wnBody');if(!b)return;const h=WN(),m=mpS(),B=MPV.wnb,on=wnOn();h.tiers=h.tiers||{};
+  let html=`<div class="wn-hero"><span>${svgI('snow','#f2f8ff')}</span><div><b>Winterlight Festival</b><small>${on?`${wnDaysLeft()} day${wnDaysLeft()===1?'':'s'} left · ends ${wnEnds()}`:'The festival is over. Thanks for playing!'}</small></div></div>`;
+  const tot=B?B.total:0,goal=B&&B.goal?B.goal:0,pc=goal?Math.min(100,tot/goal*100):0;
+  html+=`<div class="hw-card"><b>Santa’s Sack</b><p>Everyone on the lake fills one sack together. Give fish from your cooler: commons are 1 point, uncommons 2, rares 4, legendaries 10, mythics 25, and festival fish count double. Give at least ${WNB_MIN} points to share in every reward the lake reaches. Each reward also lights another section of the Giving Tree in town.</p>`+
+    (!m.id?`<p class="fr-muted">Pick an angler name in the Friends app to join in.</p>`:!B?`<p class="fr-muted">Loading the sack…</p>`:
+    `<div class="hw-bar"><i style="width:${pc.toFixed(1)}%"></i>${WNB_T.slice(0,3).map(([fr])=>`<span class="hvb-mk" style="left:${fr*100}%"></span>`).join('')}</div><p><b>${tot.toLocaleString()}</b> of ${goal.toLocaleString()} points · ${(B.n||0).toLocaleString()} angler${B.n===1?'':'s'} helping · you’ve given ${(h.pts||0).toLocaleString()}${(h.pts||0)<WNB_MIN?` (give ${WNB_MIN-(h.pts||0)} more to share the rewards)`:''}</p>`)+
+    `<ul class="hw-rw">${WNB_T.map(([fr,t,d],i)=>{const hit=goal&&tot>=Math.ceil(goal*fr);return `<li class="${hit?'got':''}"><span>${hit?'✓':Math.round(fr*100)+'%'}</span><div><b>${t}</b><small>${d}${h.tiers[i]?' · yours':hit&&(h.pts||0)<WNB_MIN?' · give a little to claim it':''}</small></div></li>`}).join('')}</ul></div>`;
+  html+=wnAdvHTML();
+  if(on&&m.id){const ids=coolerIds().filter(k=>!S.locked[k]).sort((a,b)=>wnPts(FI(b))-wnPts(FI(a)));let allN=0,allP=0;for(const k of ids){allN+=S.cooler[k].n;allP+=S.cooler[k].n*wnPts(FI(k))}
+    html+=`<div class="hw-card"><b>Give fish</b>${ids.length?`<p>Fish you give leave your cooler and don’t sell. Locked fish stay put.</p><button class="hv-btn hv-main" id="wnAll">Give all ${allN.toLocaleString()} fish · ${allP.toLocaleString()} points</button><ul class="hv-give">${ids.slice(0,30).map(k=>{const c=S.cooler[k],f=FI(k);return `<li>${fishSvg(f.col||RCOL[f.r])}<div><b class="rar-${f.r}">${f.n}</b><small>×${c.n.toLocaleString()} · ${wnPts(f)} pt${wnPts(f)>1?'s':''} each</small></div><button data-wng="${k}" data-n="1">Give 1</button><button data-wng="${k}" data-n="${c.n}">All ${c.n.toLocaleString()}</button></li>`}).join('')}</ul>`:'<p>Your cooler is empty. Go catch something!</p>'}</div>`}
+  if(on)html+=`<div class="hw-card"><b>The Giving Tree</b><p>A big tree stands on Harbor Green in Lantern Harbor, and the main street is strung with lights. ${wnLit()>=4?'Every section is lit, star and all.':`${wnLit()} of its 4 sections are lit so far.`}</p><button class="hv-btn" id="wnTown">Go to town</button></div>`;
+  if(B&&B.top&&B.top.length)html+=`<div class="hw-card"><b>Top helpers</b><ol class="hw-board">${B.top.map((x,i)=>`<li class="${x.me?'me':''}"><span>${i+1}</span><b>${esc(x.name)}</b><em>${(+x.w).toLocaleString()} pts</em></li>`).join('')}</ol></div>`;
+  html+=`<div class="hw-card"><b>Festival fish</b><p>${on?`Only biting until ${wnEnds()}.`:'Gone until next winter.'}</p><ul class="hw-fish">${EVFISH.filter(f=>f.ev===WN_ID).map(f=>{const w=(h.fish&&h.fish[f.id])||(S.log[f.id]&&S.log[f.id].big);return `<li>${fishSvg(f.col)}<div><b class="rar-${f.r}">${w?f.n:'???'}</b><small>${W(f.at).n} · ${f.t.map(x=>PH[x]).join(', ')}${w?` · best ${(+w).toFixed(2)} lb`:''}</small></div></li>`}).join('')}</ul></div>`;
+  html+=`<div class="hw-card"><b>Costume</b><div class="hw-cos">${[['','None'],['sweater','Sweater & Santa hat'],['elf','Elf hat'],['reindeer','Reindeer antlers'],['santa','Santa suit']].map(([k,n])=>{const c=k&&COSTUMES.find(x=>x.k===k);return `<button data-wnw="${k}" aria-pressed="${(hwWear()||'')===k}" ${c&&!c.own()?'disabled':''}>${n}</button>`}).join('')}</div><p class="fr-muted">The elf hat, antlers and Santa suit are behind doors 6, 12 and 24 of the Advent calendar.</p></div>`;
+  b.innerHTML=html;
+  b.querySelectorAll('[data-wng]').forEach(x=>x.onclick=()=>wnbGive(x.dataset.wng,+x.dataset.n));b.querySelectorAll('[data-wnd]').forEach(x=>x.onclick=()=>wnAdvOpen(+x.dataset.wnd));
+  const ga=$('wnAll');if(ga){if(Date.now()-WNARM<5000){ga.dataset.arm=1;ga.textContent='Tap again to give them all'}ga.onclick=()=>{if(!ga.dataset.arm){ga.dataset.arm=1;WNARM=Date.now();ga.textContent='Tap again to give them all';return}WNARM=0;wnbGiveAll()}}
+  {const tb=$('wnTown');if(tb)tb.onclick=()=>{closePhone();openTown()}}
+  b.querySelectorAll('[data-wnw]').forEach(x=>x.onclick=()=>{HW().wear=x.dataset.wnw||null;sfx('click');save();renderWN()})}
+function wnLogSection(p){const any=EVFISH.filter(f=>f.ev===WN_ID).some(f=>S.log[f.id]);if(!wnOn()&&!any)return;const ph=phaseOf(S.min);
+  const h=document.createElement('div');h.className='sec-h hw-sec wn-sec';h.innerHTML=`<h3>🎄 Winterlight Festival 2026</h3><small>${wnOn()?`Limited time · ${wnDaysLeft()} day${wnDaysLeft()===1?'':'s'} left`:'Event over'}</small>`;p.append(h);
+  const g=document.createElement('div');g.className='grid';
+  for(const f of EVFISH.filter(f=>f.ev===WN_ID)){const L=S.log[f.id];if(!wnOn()&&!L)continue;const c=document.createElement('div');c.className='card fish'+(L?'':' unk');
+    c.innerHTML=`${fishSvg(f.col)}<div style="min-width:0;display:grid;gap:3px"><span class="nm">${L?f.n:'Not yet caught'}</span><span class="eyebrow rar-${f.r}">${RAR[f.r]} · ${W(f.at).n}</span>`+(L?`<span class="rec">Biggest <b>${L.big.toFixed(2)} lb</b> · ${L.n.toLocaleString()} caught</span>`:`<span class="rec">Grows up to ${f.w[1]} lb</span>`)+`<div class="chips">${f.t.map(x=>`<span class="chip${x===ph?' now':''}">${PH[x]}</span>`).join('')}</div>${musLine(f)}${L?`<div class="fbtns"><button class="mini facts" data-facts="${f.id}">Fish facts</button></div>`:''}</div>`;g.append(c)}
+  p.append(g)}
+// The Winterlight title screen: a clear winter night, snow on the hills, the lodge lit up with a tree beside it,
+// and now and then a sleigh crossing the moon.
+const TLW={fl:Array.from({length:90},()=>({x:Math.random(),y:Math.random(),s:.6+Math.random()*1.3,sp:.03+Math.random()*.05,ph:Math.random()*6}))};
+function drawTitleWN(x,W,H,T){const HZ=Math.round(H*.6),u=Math.max(1,Math.min(W,H)/520);
+  let g=x.createLinearGradient(0,0,0,HZ);g.addColorStop(0,'#081030');g.addColorStop(.45,'#16265a');g.addColorStop(.82,'#3a4c8c');g.addColorStop(1,'#7c84b8');x.fillStyle=g;x.fillRect(0,0,W,HZ);
+  x.fillStyle='rgba(240,246,255,.9)';for(let i=0;i<70;i++){const sx=(i*137.5)%W,sy=(i*61.7)%(HZ*.62);x.globalAlpha=.3+.5*Math.abs(Math.sin(T*1.1+i));x.fillRect(sx,sy,i%7?1.5:2.4,i%7?1.5:2.4)}x.globalAlpha=1;
+  const mx=W*.86,mr=Math.max(26,Math.min(W,H)*.06),my=HZ*.17;let rg=x.createRadialGradient(mx,my,mr*.6,mx,my,mr*4.4);rg.addColorStop(0,'rgba(200,220,255,.4)');rg.addColorStop(1,'rgba(200,220,255,0)');x.fillStyle=rg;x.fillRect(0,0,W,HZ);
+  x.fillStyle='#f4f6ee';x.beginPath();x.arc(mx,my,mr,0,7);x.fill();x.fillStyle='rgba(180,190,210,.4)';for(const [a,b,r] of [[-.3,-.2,.2],[.3,.25,.16],[.1,-.42,.1],[-.36,.36,.12]]){x.beginPath();x.arc(mx+a*mr,my+b*mr,r*mr,0,7);x.fill()}
+  // a sleigh crosses the moon every half minute or so
+  {const q=(T%32)/7;if(q<1){const sx=mx-mr*2.4+q*mr*4.8,sy=my+mr*.25-Math.sin(q*Math.PI)*mr*.5,k=mr/46;x.save();x.translate(sx,sy);x.rotate(-.12+q*.1);x.fillStyle='#0c1228';x.strokeStyle='#0c1228';x.lineWidth=1.4*k;
+      for(let i=0;i<3;i++){const dx=(16+i*13)*k,hp=Math.sin(T*9+i)*1.4*k;x.beginPath();x.ellipse(dx,hp,4.6*k,2.2*k,0,0,7);x.fill();x.beginPath();x.arc(dx+5*k,hp-2.4*k,1.7*k,0,7);x.fill();x.beginPath();x.moveTo(dx-3*k,hp+1.4*k);x.lineTo(dx-5*k,hp+5.4*k);x.moveTo(dx+3*k,hp+1.4*k);x.lineTo(dx+5.4*k,hp+5*k);x.moveTo(dx+5.4*k,hp-4*k);x.lineTo(dx+4.4*k,hp-7*k);x.moveTo(dx+5.4*k,hp-4*k);x.lineTo(dx+7.4*k,hp-6.6*k);x.stroke()}
+      x.beginPath();x.moveTo(-12*k,-1*k);x.lineTo(6*k,-1*k);x.lineTo(8*k,-5*k);x.lineTo(5*k,-5*k);x.lineTo(3*k,-2.4*k);x.lineTo(-7*k,-2.4*k);x.lineTo(-9*k,-7*k);x.lineTo(-13*k,-7*k);x.closePath();x.fill();x.beginPath();x.arc(-4*k,-6*k,2.6*k,0,7);x.fill();x.beginPath();x.arc(-9.6*k,-8.4*k,3.2*k,0,7);x.fill();
+      x.beginPath();x.moveTo(-13*k,2*k);x.lineTo(7*k,2*k);x.quadraticCurveTo(10*k,2*k,10*k,-1*k);x.moveTo(7*k,-3*k);x.lineTo(44*k,-.6*k);x.stroke();x.restore()}}
+  for(let i=0;i<5;i++){const cy=HZ*(.2+i*.11),cx=((T*5*(1+i*.2)+i*300)%(W+500))-250,cw=170+((i*97)%150);x.fillStyle=`rgba(190,204,240,${.16-i*.02})`;x.beginPath();x.ellipse(cx,cy,cw,6+i%3*3,0,0,7);x.fill()}
+  const hill=(base,amp,f,col,ph)=>{x.fillStyle=col;x.beginPath();x.moveTo(0,HZ);for(let i=0;i<=W;i+=8)x.lineTo(i,HZ-base-amp*(.5+.5*Math.sin(i/W*f+ph)));x.lineTo(W,HZ);x.closePath();x.fill()};
+  {const U=W>H*.8?Math.min(H*.9,W*.8):H*.6,pk=[[-.04,.1],[.07,.21],[.17,.13],[.29,.26],[.4,.15],[.5,.2],[.6,.11],[.75,.24],[.87,.15],[1.04,.22]].filter((_,i)=>W>H*.8||i%2===1||i===0);x.fillStyle='#4a5a92';x.beginPath();x.moveTo(0,HZ);for(let i=0;i<pk.length;i++){const [px,ph]=pk[i];if(i){const [qx,qh]=pk[i-1];x.lineTo((px+qx)/2*W,HZ-Math.min(ph,qh)*U*.45)}x.lineTo(px*W,HZ-ph*U)}x.lineTo(W,HZ);x.fill();
+    x.fillStyle='rgba(236,242,255,.95)';for(const [px,ph] of pk){const X=px*W,Y=HZ-ph*U,s=U*(ph<.19?.03:.05);x.beginPath();x.moveTo(X,Y);x.lineTo(X-s*.8,Y+s);x.lineTo(X-s*.3,Y+s*.7);x.lineTo(X+s*.05,Y+s*1.2);x.lineTo(X+s*.4,Y+s*.7);x.lineTo(X+s*.8,Y+s);x.fill()}}
+  hill(H*.07,H*.05,5,'#aab8dc',1);hill(H*.035,H*.035,9,'#d6e0f4',3);
+  // snowy pines along the shore, thicker at the edges
+  for(let i=0,k=0;i<=W;i+=13,k++){const tall=(i<W*.3||i>W*.8)?1:.4,h=(14+((k*7)%13))*tall*u,bx=i,by=HZ+1;x.fillStyle='#16203c';x.beginPath();x.moveTo(bx-h*.34,by);x.lineTo(bx,by-h);x.lineTo(bx+h*.34,by);x.fill();x.fillStyle='rgba(226,236,252,.9)';x.beginPath();x.moveTo(bx-h*.16,by-h*.5);x.lineTo(bx,by-h);x.lineTo(bx+h*.16,by-h*.5);x.quadraticCurveTo(bx,by-h*.62,bx-h*.16,by-h*.5);x.fill()}
+  // the lodge with lights along the roof, and a big tree beside it
+  {const lx=W*.86,ly=HZ-4;x.fillStyle='#1c1a30';x.fillRect(lx-15*u,ly-13*u,30*u,13*u);x.beginPath();x.moveTo(lx-19*u,ly-13*u);x.lineTo(lx,ly-25*u);x.lineTo(lx+19*u,ly-13*u);x.fill();x.fillRect(lx+8*u,ly-27*u,4*u,9*u);
+    x.fillStyle='rgba(236,242,255,.95)';x.beginPath();x.moveTo(lx-19*u,ly-13*u);x.lineTo(lx,ly-25*u);x.lineTo(lx+19*u,ly-13*u);x.lineTo(lx+16*u,ly-13*u);x.lineTo(lx,ly-22*u);x.lineTo(lx-16*u,ly-13*u);x.fill();
+    x.fillStyle='#ffd27a';x.fillRect(lx-10*u,ly-9*u,5*u,5*u);x.fillRect(lx+5*u,ly-9*u,5*u,5*u);const lg=x.createRadialGradient(lx,ly-7*u,0,lx,ly-7*u,34*u);lg.addColorStop(0,'rgba(255,200,110,.4)');lg.addColorStop(1,'rgba(255,200,110,0)');x.fillStyle=lg;x.fillRect(lx-36*u,ly-42*u,72*u,60*u);
+    for(let i=0;i<9;i++){const p=i/8,ex=lx-18*u+p*36*u,ey=ly-13*u-(1-Math.abs(p-.5)*2)*11.4*u+2.4*u,c=XMAS[i%4],a=.6+.4*Math.sin(T*2.6+i*1.9);x.fillStyle=`rgba(${c},${.3*a})`;x.beginPath();x.arc(ex,ey,4*u,0,7);x.fill();x.fillStyle=`rgba(${c},${.6+.4*a})`;x.beginPath();x.arc(ex,ey,1.4*u,0,7);x.fill()}
+    for(let i=0;i<4;i++){const q=((T*.1)+i/4)%1;x.fillStyle=`rgba(226,232,250,${.26*(1-q)})`;x.beginPath();x.arc(lx+10*u+Math.sin(q*5+i)*5*u,ly-27*u-q*30*u,(3+q*6)*u,0,7);x.fill()}
+    const tx=lx-34*u,ty=ly;x.fillStyle='#14301f';for(const [w,b,t] of [[12,0,-17],[9.6,-10,-27],[7,-20,-36],[4.4,-30,-43]]){x.beginPath();x.moveTo(tx-w*u,ty+b*u);x.lineTo(tx,ty+t*u);x.lineTo(tx+w*u,ty+b*u);x.fill()}
+    for(let i=0;i<16;i++){const yy=-3-i*2.4,hw=11.4*(1-i/17.5),ex=tx+Math.sin(i*2.3)*hw*u*.85,ey=ty+yy*u,c=XMAS[i%5],a=.55+.45*Math.sin(T*2.8+i*1.7);x.fillStyle=`rgba(${c},${.28*a})`;x.beginPath();x.arc(ex,ey,4.4*u,0,7);x.fill();x.fillStyle=`rgba(${c},${.55+.45*a})`;x.beginPath();x.arc(ex,ey,1.5*u,0,7);x.fill()}
+    x.fillStyle='#ffe9a0';x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=(i%2?1.5:3.6)*u;x.lineTo(tx+Math.cos(a)*r,ty-45*u+Math.sin(a)*r)}x.fill();rg=x.createRadialGradient(tx,ty-45*u,0,tx,ty-45*u,16*u);rg.addColorStop(0,'rgba(255,226,150,.55)');rg.addColorStop(1,'rgba(255,226,150,0)');x.fillStyle=rg;x.fillRect(tx-18*u,ty-63*u,36*u,36*u)}
+  g=x.createLinearGradient(0,HZ,0,H);g.addColorStop(0,'#5a68a4');g.addColorStop(.18,'#26346a');g.addColorStop(1,'#080e24');x.fillStyle=g;x.fillRect(0,HZ,W,H-HZ);
+  for(let i=0;i<34;i++){const yy=HZ+6+i*i*.32,w2=mr*(1.4-i*.025)*(.7+.3*Math.sin(T*2+i*1.7)),xo=Math.sin(T*1.1+i)*8;if(yy>H)break;x.fillStyle=`rgba(226,236,255,${.46-i*.012})`;x.fillRect(mx-w2/2+xo,yy,w2,2)}
+  x.fillStyle='rgba(232,240,255,.5)';for(let i=0;i<9;i++){const ix=((i*197)%W),iy=HZ+3+((i*29)%14);x.beginPath();x.ellipse(ix,iy,26+(i%4)*14,2.2,0,0,7);x.fill()}
+  x.strokeStyle='rgba(200,214,255,.14)';x.lineWidth=1;for(let i=0;i<22;i++){const yy=HZ+10+((i*37)%(H-HZ-10)),xx=((i*173+T*12)%(W+200))-100;x.beginPath();x.moveTo(xx,yy);x.lineTo(xx+60+(i%4)*20,yy);x.stroke()}
+  const bx=W*.2+Math.sin(T*.15)*W*.02,by=HZ+H*.06+Math.sin(T*1.2)*1.5;x.fillStyle='#0c1022';x.beginPath();x.moveTo(bx-26,by);x.quadraticCurveTo(bx,by+9,bx+26,by);x.lineTo(bx+22,by-3);x.lineTo(bx-22,by-3);x.fill();x.fillRect(bx-2,by-17,4,14);x.beginPath();x.arc(bx,by-20,4,0,7);x.fill();
+  x.fillStyle='#d8343c';x.beginPath();x.arc(bx,by-21.6,4.2,Math.PI,0);x.fill();x.beginPath();x.moveTo(bx-3.6,by-23.4);x.lineTo(bx-8.4,by-22);x.lineTo(bx-2,by-21.4);x.fill();x.fillStyle='#f4f6fa';x.fillRect(bx-4.6,by-22.2,9.2,1.8);x.beginPath();x.arc(bx-8.6,by-21.8,1.6,0,7);x.fill();
+  x.strokeStyle='#0c1022';x.lineWidth=1.5;x.beginPath();x.moveTo(bx+2,by-14);x.lineTo(bx+30,by-34);x.stroke();x.strokeStyle='rgba(230,238,255,.35)';x.lineWidth=.8;x.beginPath();x.moveTo(bx+30,by-34);x.quadraticCurveTo(bx+40,by-10,bx+44,by+3);x.stroke();
+  rg=x.createRadialGradient(bx-14,by-8,0,bx-14,by-8,26);rg.addColorStop(0,'rgba(255,200,110,.7)');rg.addColorStop(1,'rgba(255,200,110,0)');x.fillStyle=rg;x.fillRect(bx-40,by-34,52,52);x.fillStyle='#ffd27a';x.fillRect(bx-16,by-11,4,6);
+  {const k=Math.max(.8,W/1100);x.fillStyle='rgba(246,250,255,.9)';for(const f of TLW.fl){if(!RM){f.y+=f.sp*.016;f.x+=Math.sin(T*.8+f.ph)*.0006+.0002}if(f.y>1.03){f.y=-.03;f.x=Math.random()}x.globalAlpha=.5+.4*Math.sin(f.ph*3);x.beginPath();x.arc((f.x%1)*W,f.y*H,f.s*1.5*k,0,7);x.fill()}x.globalAlpha=1}
+  x.fillStyle='#070a16';for(let i=0;i<26;i++){const side=i<13?0:1,rx=side?W-((i-13)*9+4):i*9+4,h=H*(.08+((i*37)%10)/100)+(side?0:6),sw=Math.sin(T*.8+i)*3;x.beginPath();x.moveTo(rx-2,H);x.quadraticCurveTo(rx+sw,H-h*.6,rx+sw*1.5,H-h);x.quadraticCurveTo(rx+2+sw,H-h*.5,rx+3,H);x.fill()}}
+
 function hwLogSection(p){const any=EVFISH.filter(f=>f.ev===HW_ID).some(f=>S.log[f.id]);if(!hwOn()&&!any)return;const ph=phaseOf(S.min);
   const h=document.createElement('div');h.className='sec-h hw-sec';h.innerHTML=`<h3>🎃 Halloween 2026</h3><small>${hwOn()?`Limited time · ${hwDaysLeft()} day${hwDaysLeft()===1?'':'s'} left`:'Event over'}</small>`;p.append(h);
   const g=document.createElement('div');g.className='grid';
@@ -13228,7 +13557,7 @@ function hvLogSection(p){const any=EVFISH.filter(f=>f.ev===HV_ID).some(f=>S.log[
   for(const f of EVFISH.filter(f=>f.ev===HV_ID)){const L=S.log[f.id];if(!hvOn()&&!L)continue;const c=document.createElement('div');c.className='card fish'+(L?'':' unk');
     c.innerHTML=`${fishSvg(f.col)}<div style="min-width:0;display:grid;gap:3px"><span class="nm">${L?f.n:'Not yet caught'}</span><span class="eyebrow rar-${f.r}">${RAR[f.r]} · ${W(f.at).n}</span>`+(L?`<span class="rec">Biggest <b>${L.big.toFixed(2)} lb</b> · ${L.n.toLocaleString()} caught</span>`:`<span class="rec">Grows up to ${f.w[1]} lb</span>`)+`<div class="chips">${f.t.map(x=>`<span class="chip${x===ph?' now':''}">${PH[x]}</span>`).join('')}</div>${musLine(f)}${L?`<div class="fbtns"><button class="mini facts" data-facts="${f.id}">Fish facts</button></div>`:''}</div>`;g.append(c)}
   p.append(g)}
-document.querySelectorAll('#app-hw [data-home],#app-hv [data-home]').forEach(b=>b.onclick=()=>phShow('home'));
+document.querySelectorAll('#app-hw [data-home],#app-hv [data-home],#app-wn [data-home]').forEach(b=>b.onclick=()=>phShow('home'));
 $('kpSig').onclick=keeperSignal;$('kpCv').onclick=keeperSignal;$('kpClose').onclick=keeperClose;$('kpOk').onclick=()=>{KP.on=false;$('keeperModal').hidden=true;renderCase&&!$('slotsModal').hidden&&phView==='case'&&renderCase()};
 $('gbSend').onclick=sendGuestbook;$('gbCancel').onclick=()=>$('gbModal').hidden=true;$('gbModal').onclick=e=>{if(e.target.id==='gbModal')$('gbModal').hidden=true};
 $('bugSend').onclick=sendBug;$('bugCancel').onclick=()=>$('bugModal').hidden=true;$('bugModal').onclick=e=>{if(e.target.id==='bugModal')$('bugModal').hidden=true};
@@ -13566,7 +13895,7 @@ function tick(now){if(SESS.paused)return;
     $('scene').classList.toggle('in',indoor()||!!VISIT);$('leaveBar').hidden=!(S.sleep&&S.sleep.ph==='awake')||!!VISIT||CED.on;homeBarPlace();renderVisitBar();if(S.sleep&&S.sleep.ph==='awake')$('leaveTxt').textContent=ROOM==='basement'?'Down in the basement. Tap the stairs to go up.':S.sleep.visit?(S.shack===0?'In your tent. Craft or rest, then head back out.':'At home. Craft, decorate, then head back out.'):'Up and rested. Decorate, or head back out?';$('decoBtn').hidden=(ROOM==='basement')||S.shack===0;$('arrBtn').hidden=(ROOM==='basement')||S.shack===0;$('yardBtn').hidden=ROOM==='basement';renderYNav();if(gearDirty){gearDirty=false;refreshGear()}{const fr=S.sleep&&S.sleep.at==='friend',lb=TOWN.on?(TOWN.cross?['On the ferry',TOWN.cross.to==='isle'?'To Pine Island':'To Lantern Harbor']:TOWN.z==='isle'?['Ashore','Pine Island']:TOWN.z?['In town',TROOMS[TOWN.z].n]:['In town',TOWN.peers.size?`Harbor · ${TOWN.peers.size+1} here`:'Lantern Harbor']):TRV.on?['On the move',TRV.to==='friend'?placeName('friend'):TRV.to==='pond'&&TRV.label?'Home':placeName(TRV.to)]:VISIT?['Visiting',VISIT.name+'’s home']:fr?['At',placeName('friend')]:S.sleep?['At home',ROOM==='basement'?'Basement':indoor()?GEAR.shack.items[S.shack].n:'Dock Pond']:['Fishing',W(S.water).n],k=lb.join('|');if($('waterName').dataset.k!==k){$('waterName').dataset.k=k;$('locLbl').textContent=lb[0];$('waterName').textContent=lb[1]}}
     $('hint').hidden=yardStill();$('hint').textContent=LDG.on?'Tap the board, the bench, the book, the stairs or the trophies':VISIT?'Hover the shelves, trophies and tank':indoor()?(ROOM==='basement'?'Tap the fish sticks, fridge, aquarium, smokehouse or light switch':(S.shack===0?'Tap the bed or crafting table':'Tap the TV, tank, drawers, bed or crafting table')):S.sleep?$('stamTxt').textContent:'Tap the water to jig';
     $('castLabel').textContent=TRV.on?'On the move…':S.sleep?dockFishing()?(cast.el/cast.dur>.85?'Something’s biting…':'Fishing off the dock'):(S.sleep.at?(VT&&VT.arcade?'At the arcade…':VT&&VT.museum?'At the museum…':'Visiting a friend…'):S.sleep.ph==='sleep'?'Asleep in your cabin…':'At home…'):cast.el/cast.dur>.85?'Something’s biting…':'Line in the water';
-    refreshBuy();tourUI();renderWx();renderPin();statT+=.25;if(statT>=5){statT=0;const sb=$('statsBox');if(sb&&!$('pane-log').hidden)sb.innerHTML=statCells()}renderBuffs();$('cc').textContent=S.cc.toLocaleString();mnTick();hvTick();
+    refreshBuy();tourUI();renderWx();renderPin();statT+=.25;if(statT>=5){statT=0;const sb=$('statsBox');if(sb&&!$('pane-log').hidden)sb.innerHTML=statCells()}renderBuffs();$('cc').textContent=S.cc.toLocaleString();mnTick();hvTick();wnTick();
     if(!$('slotsModal').hidden){if(!spinning)updateSlots();if(phView==='lock')renderLock()}else{$('phClock').textContent=fmtClock(S.min).replace(/ [AP]M/,'');$('phBat').style.width=Math.max(4,S.stamina)+'%'}
     ensureBounties();checkStreak();qStart();renderGuide();renderGoals();houseTick();guideCheck();projTick();try{fleetTick()}catch(e){}try{farmCareTick()}catch(e){}renderLiveUI();renderRealmHud();if(S.mp&&S.mp.id){mpSync();cloudPush()}
     {const bc=mpBadge()+TX.unread+(newsUnread()?1:0)+readyBounties()+(S.streak.claimed?0:1)+(S.q.step>0&&S.q.step<7&&S.q.seen!==S.q.step?1:0)+(S.q2&&S.q2.step>0&&S.q2.step<7&&S.q2.seen!==S.q2.step?1:0)+(S.q3&&S.q3.step>0&&S.q3.step<7&&S.q3.seen!==S.q3.step?1:0);$('phoneBadge').hidden=!bc;$('phoneBadge').textContent=bc}
@@ -13596,7 +13925,7 @@ function start(data){
   if(S.snd&&!S.snd.v){if(S.snd.amb===.6)S.snd.amb=.4;if(S.snd.music===.35)S.snd.music=.5;S.snd.v=2}
   if(S.tvInput==='console')S.tvInput='vhs';delete S.cart;delete S.games;
   if(!S.wx||!WX[S.wx.id])S.wx={id:'clear',left:300};wxSync(false);
-  {const X=WX[S.wx.id];AMB.cover=X.cover;AMB.wind=X.wind;AMB.rainK=X.rain||0;AMB.snowK=X.snow||0;AMB.fogK=S.wx.id==='fog'?1:0;AMB.snowAcc=S.wx.id==='snow'?.6:0}
+  {const X=WX[S.wx.id];AMB.cover=X.cover;AMB.wind=X.wind;AMB.rainK=X.rain||0;AMB.snowK=X.snow||0;AMB.fogK=S.wx.id==='fog'?1:0;AMB.snowAcc=Math.max(wnOn()?WN_SNOW:0,S.wx.id==='snow'?.6:0)}
   cast.dur=castDur();resize();renderAll();
   const gap=(Date.now()-(BOOT_LAST||Date.now()))/1000;if(gap>60)offline(gap);
   renderAll();requestAnimationFrame(t=>{lastFrame=t;tick(t)});setTimeout(ddCross,1500);

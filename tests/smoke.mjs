@@ -13,7 +13,7 @@ const results=[];let fails=0;
 // (__pushes, __cron, __seen) run one at a time after the rest. Pass words to run only matching checks:
 //   node tests/smoke.mjs harvest save      (any check whose name contains "harvest" or "save")
 // Checks that play real-time minigames or walk characters around get flaky when the CPU is shared, so they run alone too.
-const SOLO=['horseshoes','yard games','open house','case 5','hangouts','pet','mirror match','town','harvest basket','harvest fair','phone controls','big hatch','live headwaters'];
+const SOLO=['horseshoes','yard games','open house','case 5','hangouts','pet','mirror match','town','harvest basket','harvest fair','santa','phone controls','big hatch','live headwaters'];
 const ONLY=process.argv.slice(2).map(s=>s.toLowerCase()),CONC=Math.max(1,+process.env.CONC||2),JOBS=[];
 function check(name,fn){if(ONLY.length&&!ONLY.some(w=>name.toLowerCase().includes(w)))return Promise.resolve();JOBS.push({name,fn,solo:/__pushes|__cron|__seen/.test(fn.toString())||SOLO.some(w=>name.toLowerCase().includes(w))});return Promise.resolve()}
 // Every browser context a check opens is closed when the check ends, pass or fail. A page left open keeps running the game
@@ -398,9 +398,79 @@ await check('Harvest Festival: season switch, flannel gift, fall scene, harvest 
   await p.evaluate(()=>{openPhone();phShow('shop')});await p.click('#shopBody .chips2 button:has-text("Harvest")');ok(await p.evaluate(()=>document.getElementById('shopBody').textContent.includes('Corn Stalk Bundles')),'harvest shop');
   await p.evaluate(()=>orderItem(DECOR.find(x=>x.id==='cornstalks')));ok(await p.evaluate(()=>S.boxes.some(b=>b.id==='cornstalks')),'order harvest decor');ok(!errs.length,errs.join('; '));await c.close()});
 
+// Winterlight Festival (the Christmas event). The season is switched on with ?season=wn, and ?wnday=N pretends it is December N.
+const WN_URL=(q='')=>URL0.replace('season=off','season=wn'+q);
+async function wnPage(vp,state,q){const c=await b.newContext({viewport:vp});await c.addInitScript(s=>{if(!localStorage.getItem('lantern-lake-v1'))localStorage.setItem('lantern-lake-v1',JSON.stringify(s))},state);
+  const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));await p.goto(WN_URL(q));await p.waitForTimeout(900);return p}
+await check('Winterlight Festival: season switch, sweater gift, snow at every water, winter decor in the Shop',async()=>{const p=await wnPage(VPS[0][1],save({}));
+  ok(await p.evaluate(()=>{const c=document.getElementById('titleScreen').classList;return c.contains('winter')&&!c.contains('harvest')&&!c.contains('spooky')}),'winter title');await p.click('#tGo');await p.waitForTimeout(1300);
+  ok(await p.evaluate(()=>wnOn()&&!hvOn()&&!hwOn()&&S.wn.gift===1&&hwWear()==='sweater'),'sweater gift');
+  await p.evaluate(()=>{document.querySelectorAll('.away').forEach(m=>m.hidden=true);openPhone();phShow('home')});ok(await p.evaluate(()=>!!document.querySelector('#appGrid [data-app="wn"]')&&!document.querySelector('#appGrid [data-app="hv"]')&&!document.querySelector('#appGrid [data-app="hw"]')),'Winterlight app on the home screen');await p.evaluate(()=>closePhone());
+  // snow lies at all ten waters without the weather being changed, by day and after dark
+  const wx=await p.evaluate(()=>S.wx.id);for(const min of [720,1290]){await p.evaluate(m=>{S.min=m},min);for(const w of ['pond','lake','river','deep','bay','mill','meadow','falls','steam','tarn']){await p.evaluate(w=>{S.water=w;renderAll()},w);await p.waitForTimeout(160)}}
+  ok(await p.evaluate(()=>AMB.snowAcc>=.8),'snow cover '+await p.evaluate(()=>AMB.snowAcc));ok(await p.evaluate(wx=>S.wx.id===wx||S.wx.id!=='snow',wx),'the festival does not change the weather');ok(!p.errs.length,'drawing the waters: '+p.errs.join('; '));
+  await p.evaluate(()=>{S.water='pond';S.min=720;openPhone();phShow('shop')});await p.click('#shopBody .chips2 button:has-text("Winterlight")');
+  ok(await p.evaluate(()=>{const t=document.getElementById('shopBody').textContent;return t.includes('Christmas Tree')&&t.includes('Dock Lights')&&!t.includes('Santa’s Sleigh')&&!t.includes('Pile of Presents')}),'winter shop lists the eight pieces and not the two rewards');
+  ok(await p.evaluate(()=>![...document.querySelectorAll('#shopBody .chips2 button')].some(b=>/Harvest|Halloween/.test(b.textContent))),'the Harvest section has left the Shop');
+  await p.evaluate(()=>orderItem(DECOR.find(x=>x.id==='xmastree')));ok(await p.evaluate(()=>S.boxes.some(b=>b.id==='xmastree')),'order winter decor');
+  // every piece draws in the yard, on the house and on the dock, lit and unlit
+  await p.evaluate(()=>{closePhone();for(const x of DECOR)if(x.wn)S.decor[x.id]=1;renderAll()});await p.waitForTimeout(500);await p.evaluate(()=>{S.min=1290});await p.waitForTimeout(500);
+  ok(await p.evaluate(()=>has('wnwreath')&&has('rooflights')&&has('wincandles')&&has('docklights')),'house and dock pieces are up');
+  ok(!p.errs.length,p.errs.join('; '));await p.context().close();
+  // a costume you chose yourself is left on; last season's flannel is swapped for the sweater
+  const p2=await wnPage(VPS[1][1],save({hw:{pk:5,candy:0,wear:'witch',gg:0,ggSent:0,fish:{}}}));await p2.click('#tGo');await p2.waitForTimeout(1300);ok(await p2.evaluate(()=>S.wn.gift===1&&hwWear()==='witch'&&COSTUMES.find(c=>c.k==='sweater').own()),'a chosen costume stays on');await p2.context().close();
+  const p3=await wnPage(VPS[1][1],save({hv:{flannel:1},hw:{pk:0,candy:0,wear:'flannel',gg:0,ggSent:0,fish:{}},min:1290,sleep:{ph:'yard',t:0,visit:true},decor:{xmastree:1,lightdeer:1,nutcrackers:1,candycanes:1,sleigh:1,giftpile:1}}));await p3.click('#tGo');await p3.waitForTimeout(1500);ok(await p3.evaluate(()=>hwWear()==='sweater'),'the flannel is swapped for the sweater');
+  ok(await p3.evaluate(()=>['xmastree','lightdeer','nutcrackers','candycanes','sleigh','giftpile'].every(id=>yardList().some(a=>a[0]===id))),'the six yard pieces stand in the yard '+await p3.evaluate(()=>yardList().map(a=>a[0]).join()));await p3.evaluate(()=>{S.min=720});await p3.waitForTimeout(500);ok(!p3.errs.length,p3.errs.join('; '));await p3.context().close();
+  // out of season nothing shows, and until a start date is set the festival stays off for players
+  const p4=await page(VPS[0][1],save({}));ok(await p4.evaluate(()=>!wnOn()&&AMB.snowAcc<.8&&!document.getElementById('titleScreen').classList.contains('winter')),'off out of season');
+  await p4.goto(URL0.replace('season=off','season=auto'));await p4.waitForTimeout(700);ok(await p4.evaluate(()=>wnOn()===(Date.now()>=new Date(2026,11,1).getTime()&&Date.now()<WN_TO)&&!(wnOn()&&hvOn())),'on its own it runs from December 1 to the end date, and never alongside the Harvest Festival');await p4.goto(URL0);await p4.context().close()});
+
+await check('Santa’s Sack: festival fish, giving fish, lake-wide total, tier rewards, the Giving Tree in town',async()=>{
+  const cx=await b.newContext(),p0=await cx.newPage();await p0.goto(URL0);const A=await p0.evaluate(async()=>api('hello',{name:'Wn'+Math.floor(Math.random()*1e5)}));
+  const r1=await p0.evaluate(async A=>api('sync',{id:A.id,key:A.key,stats:{},wnq:1,wnb:30}),A);const over=!!(r1.wnb&&r1.wnb.ended); // after the festival's last day the sack is closed: the server keeps the total and takes nothing more
+  ok(r1.wnb&&r1.wnb.goal>=25000&&(over?r1.wnb.mine===0:r1.wnb.mine===30&&r1.wnb.total>=30),'server sack '+JSON.stringify(r1.wnb));
+  const r0=await p0.evaluate(async A=>api('sync',{id:A.id,key:A.key,stats:{}}),A);ok(!r0.wnb,'no sack data unless the game asks for it');await cx.close();
+  const p=await wnPage(VPS[1][1],save({mp:{id:A.id,key:A.key,name:A.name},cooler:{bluegill:{n:5,val:40},walleye:{n:4,val:600}}}));await p.click('#tGo');await p.waitForTimeout(1500);
+  await p.evaluate(()=>document.querySelectorAll('.away').forEach(m=>m.hidden=true));
+  const bites=await p.evaluate(()=>{const n={};for(let i=0;i<6000;i++)for(const [w,m] of [['pond',13*60],['lake',10*60],['river',22*60],['bay',9*60],['deep',23*60]]){const e=hwFishRoll(w,m,null);if(e)n[e.f.id]=(n[e.f.id]|0)+1}return n});
+  ok(['gingerbream','candypike','tinseltrout','snowshiner','stpickerel'].every(id=>bites[id]>0)&&!bites.mooncarp&&!bites.ghostgar,'the five winter fish bite and last season’s do not '+JSON.stringify(bites));
+  await p.evaluate(()=>{openPhone();phShow('wn')});await p.waitForTimeout(300);ok(await p.isVisible('#wnBody [data-wng="bluegill"]'),'give list');
+  await p.evaluate(()=>document.querySelector('#wnBody [data-wng="bluegill"][data-n="1"]').click());ok(await p.evaluate(()=>S.cooler.bluegill.n===4&&WN().pts===1&&mpS().wnb===1),'give one');
+  for(let k=0;k<4;k++){await p.evaluate(()=>{const b=document.getElementById('wnAll');if(b){b.click();b.click()}});await p.waitForTimeout(150);if(await p.evaluate(()=>!Object.keys(S.cooler).some(k=>S.cooler[k].n>0)))break}ok(await p.evaluate(()=>!Object.keys(S.cooler).some(k=>S.cooler[k].n>0)&&WN().pts>=10),'give all '+await p.evaluate(()=>JSON.stringify([S.cooler,WN().pts])));
+  await p.evaluate(()=>mpSync(true));await p.waitForTimeout(800);ok(await p.evaluate(over=>!mpS().wnb&&MPV.wnb&&(over?MPV.wnb.mine===0:MPV.wnb.mine>=40),over),'sent to the lake '+await p.evaluate(()=>JSON.stringify([mpS().wnb,MPV.wnb])));
+  const tr=await p.evaluate(()=>{WN().tiers={};S.pots.luck=0;const c0=S.coins;MPV.wnb={goal:100,total:60,n:1,mine:40,top:[]};wnClaim();return [S.coins-c0,S.pots.luck|0,WN().tiers,wnLit()]});ok(tr[0]===25000&&tr[1]>=3&&tr[2][0]&&tr[2][1]&&!tr[2][2]&&tr[3]===2,'tier rewards and two lit sections '+JSON.stringify(tr));
+  ok(await p.evaluate(()=>{MPV.wnb={goal:100,total:100,n:1,mine:40,top:[]};wnClaim();return S.boxes.some(b=>b.id==='sleigh')&&S.trophies.some(t=>t.name==='Santa’s Sack 2026')&&wnLit()===4}),'top tiers and the star');
+  ok(await p.evaluate(()=>{const c0=S.coins;MPV.wnb={goal:100,total:100,n:1,mine:40,top:[]};wnClaim();return S.coins===c0}),'rewards are paid once');
+  // the Giving Tree stands on Harbor Green and opens its panel
+  await p.evaluate(()=>{closePhone();openTown()});await p.waitForTimeout(900);await p.evaluate(()=>{TOWN.x=2690;TOWN.tx=2690});await p.waitForTimeout(900);
+  ok(await p.evaluate(()=>HITS.some(h=>h.kind==='twn')),'the tree is on the green');ok(await p.evaluate(()=>{MPV.wnb={goal:100,total:100,n:1,mine:40,top:[]};wnTreeUI();return !document.getElementById('plotModal').hidden&&/Every light is on/.test(document.getElementById('plotBody').textContent)}),'tree panel');await p.evaluate(()=>{document.getElementById('plotModal').hidden=true});
+  // main street is dressed up end to end, and stays bright after dark
+  for(const min of [1320,720])for(const x of [400,1150,1700,2300,2690]){await p.evaluate(([m,x])=>{S.min=m;TOWN.x=x;TOWN.tx=x},[min,x]);await p.waitForTimeout(260)}ok(!p.errs.length,'dressing the town: '+p.errs.join('; '));
+  ok(!p.errs.length,p.errs.join('; '));await p.context().close()});
+
+await check('Advent calendar: doors open by the date, missed doors wait, costumes, the yard gift and door 25',async()=>{
+  const p=await wnPage(VPS[1][1],save({}),'&wnday=12');await p.click('#tGo');await p.waitForTimeout(1300);await p.evaluate(()=>document.querySelectorAll('.away').forEach(m=>m.hidden=true));
+  ok(await p.evaluate(()=>wnDay()===12),'December 12');await p.evaluate(()=>{openPhone();phShow('wn')});await p.waitForTimeout(300);
+  ok(await p.evaluate(()=>document.querySelectorAll('#wnBody .wn-adv button').length===25&&document.querySelectorAll('#wnBody .wn-adv button.can').length===12&&document.querySelector('#wnBody [data-wnd="13"]').disabled),'twelve doors ready, thirteen shut');
+  const c0=await p.evaluate(()=>S.coins);await p.click('#wnBody [data-wnd="1"]');ok(await p.evaluate(c0=>S.coins-c0===5000&&S.wn.adv[1]===1,c0),'door 1 pays $5,000');
+  ok(await p.evaluate(()=>{const c=S.coins;return wnAdvOpen(1)===false&&S.coins===c&&wnAdvOpen(13)===false&&!S.wn.adv[13]}),'a door opens once, and not early');
+  await p.evaluate(()=>{for(let n=2;n<=12;n++)wnAdvOpen(n)});ok(await p.evaluate(()=>wnHasCos('elf')&&wnHasCos('reindeer')&&!wnHasCos('santa')&&S.pots.haste>=2&&Object.keys(S.wn.adv).length===12&&!document.querySelector('#wnBody .wn-adv button.can')),'doors 2 to 12: potions and two costumes');
+  await p.evaluate(()=>document.querySelector('#wnBody [data-wnw="reindeer"]').click());await p.waitForTimeout(300);ok(await p.evaluate(()=>hwWear()==='reindeer'&&document.querySelector('#wnBody [data-wnw="santa"]').disabled),'wear the antlers; the Santa suit is still locked');
+  // come back at Christmas: the opened doors are remembered and the rest are waiting
+  await p.goto(WN_URL('&wnday=25'));await p.waitForTimeout(800);await p.click('#tGo');await p.waitForTimeout(1300);await p.evaluate(()=>{document.querySelectorAll('.away').forEach(m=>m.hidden=true);openPhone();phShow('wn')});await p.waitForTimeout(300);
+  ok(await p.evaluate(()=>wnDay()===25&&document.querySelectorAll('#wnBody .wn-adv button.got').length===12&&document.querySelectorAll('#wnBody .wn-adv button.can').length===13),'thirteen missed doors are waiting');
+  const c1=await p.evaluate(()=>{const c=S.coins;for(let n=13;n<=25;n++)wnAdvOpen(n);return S.coins-c});
+  ok(c1===15000+15000+18000+20000+20000+25000+100000,'the cash doors from 13 to 25 '+c1);ok(await p.evaluate(()=>wnHasCos('santa')&&S.boxes.some(b=>b.id==='giftpile')&&S.trophies.some(t=>t.name==='Winterlight 2026')&&Object.keys(S.wn.adv).length===25),'Santa suit, the Pile of Presents and the trophy');
+  for(const k of ['santa','elf','sweater']){await p.evaluate(k=>{document.querySelector(`#wnBody [data-wnw="${k}"]`).click();closePhone()},k);await p.waitForTimeout(350);ok(await p.evaluate(k=>hwWear()===k,k),'wear '+k);await p.evaluate(()=>{openPhone();phShow('wn')})}
+  ok(!p.errs.length,p.errs.join('; '));await p.context().close();
+  // before December there is nothing to open, and out of season the calendar is shut
+  const p2=await wnPage(VPS[1][1],save({}),'&wnday=auto');await p2.click('#tGo');await p2.waitForTimeout(1000);const real=await p2.evaluate(()=>{const n=new Date();return n.getFullYear()===2026&&n.getMonth()===11?Math.min(25,n.getDate()):n.getFullYear()>=2027?25:0});ok(await p2.evaluate(real=>wnDay()===real&&wnAdvOpen(real+1)===false,real),'the calendar follows the real date');await p2.context().close();
+  const p3=await page(VPS[1][1],save({}));ok(await p3.evaluate(()=>wnAdvOpen(1)===false),'shut out of season');await p3.context().close()});
+
 await check('Harvest Basket: festival fish, giving fish, lake-wide total, tier rewards',async()=>{const c=await b.newContext({viewport:VPS[1][1]});
   const cx=await b.newContext(),p0=await cx.newPage();await p0.goto(URL0);const A=await p0.evaluate(async()=>api('hello',{name:'Hv'+Math.floor(Math.random()*1e5)}));
-  const r1=await p0.evaluate(async A=>api('sync',{id:A.id,key:A.key,stats:{},hvq:1,hvb:30}),A);ok(r1.hvb&&r1.hvb.mine===30&&r1.hvb.total>=30&&r1.hvb.goal>=10000,'server basket '+JSON.stringify(r1.hvb));await cx.close();
+  const r1=await p0.evaluate(async A=>api('sync',{id:A.id,key:A.key,stats:{},hvq:1,hvb:30}),A);const over=!!(r1.hvb&&r1.hvb.ended); // from December 1 the basket is closed: the server keeps the total and takes nothing more
+  ok(r1.hvb&&r1.hvb.goal>=10000&&(over?r1.hvb.mine===0:r1.hvb.mine===30&&r1.hvb.total>=30),'server basket '+JSON.stringify(r1.hvb));await cx.close();
   await c.addInitScript(s=>{if(!localStorage.getItem('lantern-lake-v1'))localStorage.setItem('lantern-lake-v1',JSON.stringify(s))},save({mp:{id:A.id,key:A.key,name:A.name},cooler:{bluegill:{n:5,val:40},walleye:{n:4,val:600}}}));
   const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(URL0.replace('season=off','season=hv'));await p.waitForTimeout(800);await p.click('#tGo');await p.waitForTimeout(1500);
   await p.evaluate(()=>document.querySelectorAll('.away').forEach(m=>m.hidden=true));
@@ -408,7 +478,7 @@ await check('Harvest Basket: festival fish, giving fish, lake-wide total, tier r
   await p.evaluate(()=>{openPhone();phShow('hv')});await p.waitForTimeout(300);ok(await p.isVisible('#hvBody [data-hvg="bluegill"]'),'give list');
   await p.evaluate(()=>document.querySelector('#hvBody [data-hvg="bluegill"][data-n="1"]').click());ok(await p.evaluate(()=>S.cooler.bluegill.n===4&&HV().pts===1&&mpS().hvb===1),'give one');
   for(let k=0;k<4;k++){await p.evaluate(()=>{const b=document.getElementById('hvAll');if(b){b.click();b.click()}});await p.waitForTimeout(150);if(await p.evaluate(()=>!Object.keys(S.cooler).some(k=>S.cooler[k].n>0)))break}ok(await p.evaluate(()=>!Object.keys(S.cooler).some(k=>S.cooler[k].n>0)&&HV().pts>=10),'give all '+await p.evaluate(()=>JSON.stringify([S.cooler,HV().pts,S.water])));
-  await p.evaluate(()=>mpSync(true));await p.waitForTimeout(800);ok(await p.evaluate(()=>!mpS().hvb&&MPV.hvb&&MPV.hvb.mine>=40),'sent to the lake '+await p.evaluate(()=>JSON.stringify([mpS().hvb,MPV.hvb])));
+  await p.evaluate(()=>mpSync(true));await p.waitForTimeout(800);ok(await p.evaluate(over=>!mpS().hvb&&MPV.hvb&&(over?MPV.hvb.mine===0:MPV.hvb.mine>=40),over),'sent to the lake '+await p.evaluate(()=>JSON.stringify([mpS().hvb,MPV.hvb])));
   const tr=await p.evaluate(()=>{HV().tiers={};S.pots.gold=0;const c0=S.coins;MPV.hvb={goal:100,total:60,n:1,mine:40,top:[]};hvClaim();return [S.coins-c0,S.pots.gold|0,HV().tiers]});ok(tr[0]===25000&&tr[1]>=3&&tr[2][0]&&tr[2][1]&&!tr[2][2],'tier rewards '+JSON.stringify(tr));
   await p.evaluate(()=>{MPV.hvb.total=100;hvClaim()});ok(await p.evaluate(()=>S.boxes.some(b=>b.id==='cornucopia')&&S.trophies.some(t=>t.name==='Harvest Basket 2026')),'top tiers');ok(!errs.length,errs.join('; '));await c.close()});
 
@@ -913,9 +983,12 @@ await check('greenhouse and farm prices follow steady income and stop at their c
 await check('the Great Gobble: feast goal on the server, the ledger, the Great Gobbler, the prize turkey show and pardon, Master Baker, the Golden Gobbler set',async()=>{const c=await b.newContext({viewport:VPS[0][1]});
   const cx=await b.newContext(),p0=await cx.newPage();await p0.goto(URL0);const A=await p0.evaluate(async()=>api('hello',{name:'Gb'+Math.floor(Math.random()*1e5)}));
   const r1=await p0.evaluate(async A=>api('sync',{id:A.id,key:A.key,stats:{},hvq:1,hvb:20000,hvtq:1,hvt:33.4}),A);
-  ok(r1.hvb&&r1.hvb.goal2>=r1.hvb.goal*10,'feast goal set once the basket is full '+JSON.stringify(r1.hvb&&[r1.hvb.goal,r1.hvb.goal2,r1.hvb.total]));
-  ok(r1.hvt&&r1.hvt.me&&r1.hvt.me.w===33.4&&r1.hvt.me.rank>=1,'turkey score on the show board '+JSON.stringify(r1.hvt));
-  const r2=await p0.evaluate(async A=>api('sync',{id:A.id,key:A.key,stats:{},hvtq:1,hvt:20}),A);ok(r2.hvt.me.w===33.4,'show keeps your best score');await cx.close();
+  // Both contests have closing times on the server. Once they pass, the server must take nothing more, so the checks flip.
+  if(r1.hvb&&r1.hvb.ended)ok(r1.hvb.mine===0&&!r1.hvb.goal2,'the basket takes nothing after the festival '+JSON.stringify(r1.hvb));
+  else ok(r1.hvb&&r1.hvb.goal2>=r1.hvb.goal*10,'feast goal set once the basket is full '+JSON.stringify(r1.hvb&&[r1.hvb.goal,r1.hvb.goal2,r1.hvb.total]));
+  if(r1.hvt&&r1.hvt.ended)ok(!r1.hvt.me,'the show board takes no scores after the show '+JSON.stringify(r1.hvt));
+  else{ok(r1.hvt&&r1.hvt.me&&r1.hvt.me.w===33.4&&r1.hvt.me.rank>=1,'turkey score on the show board '+JSON.stringify(r1.hvt));
+    const r2=await p0.evaluate(async A=>api('sync',{id:A.id,key:A.key,stats:{},hvtq:1,hvt:20}),A);ok(r2.hvt.me.w===33.4,'show keeps your best score')}await cx.close();
   await c.addInitScript(s=>{if(!localStorage.getItem('lantern-lake-v1'))localStorage.setItem('lantern-lake-v1',JSON.stringify(s))},save({mp:{id:A.id,key:A.key,name:A.name},cooler:{acornsun:{n:3,val:120}},pantry:{apple:6}}));
   const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(URL0.replace('season=off','season=hv'));await p.waitForTimeout(800);await p.click('#tGo');await p.waitForTimeout(1500);
   await p.evaluate(()=>document.querySelectorAll('.away').forEach(m=>m.hidden=true));
@@ -924,8 +997,9 @@ await check('the Great Gobble: feast goal on the server, the ledger, the Great G
   ok(L.led===10&&L.rod&&L.boat&&!L.bob&&L.suit&&L.pil,'ledger pays out up to the points given '+JSON.stringify(L));
   ok(await p.evaluate(()=>{MPV.hvb={goal:10000,goal2:200000,total:95000,n:2,mine:20000,top:[]};hvFeastClaim();const h=HV();return h.feast[0]&&h.feast[1]&&h.feast[2]&&!h.feast[3]&&!!PNT().own.b_turkey&&evLive(FI('greatgobbler'))}),'feast rewards and the Great Gobbler unlock');
   ok(await p.evaluate(()=>{const P=PNT();P.own.b_gobbler=1;P.eq='gobbler';P.eqR='r_gobbler';P.eqB='b_gobbler';return gobSet()}),'Golden Gobbler set bonus');
-  await p.evaluate(()=>{tkClaim()});ok(await p.evaluate(()=>TKY()&&TKY().w===8),'adopt a turkey poult');
-  const w=await p.evaluate(()=>{tkFeed('fish');const a=TKY().w;tkFeed('corn');tkGroom();tkGroom();return [a,TKY().w,TKY().pl,!S.cooler.acornsun||S.cooler.acornsun.n===2]});ok(w[0]>8&&w[1]===w[0]&&w[2]===1&&w[3],'feed and groom once a day '+JSON.stringify(w));
+  // the show closed on November 27, so raise the turkey with the clock set to the day before it
+  await p.evaluate(()=>{const real=Date.now;Date.now=()=>HVT_END_T-864e5;try{tkClaim()}finally{Date.now=real}});ok(await p.evaluate(()=>TKY()&&TKY().w===8),'adopt a turkey poult');
+  const w=await p.evaluate(()=>{const real=Date.now;Date.now=()=>HVT_END_T-864e5;try{tkFeed('fish');const a=TKY().w;tkFeed('corn');tkGroom();tkGroom();return [a,TKY().w,TKY().pl,!S.cooler.acornsun||S.cooler.acornsun.n===2]}finally{Date.now=real}});ok(w[0]>8&&w[1]===w[0]&&w[2]===1&&w[3],'feed and groom once a day '+JSON.stringify(w));
   ok(await p.evaluate(()=>{MPV.hvt={ended:true,top:[],me:{w:40,rank:1}};const real=Date.now;Date.now=()=>HVT_END_T+1000;try{tkSettle()}finally{Date.now=real}return HV().tkDone&&!!petsS().own.turkey&&S.trophies[0].name==='Prize Turkey Show 1st place'}),'show day: 1st place trophy and the turkey is pardoned as a pet');
   ok(await p.evaluate(()=>{const h=HV();h.rib={b:11,r:0,w:0};h.rib.b++;hvBakerCheck();return hvHasCos('apron')}),'Master Baker apron');
   await p.evaluate(()=>{openPhone();phShow('hv')});await p.waitForTimeout(400);ok(await p.evaluate(()=>/Gobbler’s Ledger/.test(document.getElementById('hvBody').textContent)&&/Thanksgiving Feast/.test(document.getElementById('hvBody').textContent)),'Harvest app shows the feast and the ledger');
@@ -933,6 +1007,7 @@ await check('the Great Gobble: feast goal on the server, the ledger, the Great G
 await check('every fish can go to the museum: the server knows every species in the game',async()=>{const p=await page(VPS[0][1],save({}));
   const src=fs.readFileSync(path.join(HERE,'..','src','worker.js'),'utf8'),M=JSON.parse(src.match(/const MUS_W=(\{.*?\});/)[1]);
   const ids=await p.evaluate(()=>FISH.filter(f=>!f.quest).map(f=>f.id));const miss=ids.filter(id=>!M[id]);ok(!miss.length,'missing from the museum list: '+miss.join(', '));
+  const evMiss=(await p.evaluate(()=>EVFISH.map(f=>f.id))).filter(id=>!M[id]);ok(!evMiss.length,'festival fish missing from the museum list: '+evMiss.join(', '));
   const r=await p.evaluate(async()=>{const A=await api('hello',{name:'Mu'+Math.floor(Math.random()*1e5)});try{return await api('museum/donate',{id:A.id,key:A.key,fish:'greatgobbler',v:'',w:250+Math.random(),name:'Great Gobbler'})}catch(e){return {err:String(e)}}});ok(r&&!r.error&&!r.err,'a Great Gobbler is accepted '+JSON.stringify(r));await p.context().close()});
 await check('the Fleet and Species Mastery: buying ships, voyages by real time, unloading the haul, upgrades, survives prestige, mastery stars and rewards, the server board',async()=>{
   const cx=await b.newContext(),p0=await cx.newPage();await p0.goto(URL0);const A=await p0.evaluate(async()=>api('hello',{name:'Fl'+Math.floor(Math.random()*1e5)}));
