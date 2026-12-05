@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quintet</title>
+<meta name="description" content="A five-dice scorecard game to play online with friends.">
+<meta name="theme-color" content="#17503f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6efdc'/%3E%3Cg fill='%231c1a17'%3E%3Ccircle cx='9' cy='9' r='3'/%3E%3Ccircle cx='23' cy='9' r='3'/%3E%3Ccircle cx='16' cy='16' r='3'/%3E%3Ccircle cx='9' cy='23' r='3'/%3E%3Ccircle cx='23' cy='23' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Home: pick a name, open a room or join one -->
+<main id="home" class="screen home">
+  <section class="home-hero">
+    <div id="hero-dice" class="hero-dice" aria-hidden="true"></div>
+    <h1 class="wordmark">Quintet</h1>
+    <p class="tagline">Five dice. Three rolls. Thirteen boxes to fill. Play online with up to four people.</p>
+  </section>
+
+  <form id="entry" class="slip" novalidate>
+    <div class="field">
+      <label for="name">Your name</label>
+      <input id="name" name="name" maxlength="14" autocomplete="nickname" spellcheck="false">
+    </div>
+    <button id="create" type="button" class="btn btn-primary">Open a new room</button>
+    <p class="or"><span>or join a friend's room</span></p>
+    <div class="join-row">
+      <div class="field">
+        <label for="code">Room code</label>
+        <input id="code" name="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD">
+      </div>
+      <button id="join" type="submit" class="btn">Join</button>
+    </div>
+    <p id="home-msg" class="msg" role="alert"></p>
+  </form>
+  <a class="link shelf-link" href="../">More games on the Game Shelf</a>
+</main>
+
+<!-- Lobby: share the code, wait for players -->
+<main id="lobby" class="screen lobby" hidden>
+  <header class="bar">
+    <span class="wordmark wordmark-small">Quintet</span>
+    <button type="button" class="link" data-action="leave">Leave room</button>
+  </header>
+  <section class="slip lobby-card">
+    <p class="eyebrow">Room code</p>
+    <p id="lobby-code" class="big-code"></p>
+    <button type="button" class="btn" data-action="copy">Copy invite link</button>
+    <h2>At the table</h2>
+    <ul id="lobby-players" class="roster"></ul>
+    <button id="start" type="button" class="btn btn-primary">Start the game</button>
+    <p id="lobby-note" class="note"></p>
+  </section>
+</main>
+
+<!-- Game: dice on the felt, scorecard on the pad -->
+<main id="game" class="screen game" hidden>
+  <header class="bar">
+    <span class="wordmark wordmark-small">Quintet</span>
+    <div class="bar-tools">
+      <button type="button" class="chip" data-action="copy" title="Copy invite link">Room <b id="game-code"></b></button>
+      <button id="sound" type="button" class="chip" aria-pressed="true">Sound on</button>
+      <button type="button" class="link" data-action="leave">Leave</button>
+    </div>
+  </header>
+
+  <div class="game-grid">
+    <section class="table" aria-label="Dice">
+      <ul id="players" class="seats"></ul>
+      <p id="turn" class="turn" aria-live="polite"></p>
+      <div class="tray">
+        <div id="dice" class="dice"></div>
+        <div id="stamp" class="stamp" aria-hidden="true">Quintet!</div>
+      </div>
+      <div class="actions">
+        <button id="roll" type="button" class="btn btn-roll">
+          <span id="roll-label">Roll the dice</span>
+          <span id="roll-pips" class="roll-pips" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <button id="confirm" type="button" class="btn btn-confirm" hidden></button>
+      </div>
+      <p id="feed" class="feed" aria-live="polite"></p>
+    </section>
+
+    <section class="pad" aria-label="Scorecard">
+      <div class="pad-binding"><span>Score pad</span><span id="pad-round"></span></div>
+      <table id="card" class="card"></table>
+    </section>
+  </div>
+
+  <div id="over" class="over" hidden>
+    <div class="slip over-card" role="dialog" aria-labelledby="over-title">
+      <p class="eyebrow">Final scores</p>
+      <h2 id="over-title"></h2>
+      <ol id="over-list" class="ranking"></ol>
+      <button id="again" type="button" class="btn btn-primary">Play again</button>
+    </div>
+  </div>
+</main>
+
+<p id="offline" class="offline" hidden>Connection lost. Reconnecting…</p>
+<p id="toast" class="toast" role="status"></p>
+
+<script src="app.js"></script>
+</body>
+</html>
