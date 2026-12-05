@@ -1,3 +1,6 @@
+// Quintet (dice game) has its own module; its rooms are the QuintetRoom Durable Object.
+import {handleQuintet,QuintetRoom} from './quintet.js';
+export {QuintetRoom};
 // Game Shelf server: serves the static site and a small JSON API for Lantern Lake friends features.
 // Needs a D1 database bound with the variable name DB.
 const H={'content-type':'application/json; charset=utf-8','cache-control':'no-store'};
@@ -1022,6 +1025,7 @@ export default {
   async fetch(req,env,ctx){
     const url=new URL(req.url);
     if(!url.pathname.startsWith('/api/'))return env.ASSETS.fetch(req);
+    if(url.pathname.startsWith('/api/quintet/'))return handleQuintet(req,env,url);
     if(!env.DB)return json({error:'no-db'},503);
     try{await init(env.DB);return await route(req,env,url,ctx)}
     catch(e){const m=String(e&&e.message||e);return json({error:m},m==='auth'?401:m==='bad-request'?400:m==='not-member'?403:500)}
