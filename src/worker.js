@@ -242,7 +242,14 @@ async function wnbPart(db,me,b,now){
   const [tot,top,mine]=await Promise.all([cached(db,'wnb:tot',MIN,async()=>await db.prepare('SELECT COALESCE(SUM(w),0) AS s,COUNT(*) AS n FROM evbest WHERE ev=?').bind(WNB_EV).first()),
     cached(db,'wnb:top',2*MIN,async()=>({results:(await db.prepare('SELECT e.pid,e.name,e.w,COALESCE(p.pub,1) AS pub FROM evbest e LEFT JOIN players p ON p.id=e.pid WHERE e.ev=? ORDER BY e.w DESC,e.ts ASC LIMIT 5').bind(WNB_EV).all()).results})),
     db.prepare('SELECT w FROM evbest WHERE ev=? AND pid=?').bind(WNB_EV,me.id).first()]);
-  return {goal:+g.v,total:Math.round(+tot.s||0),n:tot.n|0,mine:Math.round(mine?mine.w:0),ended:now>=WNB_END,top:top.results.map(x=>({name:x.pid===me.id||x.pub?x.name:'Hidden angler',w:Math.round(x.w),me:x.pid===me.id}))}}
+  // Santa's Workshop (v184): once the sack is full a second goal opens on top of it. It is set once, the first time it is needed:
+  // "base" is what the lake had given at that moment, and the size is 8x the sack (20,000 points per active angler), or more if the
+  // lake has been giving faster than that (its pace so far, carried to the end of the festival, plus a quarter).
+  let ws=await db.prepare("SELECT v FROM cfg WHERE k='wnb:ws'").first();
+  if(!ws&&(+tot.s||0)>=+g.v&&now<WNB_END){const T=Math.round(+tot.s||0),D=Math.max(1,(now-WNB_FROM)/864e5),R=Math.max(3,(WNB_END-now)/864e5),size=Math.max(+g.v*8,Math.ceil(T/D*R*1.25/10000)*10000);
+    await db.prepare("INSERT OR IGNORE INTO cfg(k,v) VALUES('wnb:ws',?)").bind(T+'|'+size).run();ws=await db.prepare("SELECT v FROM cfg WHERE k='wnb:ws'").first()}
+  const wsv=ws?String(ws.v).split('|').map(Number):null;
+  return {goal:+g.v,ws:wsv&&wsv[1]>0?{base:wsv[0]||0,goal:wsv[1]}:null,total:Math.round(+tot.s||0),n:tot.n|0,mine:Math.round(mine?mine.w:0),ended:now>=WNB_END,top:top.results.map(x=>({name:x.pid===me.id||x.pub?x.name:'Hidden angler',w:Math.round(x.w),me:x.pid===me.id}))}}
 // Prize Turkey Show (v165): each angler's best show score (weight + plumage) until midnight Eastern after Thanksgiving.
 const HVT_EV='hv26t',HVT_END=Date.UTC(2026,10,27,5,0,0);
 async function hvtPart(db,me,b,now){

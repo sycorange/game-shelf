@@ -13,7 +13,7 @@ const results=[];let fails=0;
 // (__pushes, __cron, __seen) run one at a time after the rest. Pass words to run only matching checks:
 //   node tests/smoke.mjs harvest save      (any check whose name contains "harvest" or "save")
 // Checks that play real-time minigames or walk characters around get flaky when the CPU is shared, so they run alone too.
-const SOLO=['horseshoes','yard games','open house','case 5','hangouts','pet','mirror match','town','harvest basket','harvest fair','santa','christmas market','phone controls','big hatch','live headwaters'];
+const SOLO=['horseshoes','yard games','open house','case 5','hangouts','pet','mirror match','town','harvest basket','harvest fair','santa','case 11','christmas market','phone controls','big hatch','live headwaters'];
 const ONLY=process.argv.slice(2).map(s=>s.toLowerCase()),CONC=Math.max(1,+process.env.CONC||2),JOBS=[];
 function check(name,fn){if(ONLY.length&&!ONLY.some(w=>name.toLowerCase().includes(w)))return Promise.resolve();JOBS.push({name,fn,solo:/__pushes|__cron|__seen/.test(fn.toString())||SOLO.some(w=>name.toLowerCase().includes(w))});return Promise.resolve()}
 // Every browser context a check opens is closed when the check ends, pass or fail. A page left open keeps running the game
@@ -410,17 +410,17 @@ await check('Winterlight Festival: season switch, sweater gift, snow at every wa
   const wx=await p.evaluate(()=>S.wx.id);for(const min of [720,1290]){await p.evaluate(m=>{S.min=m},min);for(const w of ['pond','lake','river','deep','bay','mill','meadow','falls','steam','tarn']){await p.evaluate(w=>{S.water=w;renderAll()},w);await p.waitForTimeout(160)}}
   ok(await p.evaluate(()=>AMB.snowAcc>=.8),'snow cover '+await p.evaluate(()=>AMB.snowAcc));ok(await p.evaluate(wx=>S.wx.id===wx||S.wx.id!=='snow',wx),'the festival does not change the weather');ok(!p.errs.length,'drawing the waters: '+p.errs.join('; '));
   await p.evaluate(()=>{S.water='pond';S.min=720;openPhone();phShow('shop')});await p.click('#shopBody .chips2 button:has-text("Winterlight")');
-  ok(await p.evaluate(()=>{const t=document.getElementById('shopBody').textContent;return t.includes('Christmas Tree')&&t.includes('Dock Lights')&&!t.includes('Santa’s Sleigh')&&!t.includes('Pile of Presents')}),'winter shop lists the eight pieces and not the two rewards');
+  ok(await p.evaluate(()=>{const t=document.getElementById('shopBody').textContent;return ['Christmas Tree','Dock Lights','Inflatable Santa','Christmas Train','Giant Snow Globe','Icicle Lights','Rooftop Santa','Fishing Snowman','Floating Star Lanterns'].every(n=>t.includes(n))&&!t.includes('Santa’s Sleigh')&&!t.includes('Pile of Presents')&&DECOR.filter(x=>x.wn&&!x.basket).length===18}),'winter shop lists the eighteen pieces and not the two rewards');
   ok(await p.evaluate(()=>![...document.querySelectorAll('#shopBody .chips2 button')].some(b=>/Harvest|Halloween/.test(b.textContent))),'the Harvest section has left the Shop');
   await p.evaluate(()=>orderItem(DECOR.find(x=>x.id==='xmastree')));ok(await p.evaluate(()=>S.boxes.some(b=>b.id==='xmastree')),'order winter decor');
   // every piece draws in the yard, on the house and on the dock, lit and unlit
   await p.evaluate(()=>{closePhone();for(const x of DECOR)if(x.wn)S.decor[x.id]=1;renderAll()});await p.waitForTimeout(500);await p.evaluate(()=>{S.min=1290});await p.waitForTimeout(500);
-  ok(await p.evaluate(()=>has('wnwreath')&&has('rooflights')&&has('wincandles')&&has('docklights')),'house and dock pieces are up');
+  ok(await p.evaluate(()=>['wnwreath','rooflights','wincandles','docklights','icicles','roofsanta','fishsnowman','floatstars'].every(has)),'house and dock pieces are up');
   ok(!p.errs.length,p.errs.join('; '));await p.context().close();
   // a costume you chose yourself is left on; last season's flannel is swapped for the sweater
   const p2=await wnPage(VPS[1][1],save({hw:{pk:5,candy:0,wear:'witch',gg:0,ggSent:0,fish:{}}}));await p2.click('#tGo');await p2.waitForTimeout(1300);ok(await p2.evaluate(()=>S.wn.gift===1&&hwWear()==='witch'&&COSTUMES.find(c=>c.k==='sweater').own()),'a chosen costume stays on');await p2.context().close();
-  const p3=await wnPage(VPS[1][1],save({hv:{flannel:1},hw:{pk:0,candy:0,wear:'flannel',gg:0,ggSent:0,fish:{}},min:1290,sleep:{ph:'yard',t:0,visit:true},decor:{xmastree:1,lightdeer:1,nutcrackers:1,candycanes:1,sleigh:1,giftpile:1}}));await p3.click('#tGo');await p3.waitForTimeout(1500);ok(await p3.evaluate(()=>hwWear()==='sweater'),'the flannel is swapped for the sweater');
-  ok(await p3.evaluate(()=>['xmastree','lightdeer','nutcrackers','candycanes','sleigh','giftpile'].every(id=>yardList().some(a=>a[0]===id))),'the six yard pieces stand in the yard '+await p3.evaluate(()=>yardList().map(a=>a[0]).join()));await p3.evaluate(()=>{S.min=720});await p3.waitForTimeout(500);ok(!p3.errs.length,p3.errs.join('; '));await p3.context().close();
+  const p3=await wnPage(VPS[1][1],save({hv:{flannel:1},hw:{pk:0,candy:0,wear:'flannel',gg:0,ggSent:0,fish:{}},min:1290,sleep:{ph:'yard',t:0,visit:true},decor:{xmastree:1,lightdeer:1,nutcrackers:1,candycanes:1,sleigh:1,giftpile:1,santaflate:1,gingerhouse:1,npsign:1,canearch:1,xmastrain:1,snowglobe:1,workshop:1,yulestar:1,icicles:1,roofsanta:1,fishsnowman:1,floatstars:1}}));await p3.click('#tGo');await p3.waitForTimeout(1500);ok(await p3.evaluate(()=>hwWear()==='sweater'),'the flannel is swapped for the sweater');
+  ok(await p3.evaluate(()=>['xmastree','lightdeer','nutcrackers','candycanes','sleigh','giftpile','santaflate','gingerhouse','npsign','canearch','xmastrain','snowglobe','workshop','yulestar'].every(id=>yardList().some(a=>a[0]===id))),'all fourteen yard pieces stand in the yard '+await p3.evaluate(()=>yardList().map(a=>a[0]).join()));await p3.evaluate(()=>{S.min=720});await p3.waitForTimeout(500);ok(!p3.errs.length,p3.errs.join('; '));await p3.context().close();
   // out of season nothing shows, and until a start date is set the festival stays off for players
   const p4=await page(VPS[0][1],save({}));ok(await p4.evaluate(()=>!wnOn()&&AMB.snowAcc<.8&&!document.getElementById('titleScreen').classList.contains('winter')),'off out of season');
   await p4.goto(URL0.replace('season=off','season=auto'));await p4.waitForTimeout(700);ok(await p4.evaluate(()=>wnOn()===(Date.now()>=new Date(2026,11,1).getTime()&&Date.now()<WN_TO)&&!(wnOn()&&hvOn())),'on its own it runs from December 1 to the end date, and never alongside the Harvest Festival');await p4.goto(URL0);await p4.context().close()});
@@ -443,10 +443,49 @@ await check('Santa’s Sack: festival fish, giving fish, lake-wide total, tier r
   ok(await p.evaluate(()=>{const c0=S.coins;MPV.wnb={goal:100,total:100,n:1,mine:40,top:[]};wnClaim();return S.coins===c0}),'rewards are paid once');
   // the Giving Tree stands on Harbor Green and opens its panel
   await p.evaluate(()=>{closePhone();openTown()});await p.waitForTimeout(900);await p.evaluate(()=>{TOWN.x=2690;TOWN.tx=2690});await p.waitForTimeout(900);
-  ok(await p.evaluate(()=>HITS.some(h=>h.kind==='twn')),'the tree is on the green');ok(await p.evaluate(()=>{MPV.wnb={goal:100,total:100,n:1,mine:40,top:[]};wnTreeUI();return !document.getElementById('plotModal').hidden&&/Every light is on/.test(document.getElementById('plotBody').textContent)}),'tree panel');await p.evaluate(()=>{document.getElementById('plotModal').hidden=true});
+  ok(await p.evaluate(()=>HITS.some(h=>h.kind==='twn')),'the tree is on the green');ok(await p.evaluate(()=>{MPV.wnb={goal:100,total:100,n:1,mine:40,top:[]};S.q11={step:7};wnTreeUI();return !document.getElementById('plotModal').hidden&&/Every light is on/.test(document.getElementById('plotBody').textContent)}),'tree panel (with The Missing Star closed, so the star is on the tree)');await p.evaluate(()=>{document.getElementById('plotModal').hidden=true});
   // main street is dressed up end to end, and stays bright after dark
   for(const min of [1320,720])for(const x of [400,1150,1700,2300,2690]){await p.evaluate(([m,x])=>{S.min=m;TOWN.x=x;TOWN.tx=x},[min,x]);await p.waitForTimeout(260)}ok(!p.errs.length,'dressing the town: '+p.errs.join('; '));
   ok(!p.errs.length,p.errs.join('; '));await p.context().close()});
+
+await check('Santa’s Workshop: opens when the sack is full, five rewards for helpers, the Golden Sleigh paint job',async()=>{
+  const cx=await b.newContext(),p0=await cx.newPage();await p0.goto(URL0);const A=await p0.evaluate(async()=>api('hello',{name:'Ww'+Math.floor(Math.random()*1e5)}));
+  // the server takes at most 20,000 points a sync, so keep giving until the sack is full (the festival's closing days are handled like the sack check)
+  const r1=await p0.evaluate(async A=>{let r;for(let i=0;i<40;i++){r=await api('sync',{id:A.id,key:A.key,stats:{},wnq:1,wnb:20000});if(!r.wnb||r.wnb.ended||r.wnb.total>=r.wnb.goal)break}return r},A);const gone=!r1.wnb,over=!!(r1.wnb&&r1.wnb.ended);
+  ok(gone||over||(r1.wnb.total>=r1.wnb.goal&&!!r1.wnb.ws&&r1.wnb.ws.goal>=r1.wnb.goal*8&&r1.wnb.ws.base>=r1.wnb.goal&&r1.wnb.ws.base<=r1.wnb.total),'the server opens the workshop once the sack is full, at 8x the sack or more '+JSON.stringify(r1.wnb&&{goal:r1.wnb.goal,total:r1.wnb.total,ws:r1.wnb.ws}));
+  const r2=await p0.evaluate(async A=>api('sync',{id:A.id,key:A.key,stats:{},wnq:1,wnb:500}),A);ok(gone||over||(r2.wnb.ws.goal===r1.wnb.ws.goal&&r2.wnb.ws.base===r1.wnb.ws.base&&r2.wnb.total===r1.wnb.total+500),'its goal is set once and later gifts count toward it');await cx.close();
+  const p=await wnPage(VPS[1][1],save({total:10}));await p.click('#tGo');await p.waitForTimeout(1300);await p.evaluate(()=>document.querySelectorAll('.away').forEach(m=>m.hidden=true));
+  const t=await p.evaluate(()=>{WN().pts=50;WN().tiers={0:1,1:1,2:1,3:1};S.pots.gold=0;S.pots.luck=0;const c0=S.coins;MPV.wnb={goal:100,total:100,ws:{base:100,goal:1000},n:1,mine:50,top:[]};wnClaim();const a=[S.coins-c0,Object.keys(WN().ws||{}).length];
+    MPV.wnb.total=520;wnClaim();a.push(S.coins-c0,S.pots.gold|0,S.pots.luck|0,Object.keys(WN().ws).length);MPV.wnb.total=700;wnClaim();a.push(S.boxes.some(b=>b.id==='workshop'));return a});
+  ok(t[0]===0&&t[1]===0&&t[2]===100000&&t[3]===3&&t[4]===3&&t[5]===2&&t[6]===true,'nothing when it opens, then $100,000, potions and the yard piece as it fills '+JSON.stringify(t));
+  const f=await p.evaluate(()=>{const c0=S.coins;MPV.wnb.total=1100;wnClaim();const a=[S.coins-c0,PNT().own.gsleigh|0,S.trophies.some(t=>t.name==='Santa’s Workshop 2026'),!!ITEM_BY.gsleigh&&ITEM_BY.gsleigh.t==='M'&&ITEM_BY.gsleigh.kind==='paint'];wnClaim();a.push(S.coins-c0);return a});
+  ok(f[0]===1500000&&f[1]===1&&f[2]&&f[3]&&f[4]===1500000,'$500,000, then $1,000,000 with the Mythic Golden Sleigh and a trophy, paid once '+JSON.stringify(f));
+  ok(await p.evaluate(()=>{const h=WN();h.pts=5;h.ws={};const c0=S.coins;wnClaim();const same=S.coins===c0;h.pts=50;h.ws={0:1,1:1,2:1,3:1,4:1};return same}),'under 10 points given shares nothing');
+  await p.evaluate(()=>{openPhone();phShow('wn')});await p.waitForTimeout(300);ok(await p.evaluate(()=>{const c=document.querySelector('#wnBody .wn-ws');return !!c&&/1,000<\/b> of 1,000 points/.test(c.innerHTML)&&/Golden Sleigh/.test(c.textContent)&&c.querySelectorAll('li.got').length===5}),'the workshop card in the Winterlight app');
+  ok(await p.evaluate(()=>{const keep=MPV.wnb;MPV.wnb={goal:100,total:60,n:1,mine:50,top:[]};renderWN();const none=!document.querySelector('#wnBody .wn-ws')&&wnWs()===null;MPV.wnb=keep;return none}),'no workshop before the sack is full');
+  ok(await p.evaluate(()=>{closePhone();PNT().eq='gsleigh';const c=document.createElement('canvas');c.width=200;c.height=80;const x=c.getContext('2d');drawPaint(x,20,40,120,3,1,1,ITEM_BY.gsleigh);const d=x.getImageData(80,51,1,1).data;return d[3]>200&&d[0]>150&&d[0]>d[2]+40&&PNT().eq==='gsleigh'}),'the Golden Sleigh paints a hull gold');
+  await p.waitForTimeout(700);ok(!p.errs.length,'no errors '+p.errs.join(' | '));await p.context().close()});
+
+await check('Case 11, The Missing Star: a winter case. The bare tree, five glass points, town statements, the Museum, the Yuletide at night, the answer, rewards and replay',async()=>{
+  const p0=await page(VPS[0][1],save({}));ok(await p0.evaluate(()=>{q11Start();const c=caseList().find(c=>c.id===11);return caseList().length===11&&!c.open&&Q11().step===0&&/Sealed/.test(renderCase11())}),'sealed outside the festival');
+  ok(await p0.evaluate(()=>{S.q11={step:1,startDay:S.day};const c=caseList().find(c=>c.id===11),h=renderCase11();const o=c.open&&/q11Note/.test(h);q11Tree();return o&&Q11().step===2}),'a case you started stays open after the festival, with a note in place of the tree');await p0.context().close();
+  const p=await wnPage(VPS[1][1],save({total:10}));await p.click('#tGo');await p.waitForTimeout(1300);await p.evaluate(()=>document.querySelectorAll('.away').forEach(m=>m.hidden=true));
+  ok(await p.evaluate(()=>{q11Start();const c=caseList().find(c=>c.id===11);return c.open&&Q11().step===0&&!q11Gone()&&/Catch 20 more fish/.test(renderCase11())}),'a rumor until you have caught 30 fish');
+  ok(await p.evaluate(()=>{S.total=30;q11Start();return Q11().step===1&&q11Gone()}),'opens at 30 fish, and the star is gone from the tree');
+  await p.evaluate(()=>{MPV.wnb={goal:100,total:100,n:1,mine:40,top:[]};openTown()});await p.waitForTimeout(1300);await p.evaluate(()=>{TOWN.x=2700;TOWN.tx=2700});await p.waitForTimeout(700);
+  ok(await p.evaluate(()=>{wnTreeUI();const t=$('plotBody').textContent;q11Tree();$('plotModal').hidden=true;return /The star is gone/.test(t)&&Q11().step===2}),'the Giving Tree panel shows the bare treetop, and looking at it is lead 1');
+  const gl=await p.evaluate(()=>{const o={};let n=0;while(Q11().step===2&&n<200){q11Catch({water:'pond'});n++}o.n=n;o.step=Q11().step;o.sh=Q11().sh;return o});
+  ok(gl.step===3&&gl.sh===5&&gl.n<=110,'five points of gold glass, never more than 22 catches apart '+JSON.stringify(gl));
+  const tw=await p.evaluate(async()=>{const o={},nap=ms=>new Promise(r=>setTimeout(r,ms));q11Visit('museum');o.early=Q11().step===3&&!Q11().photo;q11Visit('bar');q11Visit('bar');q11Visit('arcade');o.one=Object.keys(Q11().heard).length===1;q11Visit('post');q11Visit('news');await nap(3800);o.four=Q11().step===4;q11Visit('museum');await nap(1300);o.five=Q11().step===5;return o});
+  ok(tw.early&&tw.one&&tw.four&&tw.five,'three statements in town, then the photograph at the Museum '+JSON.stringify(tw));
+  const lt=await p.evaluate(()=>{const o={};S.min=1380;q11Light();o.town=!Q11().light;closeTown();S.min=720;q11Light();o.day=!Q11().light;S.min=1380;q11Light();o.lit=!!Q11().light&&Q11().step===5&&!!SCN.cur&&SCN.cur.id==='yuletide'&&SCN.cur.loc===sceneLoc();return o});
+  await p.waitForTimeout(1500);ok(lt.town&&lt.day&&lt.lit,'the glass only goes up from your boat at night, and the Yuletide comes in '+JSON.stringify(lt));
+  ok(await p.evaluate(()=>{Q11().light-=31000;q11Start();return Q11().step===6}),'what you saw becomes lead 6, even after a reload');
+  const an=await p.evaluate(()=>{const o={},c=S.coins;q11Answer(0);o.wrong=Q11().step===6&&Q11().lockDay===S.day&&S.coins===c;q11Answer(1);o.locked=Q11().step===6;S.day++;q11Answer(1);o.done=Q11().step===7&&S.coins===c+250000&&S.trophies.some(t=>t.name==='The Missing Star')&&(owned('yulestar')||S.boxes.some(b=>b.id==='yulestar'))&&caseList().find(c=>c.id===11).done&&!q11Gone();
+    const h=renderCase11();o.html=/Closed/.test(h)&&/Noel Abernathy/.test(h)&&/Replay|replay/.test(h);caseRestart(11);o.replay=Q11().step===2&&Q11().replay===true&&Q11().everSolved===true&&q11Gone();return o});
+  ok(an.wrong&&an.locked,'a wrong answer costs a day');ok(an.done&&an.html,'the right one closes it: $250,000, a plaque and the Yuletide Star, and the star is back '+JSON.stringify(an));ok(an.replay,'replay starts at the glass');
+  await p.evaluate(()=>{openPhone();phShow('case')});await p.waitForTimeout(300);ok(await p.evaluate(()=>[...document.querySelectorAll('.cf-folder')].some(f=>/The Missing Star/.test(f.textContent)&&/2026-MS/.test(f.textContent))),'its folder is on the Casefile shelf');
+  await p.waitForTimeout(500);ok(!p.errs.length,'no errors '+p.errs.join(' | '));await p.context().close()});
 
 await check('Christmas Market: the stall in town, snowball toss tickets, the once-a-day gingerbread house contest and ribbons',async()=>{
   const p=await wnPage(VPS[0][1],save({cooler:{walleye:{n:3,val:300}}}));await p.click('#tGo');await p.waitForTimeout(1300);await p.evaluate(()=>{document.querySelectorAll('.away').forEach(m=>m.hidden=true);openTown()});await p.waitForTimeout(1400);
@@ -870,7 +909,7 @@ await check('Mirror Tarn: road stage 3 costs upper-Headwaters materials, casts r
   await p.evaluate(()=>{lodgeEnter()});await p.waitForTimeout(600);await p.evaluate(()=>{lodgeUI('wall')});ok(await p.evaluate(()=>document.querySelectorAll('.ldg-pl.got').length===5),'five mounts on the Lodge wall');ok(p.errs.length===0,'no errors '+p.errs.join(' | '));
 });
 await check('Case 10, The Guest in Room 6: opens with the road, guest book, the locked room, five markers from five waters, Hattie, behind the falls at night, the answer, rewards and replay',async()=>{
-  const p0=await page(VPS[0][1],save({boat:3,water:'river',hd:{lake:{done:1}}}));ok(await p0.evaluate(()=>{q10Start();const c=caseList().find(c=>c.id===10);return caseList().length===10&&!c.open&&Q10().step===0&&/Sealed/.test(renderCase10())}),'sealed before the Mountain Road');
+  const p0=await page(VPS[0][1],save({boat:3,water:'river',hd:{lake:{done:1}}}));ok(await p0.evaluate(()=>{q10Start();const c=caseList().find(c=>c.id===10);return caseList().length===11&&!c.open&&Q10().step===0&&/Sealed/.test(renderCase10())}),'sealed before the Mountain Road');
   const p=await page(VPS[1][1],save({coins:2e6,boat:3,rod:5,lure:5,water:'mill',stamina:20,proj:{road:{s:3,b:null}},hd:{canoe:1,waders:1,lake:{done:1},arrived:1}}));
   ok(await p.evaluate(()=>{q10Start();const c=caseList().find(c=>c.id===10);return c.open&&!c.done&&Q10().step===1}),'opens once your road is built');
   await p.evaluate(()=>{lodgeEnter();lodgeUI('guest')});await p.waitForTimeout(300);ok(await p.evaluate(()=>Q10().step===2&&/E\. Marlowe/.test($('plotBody').textContent)),'the guest book has the 1962 entry');
@@ -892,7 +931,7 @@ await check('Field Guide: feeder birds by seed and time, the trail camera fills 
   ok(await p.evaluate(()=>!!document.querySelector('[data-fg="shop"]')&&!!document.querySelector('[data-fg="cambuy"]:not([disabled])')&&birdPool().length===0),'no feeder yet, camera can be built');
   ok(await p.evaluate(()=>{S.decor.feeder=1;renderField();const c=S.coins;feedFill('suet');const pool=birdPool();return S.coins===c-600&&FLD().feed.left===45&&pool.length>0&&pool.every(b=>b.seed.includes('suet'))&&!pool.some(b=>b.id==='snowy')}),'suet brings suet birds only');
   ok(await p.evaluate(()=>{const v=birdVisit();const F=FLD();return !!v&&F.feed.left===44&&F.birds[v.b.id].n===1&&v.isNew}),'a visit logs the bird and uses seed');
-  ok(await p.evaluate(()=>{S.min=60;const night=birdPool().length;S.wx={id:'snow',left:999};const snow=birdPool().map(b=>b.id);S.min=600;S.wx={id:'clear',left:999};return night===0&&snow.length===1&&snow[0]==='snowy'}),'quiet at night, except the Snowy Owl in snow');
+  ok(await p.evaluate(()=>{S.min=60;S.wx={id:'clear',left:999};const night=birdPool().length;S.wx={id:'snow',left:999};const snow=birdPool().map(b=>b.id);S.min=600;S.wx={id:'clear',left:999};return night===0&&snow.length===1&&snow[0]==='snowy'}),'quiet at night, except the Snowy Owl in snow');
   ok(await p.evaluate(()=>{FLD().feed.left=1;birdVisit();return birdPool().length===0&&!birdVisit()}),'empty feeder, no visits');
   ok(await p.evaluate(()=>{const c=S.coins;camBuy();const C=FLD().cam;return C.own===1&&C.at==='yard'&&S.coins===c-40000&&S.mats.scrap===24&&S.mats.brass===16}),'camera built in the yard');
   ok(await p.evaluate(()=>{camMove('mill');return FLD().cam.at==='yard'&&!TRAILS[1].ok()}),'Headwaters trails are locked without the road');
@@ -1077,7 +1116,7 @@ await check('the Farm Update: care and quality, crows, hybrids, the kitchen, com
   await p.evaluate(()=>{openPhone();closePhone()});ok(!p.errs.length,p.errs.join('; '))});
 await check('case 8, The Marigold: opens with a ship, the log, the sea chart, the wreck, Old Pete and the lantern in the fog',async()=>{const p=await page(VPS[1][1],save({coins:1e8,boat:4,min:600,day:40,water:'lake'}));
   await p.evaluate(()=>{document.querySelectorAll('.away').forEach(m=>m.hidden=true);qStart()});ok(await p.evaluate(()=>Q8().step===0&&!caseList().find(c=>c.id===8).open),'sealed without a ship');
-  await p.evaluate(()=>{fleetBuy('trawler');qStart()});ok(await p.evaluate(()=>Q8().step===1&&caseList().length===10),'opens once you own a ship');
+  await p.evaluate(()=>{fleetBuy('trawler');qStart()});ok(await p.evaluate(()=>Q8().step===1&&caseList().length===11),'opens once you own a ship');
   await p.evaluate(()=>{fleetSail(0,'kelp');FLEET().ships[0].v.end=Date.now()-1;fleetUnload(0)});await p.waitForFunction(()=>Q8().step===2,null,{timeout:8000});
   const dest=await p.evaluate(()=>Q8().dest);ok(['kelp','mangrove'].includes(dest),'wreck is somewhere a trawler can reach: '+dest);
   await p.evaluate(()=>{openPhone();phShow('case')});await p.waitForTimeout(300);await p.click('[data-case="8"]');ok(await p.isVisible('.q8chart'),'sea chart shows');
