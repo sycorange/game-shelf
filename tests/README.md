@@ -33,7 +33,7 @@ node tests/smoke.mjs harvest save     # only checks with "harvest" or "save" in 
 Run the whole suite before every push.
 
 Some checks cover contests that close on a set date on the server (the Harvest Basket, the Prize Turkey Show). After that date they check
-the opposite: that the server takes nothing more. The harness can open Santa's Sack before its start (`LL_TEST_WINTER`); the live server keeps it shut until then.
+the opposite: that the server takes nothing more. Two weeks later the server stops answering for them at all, and the checks accept that too. The harness can open Santa's Sack before its start (`LL_TEST_WINTER`); the live server keeps it shut until then.
 
 ## What it covers
 
@@ -71,6 +71,8 @@ the opposite: that the server takes nothing more. The harness can open Santa's S
 - Harvest Basket: the festival fish bite, giving fish from the cooler, the lake-wide total on the server and the tier rewards
 - Winterlight Festival: the season switch (`?season=wn`), the sweater gift (a costume you chose stays on, last season's flannel is swapped), snow at all ten waters by day and night without the weather changing, the Winterlight section of the Shop and every decor piece drawing; and that on its own the festival runs from December 1 to its end date, never alongside the Harvest Festival
 - Santa's Sack: the five winter fish bite, giving fish from the cooler, the lake-wide total on the server, the tier rewards paid once, the Giving Tree in town lighting up, and main street's decorations drawing by day and night
+- Christmas Market: the stall and the Giving Tree on Harbor Green, the snowball toss (snowman, gold star, cardinal, tickets), the once-a-day gingerbread house contest, ribbons and the trophy; and no market out of season
+- Winterlight moments: the sleigh only after dark, carolers only at your own dock in the evening, both drawing without errors, and snow settling on the boat
 - Advent calendar: doors open by the date (`?season=wn&wnday=12` pretends it is December 12), a door opens once and never early, missed doors wait, the three costumes, the yard gift and door 25
 - Save safety: a much smaller game can't replace a cloud save without confirming, earlier saves are kept and can be restored, and the owner can make a restore code
 - Harvest Fair: the festival stall in town, apple bobbing tickets and the once-a-day pie contest
