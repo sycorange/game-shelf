@@ -68,6 +68,8 @@ async function init(db){
     db.prepare(`CREATE INDEX IF NOT EXISTS gmsg_g ON gmsg(gid,id)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS gmsg_a ON gmsg(a,ts)`)]);
   try{await db.prepare('CREATE TABLE IF NOT EXISTS pinfail(k TEXT PRIMARY KEY,n INTEGER,ts INTEGER)').run()}catch(e){}
+  // Secret Santa (v185): one row per gift. to_pid is empty until the gift is paired with another angler's gift of the same size.
+  try{await db.prepare('CREATE TABLE IF NOT EXISTS wnss(id INTEGER PRIMARY KEY AUTOINCREMENT,pid TEXT,name TEXT,pub INTEGER DEFAULT 1,tier INTEGER,note INTEGER DEFAULT 0,ts INTEGER,to_pid TEXT,got INTEGER DEFAULT 0,day TEXT)').run();await db.prepare('CREATE INDEX IF NOT EXISTS wnss_to ON wnss(to_pid,got)').run();await db.prepare('CREATE INDEX IF NOT EXISTS wnss_pid ON wnss(pid,ts)').run()}catch(e){}
   await db.batch([
     db.prepare(`CREATE TABLE IF NOT EXISTS kvc(k TEXT PRIMARY KEY,v TEXT,ts INTEGER)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS houses(pid TEXT PRIMARY KEY,name TEXT,ts INTEGER,n INTEGER DEFAULT 0)`),
@@ -250,6 +252,32 @@ async function wnbPart(db,me,b,now){
     await db.prepare("INSERT OR IGNORE INTO cfg(k,v) VALUES('wnb:ws',?)").bind(T+'|'+size).run();ws=await db.prepare("SELECT v FROM cfg WHERE k='wnb:ws'").first()}
   const wsv=ws?String(ws.v).split('|').map(Number):null;
   return {goal:+g.v,ws:wsv&&wsv[1]>0?{base:wsv[0]||0,goal:wsv[1]}:null,total:Math.round(+tot.s||0),n:tot.n|0,mine:Math.round(mine?mine.w:0),ended:now>=WNB_END,top:top.results.map(x=>({name:x.pid===me.id||x.pub?x.name:'Hidden angler',w:Math.round(x.w),me:x.pid===me.id}))}}
+// Secret Santa (v185). A gift waits (to_pid NULL) until another angler gives one of the same size; then each goes to the other.
+// A gift that has waited 18 hours, or is still waiting when the festival ends, is answered by Santa himself so nobody is left out.
+const SS_WAIT=18*3600e3;
+async function ssList(db,me,now){
+  const mine=(await db.prepare('SELECT id,tier,ts FROM wnss WHERE pid=? AND to_pid IS NULL ORDER BY id LIMIT 3').bind(me.id).all()).results||[];
+  for(const g of mine){if(now-g.ts>SS_WAIT||now>=WNB_END){const u=await db.prepare("UPDATE wnss SET to_pid='santa' WHERE id=? AND to_pid IS NULL").bind(g.id).run();
+    if(u.meta&&u.meta.changes===1)await db.prepare("INSERT INTO wnss(pid,name,pub,tier,note,ts,to_pid) VALUES('santa','Santa Claus',1,?,7,?,?)").bind(g.tier,now,me.id).run()}}
+  const got=(await db.prepare('SELECT id,pid,name,pub,tier,note FROM wnss WHERE to_pid=? AND got=0 ORDER BY id LIMIT 20').bind(me.id).all()).results||[];
+  const wait=await db.prepare('SELECT COUNT(*) AS c FROM wnss WHERE pid=? AND to_pid IS NULL').bind(me.id).first();
+  return {gifts:got.map(g=>({id:g.id,from:g.pub?g.name:'A hidden angler',tier:g.tier,note:g.note|0,santa:g.pid==='santa'})),waiting:wait?wait.c|0:0}}
+async function ssGive(db,me,b,now){
+  if(!wnbStarted(now)||now>=WNB_END)return {error:'closed'};const tier=b.tier|0;if(![1,2,3].includes(tier))return {error:'bad-tier'};
+  // one gift per calendar day, by the player's own date. That date must be within a day of the server's, so it can't be made up.
+  const day=String(b.day||''),ok=[-1,0,1].map(k=>new Date(now+k*864e5).toISOString().slice(0,10));if(!ok.includes(day))return {error:'bad-day'};
+  const had=await db.prepare('SELECT COUNT(*) AS c FROM wnss WHERE pid=? AND day=?').bind(me.id,day).first();if((had.c|0)>=1)return {error:'daily'};
+  await db.prepare('INSERT INTO wnss(pid,name,pub,tier,note,ts,day) VALUES(?,?,?,?,?,?,?)').bind(me.id,me.name,(me.pub??1)?1:0,tier,Math.max(0,Math.min(7,b.note|0)),now,day).run();
+  const my=await db.prepare('SELECT id FROM wnss WHERE pid=? AND to_pid IS NULL ORDER BY id DESC LIMIT 1').bind(me.id).first();
+  const cands=(await db.prepare('SELECT id,pid FROM wnss WHERE to_pid IS NULL AND tier=? AND pid!=? ORDER BY id LIMIT 5').bind(tier,me.id).all()).results||[];let paired=false;
+  for(const c of cands){if(!my||await blockedEither(db,me.id,c.pid))continue;
+    const u=await db.prepare('UPDATE wnss SET to_pid=? WHERE id=? AND to_pid IS NULL').bind(me.id,c.id).run(); // only one giver can claim a waiting gift
+    if(u.meta&&u.meta.changes===1){await db.prepare('UPDATE wnss SET to_pid=? WHERE id=?').bind(c.pid,my.id).run();paired=true;break}}
+  return {ok:true,paired,...(await ssList(db,me,now))}}
+async function ssOpen(db,me,b){
+  const row=await db.prepare('SELECT id,pid,name,pub,tier,note FROM wnss WHERE id=? AND to_pid=? AND got=0').bind(b.gift|0,me.id).first();if(!row)return {error:'gone'};
+  const u=await db.prepare('UPDATE wnss SET got=1 WHERE id=? AND got=0').bind(row.id).run();if(!u.meta||u.meta.changes!==1)return {error:'gone'};
+  return {ok:true,gift:{id:row.id,from:row.pub?row.name:'A hidden angler',tier:row.tier,note:row.note|0,santa:row.pid==='santa'}}}
 // Prize Turkey Show (v165): each angler's best show score (weight + plumage) until midnight Eastern after Thanksgiving.
 const HVT_EV='hv26t',HVT_END=Date.UTC(2026,10,27,5,0,0);
 async function hvtPart(db,me,b,now){
@@ -302,6 +330,7 @@ async function syncExtras(db,me,b,now,wk){const out={};
   try{out.mon=await monPart(db,me,b,now,wk)}catch(e){}
   try{if(b.hvq)out.hvb=await hvbPart(db,me,b,now)}catch(e){}
   try{if(b.wnq)out.wnb=await wnbPart(db,me,b,now)}catch(e){}
+  try{if(b.wnsq)out.wns=await ssList(db,me,now)}catch(e){}
   try{if(b.hvtq)out.hvt=await hvtPart(db,me,b,now)}catch(e){}
   try{if(b.msq)out.mst=await mstPart(db,me,b,now)}catch(e){}
   try{out.gb=await yardPart(db,me,b,now,wk)}catch(e){}
@@ -920,6 +949,7 @@ async function route(req,env,url,ctx){
     if(!u.meta||u.meta.changes!==1)return json({error:'gone'},404);
     return json({ok:true,mail:row});
   }
+  if(p==='wn/santa'){const r=b.a==='give'?await ssGive(db,me,b,now):b.a==='open'?await ssOpen(db,me,b):await ssList(db,me,now);return r.error?json({error:r.error},r.error==='daily'?429:r.error==='gone'?404:400):json(r)}
   if(p==='pin/board')return json(await pinBoard(db,me,now));
   if(p==='pin/submit'){
     const sc=Math.floor(+b.score);if(!(sc>=0&&sc<=PIN_MAX))return json({error:'bad-score'},400);

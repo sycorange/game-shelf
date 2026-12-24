@@ -13,7 +13,7 @@ const results=[];let fails=0;
 // (__pushes, __cron, __seen) run one at a time after the rest. Pass words to run only matching checks:
 //   node tests/smoke.mjs harvest save      (any check whose name contains "harvest" or "save")
 // Checks that play real-time minigames or walk characters around get flaky when the CPU is shared, so they run alone too.
-const SOLO=['horseshoes','yard games','open house','case 5','hangouts','pet','mirror match','town','harvest basket','harvest fair','santa','case 11','christmas market','phone controls','big hatch','live headwaters'];
+const SOLO=['horseshoes','yard games','open house','case 5','hangouts','pet','mirror match','town','harvest basket','harvest fair','santa','case 11','winterlight part 3','christmas market','phone controls','big hatch','live headwaters'];
 const ONLY=process.argv.slice(2).map(s=>s.toLowerCase()),CONC=Math.max(1,+process.env.CONC||2),JOBS=[];
 function check(name,fn){if(ONLY.length&&!ONLY.some(w=>name.toLowerCase().includes(w)))return Promise.resolve();JOBS.push({name,fn,solo:/__pushes|__cron|__seen/.test(fn.toString())||SOLO.some(w=>name.toLowerCase().includes(w))});return Promise.resolve()}
 // Every browser context a check opens is closed when the check ends, pass or fail. A page left open keeps running the game
@@ -486,6 +486,51 @@ await check('Case 11, The Missing Star: a winter case. The bare tree, five glass
   ok(an.wrong&&an.locked,'a wrong answer costs a day');ok(an.done&&an.html,'the right one closes it: $250,000, a plaque and the Yuletide Star, and the star is back '+JSON.stringify(an));ok(an.replay,'replay starts at the glass');
   await p.evaluate(()=>{openPhone();phShow('case')});await p.waitForTimeout(300);ok(await p.evaluate(()=>[...document.querySelectorAll('.cf-folder')].some(f=>/The Missing Star/.test(f.textContent)&&/2026-MS/.test(f.textContent))),'its folder is on the Casefile shelf');
   await p.waitForTimeout(500);ok(!p.errs.length,'no errors '+p.errs.join(' | '));await p.context().close()});
+
+await check('Winterlight part 3: the Secret Santa swap, presents under the tree on Christmas morning, raising a reindeer into a pet',async()=>{
+  const cx=await b.newContext(),p0=await cx.newPage();await p0.goto(URL0);
+  const [A,B,C,D,E]=await p0.evaluate(async()=>{const o=[];for(const n of ['Ssa','Ssb','Ssc','Ssd','Sse'])o.push(await api('hello',{name:n+Math.floor(Math.random()*1e5)}));return o});
+  // the server stops taking gifts when the festival ends, so every server check below also accepts "closed"
+  const sv=await p0.evaluate(async([A,B,C,E])=>{const o={},day=new Date().toISOString().slice(0,10),g=(P,x)=>api('wn/santa',{id:P.id,key:P.key,day,...x}).catch(e=>({error:e.message}));
+    const a1=await g(A,{a:'give',tier:2,note:3});if(a1.error==='closed')return {closed:1};
+    o.wait=!!a1.ok&&!a1.paired&&a1.waiting===1&&a1.gifts.length===0;o.daily=(await g(A,{a:'give',tier:2})).error==='daily'&&(await g(A,{a:'give',tier:2,day:'2026-01-01'})).error==='bad-day';o.bad=(await g(B,{a:'give',tier:9})).error==='bad-tier';
+    const c1=await g(C,{a:'give',tier:1});o.size=!!c1.ok&&!c1.paired;
+    const b1=await g(B,{a:'give',tier:2,note:5});o.pair=!!b1.ok&&b1.paired&&b1.gifts.length===1&&b1.gifts[0].tier===2&&b1.gifts[0].note===3&&b1.waiting===0&&b1.gifts[0].from===A.name;
+    const al=await g(A,{});o.back=al.gifts.length===1&&al.gifts[0].note===5&&al.waiting===0&&al.gifts[0].from===B.name;
+    o.theirs=(await g(C,{a:'open',gift:al.gifts[0].id})).error==='gone';const op=await g(A,{a:'open',gift:al.gifts[0].id});o.open=!!op.ok&&op.gift.tier===2;o.once=(await g(A,{a:'open',gift:al.gifts[0].id})).error==='gone';
+    await fetch('/__ssage?pid='+C.id);const cl=await g(C,{});o.santa=cl.gifts.length===1&&cl.gifts[0].santa===true&&cl.gifts[0].tier===1&&cl.waiting===0;
+    const sy=await api('sync',{id:B.id,key:B.key,stats:{},wnsq:1});o.sync=!!sy.wns&&sy.wns.gifts.length===1;const sn=await api('sync',{id:B.id,key:B.key,stats:{}});o.quiet=!sn.wns;
+    const e1=await g(E,{a:'give',tier:3,note:2});o.e=!!e1.ok&&!e1.paired;return o},[A,B,C,E]);
+  ok(sv.closed||(sv.wait&&sv.daily&&sv.bad&&sv.size),'a gift waits for a partner of the same size, one a day '+JSON.stringify(sv));
+  ok(sv.closed||(sv.pair&&sv.back),'two gifts of the same size swap, each naming its giver');ok(sv.closed||(sv.theirs&&sv.open&&sv.once),'only its owner opens a gift, and only once');
+  ok(sv.closed||sv.santa,'Santa answers a gift that has waited a day');ok(sv.closed||(sv.sync&&sv.quiet&&sv.e),'the sync carries the list only when the game asks');await cx.close();
+  const p=await wnPage(VPS[1][1],save({mp:{id:D.id,key:D.key,name:D.name},coins:1e6,total:10,cooler:{gingerbream:{n:2,val:100}}}),'&wnday=24');await p.click('#tGo');await p.waitForTimeout(1500);await p.evaluate(()=>document.querySelectorAll('.away').forEach(m=>m.hidden=true));
+  await p.evaluate(()=>openTown());await p.waitForTimeout(1300);await p.evaluate(()=>townEnter('post'));await p.waitForTimeout(900);
+  ok(await p.evaluate(()=>HITS.some(h=>h.kind==='tin'&&h.data==='santa')),'Santa’s mailbag stands in the Post Office');
+  await p.evaluate(()=>wnSantaUI());ok(await p.evaluate(()=>document.querySelectorAll('#plotBody [data-sst]').length===3&&!!$('ssNote')),'three gift sizes and a gift tag');
+  const gv=sv.closed?null:await p.evaluate(async()=>{const c=S.coins;await ssGive(3,2);const o={paid:S.coins===c-250000,day:SS().day.length===10,n:SS().n,gifts:SS().gifts.length,from:SS().gifts[0]&&SS().gifts[0].from,note:SS().gifts[0]&&SS().gifts[0].note};const c2=S.coins;await ssGive(1,0);o.again=S.coins===c2;return o});
+  ok(sv.closed||(gv.paid&&gv.day&&gv.n===1&&gv.gifts===1&&gv.from===E.name&&gv.note===2&&gv.again),'giving pays for the gift, pairs it with the waiting one, and is once a day '+JSON.stringify(gv));
+  await p.evaluate(()=>{$('plotModal').hidden=true;closeTown()});
+  const ev=await p.evaluate(async()=>{const o={};o.x=wnXmas()===false;o.n=wnUnderCount();const g=SS().gifts[0];if(g)await ssOpen(g.id);o.kept=SS().gifts.length===o.n;xmOpen('santa');o.noSanta=!(WN().xm&&WN().xm.santa);o.html=/Christmas morning/.test(wnUnderHTML())&&/Under the tree/.test(wnP3HTML());return o});
+  ok(ev.x&&ev.kept&&ev.noSanta&&ev.html&&(sv.closed||ev.n===1),'on Christmas Eve everything stays wrapped '+JSON.stringify(ev));
+  const dr=await p.evaluate(()=>{const o={},c0=S.coins;deerAdopt();o.got=!!DEER()&&DEER().days===0&&deerStage(DEER())===0;deerFeed('carrot');o.fed=DEER().days===1&&S.coins===c0-2500;deerFeed('fish');o.once=DEER().days===1&&S.cooler.gingerbream.n===2;
+    const c1=S.coins,l0=S.pots.luck|0;deerBrush();o.brush=S.coins>c1||(S.pots.luck|0)>l0;const c2=S.coins,l1=S.pots.luck|0;deerBrush();o.brushOnce=S.coins===c2&&(S.pots.luck|0)===l1;const n0=DEER().name;deerRename();o.name=DEER().name!==n0;
+    for(let i=0;i<3;i++){DEER().fed='';deerFeed(i%2?'carrot':'fish')}o.grow=DEER().days===4&&deerStage(DEER())===2&&!WN().deerDone&&!petsS().own.reindeer;o.fish=!S.cooler.gingerbream;
+    DEER().fed='';deerFeed('carrot');o.pet=WN().deerDone===1&&!!petsS().own.reindeer&&petsS().own.reindeer.name===DEER().name;const c3=S.coins;DEER().fed='';deerFeed('carrot');o.done=S.coins===c3;
+    const cv=document.createElement('canvas');cv.width=120;cv.height=90;const x=cv.getContext('2d');for(const [st,nap] of [[0,0],[1,0],[2,0],[2,1]])drawReindeer(x,60,80,1,3,1,1,{stage:st,nap:!!nap,red:true,walk:true});o.draw=x.getImageData(60,44,1,1).data[3]>0;
+    petsS().out='reindeer';o.cur=!!curPet()&&curPet().k==='reindeer';for(const pose of ['walk','sit','nap'])petDraw(x,curPet(),60,80,1,pose,1,1,1);o.card=/lives with you now/.test(wnP3HTML());save();return o});
+  ok(dr.got&&dr.fed&&dr.once,'take in a calf and feed it once a day');ok(dr.brush&&dr.brushOnce&&dr.name,'brushing finds something once a day, and the calf can be renamed');
+  ok(dr.grow&&dr.fish&&dr.pet&&dr.done&&dr.draw&&dr.cur&&dr.card,'five fed days and it stays on as a pet '+JSON.stringify(dr));
+  await p.goto(WN_URL('&wnday=25'));await p.waitForTimeout(800);await p.click('#tGo');await p.waitForTimeout(1500);await p.evaluate(()=>document.querySelectorAll('.away').forEach(m=>m.hidden=true));
+  const xm=await p.evaluate(()=>{const o={},c=S.coins;o.x=wnXmas();o.n=wnUnderCount();wnUnderUI();o.rows=document.querySelectorAll('#plotBody [data-xm]').length;document.querySelector('#plotBody [data-xm="santa"]').click();o.santa=S.coins===c+250000&&PNT().own.b_ornament===1&&!!ITEM_BY.b_ornament;xmOpen('santa');o.once=S.coins===c+250000;
+    xmOpen('town');xmOpen('green');o.all=S.coins===c+300000&&S.trophies.some(t=>t.name==='Christmas Morning 2026');o.left=document.querySelectorAll('#plotBody [data-xm]').length;
+    const cv=document.createElement('canvas');cv.width=60;cv.height=60;const x=cv.getContext('2d');drawBobber(x,30,30,ITEM_BY.b_ornament,1,1,8);o.bob=x.getImageData(30,32,1,1).data[0]>120;return o});
+  ok(xm.x&&xm.rows===3&&xm.santa&&xm.once&&xm.all&&xm.left===0&&xm.bob,'on Christmas morning three presents are under the tree, each opened once '+JSON.stringify(xm));
+  const so=sv.closed?null:await p.evaluate(async()=>{const o={},c=S.coins,g=SS().gifts[0];o.has=!!g;if(!g)return o;const l=S.pots.luck|0,gd=S.pots.gold|0;await ssOpen(g.id);o.paid=S.coins===c+250000&&(S.pots.luck|0)===l+3&&(S.pots.gold|0)===gd+3;o.gone=SS().gifts.length===0&&wnUnderCount()===0;o.tro=S.trophies.some(t=>t.name==='Secret Santa 2026');return o});
+  ok(sv.closed||(so.has&&so.paid&&so.gone&&so.tro),'the Secret Santa gift opens on Christmas: cash, potions and a trophy '+JSON.stringify(so));
+  await p.evaluate(()=>{$('plotModal').hidden=true;document.querySelectorAll('.ach,.celebrate').forEach(e=>e.remove&&0);S.sleep={ph:'awake',t:0}});await p.waitForTimeout(900);
+  ok(await p.evaluate(()=>S.shack===0||HITS.some(h=>h.kind==='wntree')),'the Christmas tree stands in the cabin');
+  await p.waitForTimeout(600);ok(!p.errs.length,'no errors '+p.errs.join(' | '));await p.context().close()});
 
 await check('Christmas Market: the stall in town, snowball toss tickets, the once-a-day gingerbread house contest and ribbons',async()=>{
   const p=await wnPage(VPS[0][1],save({cooler:{walleye:{n:3,val:300}}}));await p.click('#tGo');await p.waitForTimeout(1300);await p.evaluate(()=>{document.querySelectorAll('.away').forEach(m=>m.hidden=true);openTown()});await p.waitForTimeout(1400);
