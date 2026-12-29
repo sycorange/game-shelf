@@ -487,6 +487,18 @@ await check('Case 11, The Missing Star: a winter case. The bare tree, five glass
   await p.evaluate(()=>{openPhone();phShow('case')});await p.waitForTimeout(300);ok(await p.evaluate(()=>[...document.querySelectorAll('.cf-folder')].some(f=>/The Missing Star/.test(f.textContent)&&/2026-MS/.test(f.textContent))),'its folder is on the Casefile shelf');
   await p.waitForTimeout(500);ok(!p.errs.length,'no errors '+p.errs.join(' | '));await p.context().close()});
 
+await check('Festival apps leave the phone two weeks after their festival ends',async()=>{
+  const p=await page(VPS[1][1],save({hv:{pts:900},wn:{pts:300}}));const vis=`(id,t)=>{const real=Date.now;Date.now=()=>t;try{return appVis(APPS.find(a=>a.id===id))}finally{Date.now=real}}`;
+  ok(await p.evaluate(v=>{const vis=eval(v);return !vis('hv',HV_TO+5*864e5)&&!vis('wn',WN_TO+5*864e5)},vis),'a forced test season never counts as just ended');
+  await p.goto(URL0.replace('season=off','season=auto'));await p.waitForTimeout(800);await p.click('#tGo');await p.waitForTimeout(1200);
+  const r=await p.evaluate(v=>{const vis=eval(v),d=864e5,o={};o.hvOn=vis('hv',HV_TO-d);o.hvGrace=vis('hv',HV_TO+5*d);o.hvGone=!vis('hv',HV_TO+15*d);o.wnOn=vis('wn',WN_TO-d);o.wnGrace=vis('wn',WN_TO+5*d);o.wnGone=!vis('wn',WN_TO+15*d);
+    const kh=S.hv;S.hv={};o.hvNoPts=!vis('hv',HV_TO+5*d);S.hv=kh;const kw=S.wn;S.wn={ss:{gifts:[{id:1,tier:1}]}};o.wnGift=vis('wn',WN_TO+5*d);S.wn=kw;return o},vis);
+  ok(r.hvOn&&r.hvGrace&&r.hvGone&&r.hvNoPts,'Harvest is on the phone during the festival and for two weeks after, for players who took part, then gone '+JSON.stringify(r));
+  ok(r.wnOn&&r.wnGrace&&r.wnGone&&r.wnGift,'Winterlight follows the same rule, and also stays for an unopened Secret Santa gift');
+  await p.evaluate(()=>{openPhone();phShow('home')});await p.waitForTimeout(300);
+  ok(await p.evaluate(()=>{const real=Date.now;Date.now=()=>HV_TO+15*864e5;try{phShow('home');return ![...document.querySelectorAll('#phApps *')].some(e=>e.childElementCount===0&&e.textContent.trim()==='Harvest')}finally{Date.now=real}}),'no Harvest icon on the home screen once the two weeks are up');
+  await p.waitForTimeout(300);ok(!p.errs.length,'no errors '+p.errs.join(' | '));await p.context().close()});
+
 await check('Winterlight part 3: the Secret Santa swap, presents under the tree on Christmas morning, raising a reindeer into a pet',async()=>{
   const cx=await b.newContext(),p0=await cx.newPage();await p0.goto(URL0);
   const [A,B,C,D,E]=await p0.evaluate(async()=>{const o=[];for(const n of ['Ssa','Ssb','Ssc','Ssd','Sse'])o.push(await api('hello',{name:n+Math.floor(Math.random()*1e5)}));return o});

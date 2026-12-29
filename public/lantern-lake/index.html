@@ -4220,6 +4220,9 @@ function payout(res,b){
   win.forEach(i=>$('reel'+i).classList.add('win'));if(three!=='crown')sfx(win.length?'coin':'lose');$('slotMsg').textContent=msg;storeDirty=true;save();try{renderPaytable()}catch(e){}
 }
 let phView='lock';
+// A festival's app stays on the phone for two weeks after it ends (while the server still pays out late rewards), then goes away.
+// A forced test season (?season=) never counts as "just ended".
+const seasonGrace=to=>!SEASON_FORCE&&Date.now()>=to&&Date.now()<to+14*864e5;
 const APPS=[
   {id:'slots',n:'Slots',bg:'linear-gradient(145deg,#8a3ac8,#3a1a6a)',ic:()=>svgI('crown','#ffd05a')},
   {id:'shop',n:'Shop',bg:'linear-gradient(145deg,#ffa25a,#e0562a)',ic:()=>`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 11l11-6 11 6v12l-11 6-11-6z" fill="#e8b878"/><path d="M5 11l11 6 11-6M16 17v12" stroke="#8a5a28" stroke-width="1.6" fill="none"/><path d="M10.5 8l11 6v4" stroke="#fff" stroke-width="2.4" fill="none"/></svg>`},
@@ -4236,8 +4239,8 @@ const APPS=[
   {id:'crate',n:'Crate Expectations',s:'Crates',bg:'linear-gradient(145deg,#ff5ad8,#3a1a6a)',ic:()=>`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11l12-6 12 6v12l-12 6-12-6z" fill="#b07a3a"/><path d="M4 11l12 6 12-6M16 17v12" stroke="#5a3814" stroke-width="1.6" fill="none"/><path d="M14 18l4-2v5l-4 2z" fill="#ffc23a"/><path d="M24 3l1 2.4 2.4 1-2.4 1L24 10l-1-2.6-2.4-1 2.4-1z" fill="#fff"/></svg>`},
   {id:'hw',n:'Spooky',bg:'linear-gradient(145deg,#ff8a2a,#5a1a6a)',ic:()=>pumpkinSvg,when:()=>hwOn()},
   {id:'fleet',n:'Fleet',bg:'linear-gradient(145deg,#2a5a8a,#0e2440)',ic:()=>svgI('anchor','#ffe8a8'),when:()=>fleetOpen()},
-  {id:'hv',n:'Harvest',bg:'linear-gradient(145deg,#e8823a,#7a2e14)',ic:()=>svgI('leaf','#fff1d0'),when:()=>hvOn()||!!(S.hv&&S.hv.pts)},
-  {id:'wn',n:'Winterlight',bg:'linear-gradient(145deg,#d8343c,#1f6a48)',ic:()=>svgI('snow','#f4f9ff'),when:()=>wnOn()||!!(S.wn&&S.wn.pts)},
+  {id:'hv',n:'Harvest',bg:'linear-gradient(145deg,#e8823a,#7a2e14)',ic:()=>svgI('leaf','#fff1d0'),when:()=>hvOn()||(seasonGrace(HV_TO)&&!!(S.hv&&S.hv.pts))},
+  {id:'wn',n:'Winterlight',bg:'linear-gradient(145deg,#d8343c,#1f6a48)',ic:()=>svgI('snow','#f4f9ff'),when:()=>wnOn()||(seasonGrace(WN_TO)&&!!(S.wn&&(S.wn.pts||(S.wn.ss&&S.wn.ss.gifts&&S.wn.ss.gifts.length))))},
   {id:'settings',n:'Settings',bg:'linear-gradient(145deg,#a8aeb8,#5e6470)',ic:()=>`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l2.2 3.1 3.7-.9.9 3.7 3.1 2.2-1.7 3.4 1.7 3.4-3.1 2.2-.9 3.7-3.7-.9L16 28l-2.2-3.1-3.7.9-.9-3.7-3.1-2.2 1.7-3.4-1.7-3.4 3.1-2.2.9-3.7 3.7.9z" fill="#fff"/><circle cx="16" cy="16" r="4.5" fill="#6e7480"/></svg>`},
   {id:'help',n:'Help',bg:'linear-gradient(145deg,#5aa8ff,#2a5ad0)',ic:()=>`<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#fff"/><path d="M12.4 12.6a3.6 3.6 0 1 1 5.2 3.2c-1 .5-1.6 1.2-1.6 2.3v1" stroke="#2a5ad0" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="23.2" r="1.7" fill="#2a5ad0"/></svg>`},
 ];
@@ -8238,6 +8241,7 @@ async function openCatchCard(fid){const c=await makeCatchCard(fid);if(!c)return;
 
 // ---------- Title screen & updates ----------
 const UPDATES=[
+ {v:186,hd:1,n:'Phone tidy-up',items:['A festival’s app now leaves your phone two weeks after the festival ends, so the Harvest app is gone. Costumes and decor you earned are still yours: costumes are in Settings.','Winterlight will do the same two weeks after it ends on January 3.']},
  {v:185,hd:1,n:'Christmas Morning',items:['Secret Santa: drop a gift in Santa’s mailbag at the Post Office in town, once a day. Fern pairs it with another angler’s gift of the same size, and theirs goes under your tree with potions added by Santa. Nobody is left out: Santa answers any gift that finds no partner.','There is a Christmas tree in your cabin. On Christmas morning (December 25) three presents are waiting under it for everyone, and they stay there until the festival ends. Secret Santa gifts stay wrapped until then too.','A reindeer calf needs looking after. Take it in from the Winterlight app, feed it once a day, and after 5 fed days it stays on as a pet. Brush it each day and it noses something out of the snow for you.']},
  {v:184,hd:1,n:'Santa’s Workshop & The Missing Star',items:['Santa’s Sack is full, so the elves have opened Santa’s Workshop in the Winterlight app. Keep giving fish the same way. Five more rewards for everyone who has given at least 10 points: $100,000, potions, a Santa’s Workshop piece for your yard, $500,000, and at the very end $1,000,000 with Santa’s Golden Sleigh, a Mythic paint job for your boat.','Case 11: The Missing Star. The star has vanished from the Giving Tree. No ladder, no footprints, only gold glitter running down to the water. Open the Casefile app (you need 30 fish caught). Closing it pays $250,000, a plaque and the Yuletide Star for your yard.','The case can be finished after the festival once you have started it, and replayed like the others.']},
  {v:183,hd:1,n:'Deck the Dock',items:['Ten more Winterlight pieces in the Shop, which makes eighteen. They leave the Shop when the festival ends, and anything you own is yours to keep.','For the yard: an Inflatable Santa that waves ($22,000), a Gingerbread Playhouse ($40,000), a North Pole Sign ($5,000), a Candy Cane Arch wrapped in lights ($18,000), a Christmas Train that chugs round its own loop of track ($60,000) and a Giant Snow Globe ($75,000).','For the house: Icicle Lights along the eaves ($15,000) and a Rooftop Santa ($35,000).','For the dock: a Fishing Snowman with a rod of his own ($14,000) and Floating Star Lanterns on the water ($20,000).']},
